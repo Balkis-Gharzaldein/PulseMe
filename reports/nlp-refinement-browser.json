@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "fixtures": "read-only real archive samples plus simulated analysis statuses",
+  "model_loads": 0,
+  "records": [
+    {
+      "locale": "en",
+      "width": 1366,
+      "charts": true,
+      "entity_badges_deduplicated": true,
+      "partial_empty_states": true,
+      "no_horizontal_overflow": true,
+      "nav_clearance_pixels": 32,
+      "page_errors": []
+    },
+    {
+      "locale": "ar",
+      "width": 1366,
+      "charts": true,
+      "entity_badges_deduplicated": true,
+      "partial_empty_states": true,
+      "no_horizontal_overflow": true,
+      "nav_clearance_pixels": 32,
+      "page_errors": []
+    },
+    {
+      "locale": "ar",
+      "width": 390,
+      "charts": true,
+      "entity_badges_deduplicated": true,
+      "partial_empty_states": true,
+      "no_horizontal_overflow": true,
+      "nav_clearance_pixels": 32,
+      "page_errors": []
+    }
+  ]
+}

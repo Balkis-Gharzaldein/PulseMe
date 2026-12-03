@@ -21,8 +21,10 @@ from protego import Protego
 from app.config import Settings
 from app.database.repository import ArticleRepository
 from app.schemas.enrichment import ScrapingStatus
+from app.schemas.publication import PublicationDate
 from app.utils.dates import utcnow
 from app.utils.http import _retry_after_seconds
+from app.utils.publication_dates import publisher_publication
 from app.utils.text import normalize_whitespace
 
 logger = logging.getLogger("pulseme.enrichment")
@@ -81,6 +83,7 @@ class EnrichmentResult:
     reason: str | None = None
     text: str | None = None
     image_url: str | None = None
+    publication: PublicationDate | None = None
 
 
 class ArticleEnrichmentService:
@@ -239,6 +242,7 @@ class ArticleEnrichmentService:
                 continue
             if re.search(r'"isAccessibleForFree"\s*:\s*(?:false|"false")', json.dumps(data)):
                 return EnrichmentResult("skipped", "publisher_paywall")
+        publication = publisher_publication(soup)
         image = None
         if not tokens & {"noimageindex", "noimageai"}:
             for selector, attr in [
@@ -262,10 +266,12 @@ class ArticleEnrichmentService:
             )
             text = normalize_whitespace(extracted or "")
         except Exception:
-            return EnrichmentResult("failed", "text_extraction_error", image_url=image)
+            return EnrichmentResult("failed", "text_extraction_error", image_url=image,
+                                    publication=publication)
         if len(text) < self.settings.enrichment_min_text_chars:
-            return EnrichmentResult("failed", "insufficient_article_text", image_url=image)
-        return EnrichmentResult("success", text=text, image_url=image)
+            return EnrichmentResult("failed", "insufficient_article_text", image_url=image,
+                                    publication=publication)
+        return EnrichmentResult("success", text=text, image_url=image, publication=publication)
 
     async def extract_url(self, url: str) -> EnrichmentResult:
         try:
@@ -298,6 +304,12 @@ class ArticleEnrichmentService:
             values.update(extracted_text=outcome.text, content_source="web_scraping")
         if outcome.image_url:
             values["main_image_url"] = outcome.image_url
+        if outcome.publication:
+            if outcome.publication.published_at:
+                values.update(publisher_published_at=outcome.publication.published_at,
+                              publisher_date_precision=outcome.publication.date_precision)
+            if outcome.publication.modified_at:
+                values["publisher_modified_at"] = outcome.publication.modified_at
         await repository.save_enrichment(article_id, now, values)
         return outcome
 

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.api.deps import SessionDep
-from app.api.routes import articles, ingestion, search
+from app.api.routes import analysis, articles, ingestion, search
 from app.config import Settings, get_settings
 from app.database.connection import (
     configure_database,
@@ -18,6 +19,8 @@ from app.database.connection import (
     init_db,
 )
 from app.scheduler.jobs import build_scheduler
+from app.services.analysis_service import AnalysisWorker
+from app.services.local_services import get_local_services
 from app.utils.logging import configure_logging, get_logger
 
 logger = get_logger("pulseme.main")
@@ -31,6 +34,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         configure_logging(app_settings.log_level, app_settings.log_json)
         configure_database(app_settings)
         await init_db()
+        worker = app.state.analysis_worker
+
+        async def analysis_loop():
+            if app_settings.resource_strict_mode:
+                # Do not compete with startup RSS/network work or the first user search.
+                await asyncio.sleep(app_settings.analysis_interval_minutes * 60)
+            while True:
+                try:
+                    if app_settings.analysis_warmup_on_start:
+                        await worker.warm()
+                    await worker.archive(get_session_factory(),
+                        app_settings.analysis_max_articles_per_run,
+                        app_settings.analysis_run_budget_seconds)
+                except Exception:
+                    logger.exception('archive_analysis_failed')
+                await asyncio.sleep(app_settings.analysis_interval_minutes * 60)
+
+        analysis_task = (asyncio.create_task(analysis_loop())
+                         if app_settings.analysis_enabled else None)
         scheduler = None
         if app_settings.scheduler_enabled:
             scheduler = build_scheduler(app_settings, get_session_factory())
@@ -44,6 +66,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             yield
         finally:
+            if analysis_task:
+                analysis_task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await analysis_task
+            await worker.close()
+            await get_local_services(app_settings).close()
             if scheduler is not None:
                 scheduler.shutdown(wait=False)
             await dispose_database()
@@ -59,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.settings = app_settings
+    app.state.analysis_worker = AnalysisWorker(app_settings)
     app.dependency_overrides[get_settings] = lambda: app_settings
 
     app.add_middleware(
@@ -72,6 +101,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(ingestion.router, prefix=app_settings.api_prefix)
     app.include_router(articles.router, prefix=app_settings.api_prefix)
     app.include_router(search.router, prefix=app_settings.api_prefix)
+    app.include_router(analysis.router, prefix=app_settings.api_prefix)
 
     @app.get("/health", tags=["health"], summary="Health check")
     async def health(session: SessionDep) -> dict[str, str]:

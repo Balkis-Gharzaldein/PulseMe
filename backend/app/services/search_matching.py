@@ -9,7 +9,8 @@ from app.utils.text import contains_keyword, normalize_for_matching
 
 STOPWORDS = set(
     "في من على عن الي الى مع هو هي هذا هذه ما هل كيف الذي التي و او ان "
-    "تاثير استخدام دور the a an of in on for and or to is how what with impact use".split()
+    "تاثير استخدام دور اخبار احدث جديد اليوم news latest recent "
+    "the a an of in on for and or to is how what with impact use".split()
 )
 
 
@@ -53,7 +54,7 @@ def rank_article(article: SearchArticle, keywords: list[str], now: datetime) -> 
         score += field_score
     if article.published_at:
         age = max(0, (now - ensure_utc(article.published_at)).total_seconds() / 86400)
-        score += max(0, 1 - age / 30)
+        score += max(0, 1 - age / 30) * (0.5 if article.date_is_estimated else 1)
     return article.model_copy(update={"relevance_score": round(score, 4), "matched_in": matched})
 
 

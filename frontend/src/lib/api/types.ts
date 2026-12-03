@@ -9,6 +9,7 @@ export type SourceRunStatus = "success" | "partial" | "failed" | "skipped";
 export type CollectionRunStatus = "completed" | "partial" | "failed" | "already_running";
 
 export interface FreshArticle {
+  analysis?: NlpAnalysis | null;
   id: number | null;
   is_new: boolean;
   title: string;
@@ -27,6 +28,43 @@ export interface FreshArticle {
   origin?: "archive" | "live";
   relevance_score?: number;
   matched_in?: "title" | "excerpt" | "content" | "none";
+  extracted_text?: string | null;
+  main_image_url?: string | null;
+  extracted_text_complete?: boolean;
+  content_source?: "rss" | "web_scraping" | "search_snippet";
+  scraping_status?: "pending" | "success" | "failed" | "skipped";
+  scraping_error?: string | null;
+  matched_query?: string | null;
+  date_source?: "rss" | "publisher" | "search" | "search_relative" | "unknown";
+  date_precision?: "timestamp" | "day" | "hour" | "minute" | "unknown";
+  date_is_estimated?: boolean;
+  date_original_text?: string | null;
+  date_observed_at?: string | null;
+  modified_at?: string | null;
+}
+
+export interface NlpAnalysis {
+  key?: string;
+  status: string;
+  reason?: string | null;
+  text_scope?: string | null;
+  sentiment?: { label: "positive" | "neutral" | "negative"; confidence: number; scores: Record<string, number> } | null;
+  entities: { text: string; label: "PER" | "ORG" | "LOC" | "MISC"; confidence: number; start_char: number; end_char: number }[];
+  entity_groups?: EntityGroup[];
+  processing_version?: string | null;
+  entity_processing?: { source_spans: number; rejected_spans: number; duplicate_spans: number; valid_mentions: number };
+  task_errors?: Record<string, string>;
+  model_version?: string | null;
+  analyzed_at?: string | null;
+}
+
+export interface EntityGroup {
+  text: string;
+  label: "PER" | "ORG" | "LOC" | "MISC";
+  normalized_text: string;
+  mention_count: number;
+  confidence: number;
+  variants: string[];
 }
 
 export interface SourceResult {
@@ -76,9 +114,12 @@ export interface CollectionRequest {
 export type MatchMode = "topic" | "phrase";
 
 export interface SearchRequest {
+  topic?: string;
   keywords: string[];
   sources: Exclude<SourceType, "gdelt">[];
   match_mode: MatchMode;
+  expand_query?: boolean;
+  last_week?: boolean;
 }
 
 export interface SearchResponse {
@@ -87,5 +128,17 @@ export interface SearchResponse {
   articles: FreshArticle[];
   source_results: SourceResult[];
   archive_refreshing: boolean;
+  archive_broadened: boolean;
+  last_week: boolean;
   duration_seconds: number;
+  original_topic: string;
+  queries_used: string[];
+  expansion: {
+    status: "used" | "disabled" | "skipped" | "unavailable" | "no_suggestions";
+    queries: string[];
+    reason: string | null;
+    cached: boolean;
+  };
+  discovery_cache_hit: boolean;
+  enrichment_counts: Record<string, number>;
 }

@@ -1,0 +1,126 @@
+{
+  "database_writes": false,
+  "text": "أعلنت شركة إنفيديا NVIDIA عن تعاون مع OpenAI في القاهرة. تحدث محمد علي عن نموذج Claude وتقنيات AI.",
+  "outcome": "passed",
+  "raw_entities": [
+    {
+      "label": "ORG",
+      "start_char": 11,
+      "end_char": 25,
+      "text": "إنفيديا NVIDIA",
+      "confidence": 0.9504325900759015
+    },
+    {
+      "label": "ORG",
+      "start_char": 38,
+      "end_char": 44,
+      "text": "OpenAI",
+      "confidence": 0.8663522998491923
+    },
+    {
+      "label": "LOC",
+      "start_char": 48,
+      "end_char": 55,
+      "text": "القاهرة",
+      "confidence": 0.9979074001312256
+    },
+    {
+      "label": "PER",
+      "start_char": 62,
+      "end_char": 70,
+      "text": "محمد علي",
+      "confidence": 0.9928986430168152
+    },
+    {
+      "label": "MISC",
+      "start_char": 95,
+      "end_char": 96,
+      "text": "A",
+      "confidence": 0.4606306850910187
+    }
+  ],
+  "word_entities": [
+    {
+      "label": "ORG",
+      "start_char": 11,
+      "end_char": 25,
+      "text": "إنفيديا NVIDIA",
+      "confidence": 0.7980451354136069
+    },
+    {
+      "label": "ORG",
+      "start_char": 38,
+      "end_char": 44,
+      "text": "OpenAI",
+      "confidence": 0.5380013266888758
+    },
+    {
+      "label": "LOC",
+      "start_char": 48,
+      "end_char": 55,
+      "text": "القاهرة",
+      "confidence": 0.9979074001312256
+    },
+    {
+      "label": "PER",
+      "start_char": 62,
+      "end_char": 70,
+      "text": "محمد علي",
+      "confidence": 0.9928986430168152
+    }
+  ],
+  "entity_groups": [
+    {
+      "label": "ORG",
+      "normalized_text": "إنفيديا nvidia",
+      "text": "إنفيديا NVIDIA",
+      "mention_count": 1,
+      "confidence": 0.7980451354136069,
+      "variants": [
+        "إنفيديا NVIDIA"
+      ]
+    },
+    {
+      "label": "ORG",
+      "normalized_text": "openai",
+      "text": "OpenAI",
+      "mention_count": 1,
+      "confidence": 0.5380013266888758,
+      "variants": [
+        "OpenAI"
+      ]
+    },
+    {
+      "label": "LOC",
+      "normalized_text": "القاهرة",
+      "text": "القاهرة",
+      "mention_count": 1,
+      "confidence": 0.9979074001312256,
+      "variants": [
+        "القاهرة"
+      ]
+    },
+    {
+      "label": "PER",
+      "normalized_text": "محمد علي",
+      "text": "محمد علي",
+      "mention_count": 1,
+      "confidence": 0.9928986430168152,
+      "variants": [
+        "محمد علي"
+      ]
+    }
+  ],
+  "metrics": {
+    "task": "ner",
+    "pid": 3776,
+    "load_seconds": 9.137640999993891,
+    "total_seconds": 9.326399799989304,
+    "rss_mib": 710.42578125,
+    "peak_rss_mib": 710.42578125,
+    "private_mib": 1020.9609375
+  },
+  "parent_imported_torch": false,
+  "active_after": null,
+  "child_pid_after": null
+}

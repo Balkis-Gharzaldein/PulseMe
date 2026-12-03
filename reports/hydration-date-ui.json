@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-11-29T20:52:26.961Z",
+  "browser": "Microsoft Edge (Playwright)",
+  "fixtures": "Controlled API responses with reported, estimated, and unknown dates",
+  "records": [
+    {
+      "locale": "ar",
+      "browserTimezone": "America/Los_Angeles",
+      "localePersisted": true,
+      "expansionControlHydrated": true,
+      "reportedDateUTC": "٢٨ نوفمبر ٢٠٢٦",
+      "estimatedDateLabelled": true,
+      "timelineExcludesEstimatesByDefault": true,
+      "timelineOptInWorks": true,
+      "newestAndOldestSortUnknownLast": true,
+      "hydrationErrors": []
+    },
+    {
+      "locale": "en",
+      "browserTimezone": "America/Los_Angeles",
+      "localePersisted": true,
+      "expansionControlHydrated": true,
+      "reportedDateUTC": "28 Nov 2026",
+      "estimatedDateLabelled": true,
+      "timelineExcludesEstimatesByDefault": true,
+      "timelineOptInWorks": true,
+      "newestAndOldestSortUnknownLast": true,
+      "hydrationErrors": []
+    }
+  ]
+}

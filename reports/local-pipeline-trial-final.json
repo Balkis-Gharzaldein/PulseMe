@@ -1,0 +1,825 @@
+{
+  "generated_at": "2026-11-29T13:54:17.944733+00:00",
+  "provider": "searxng",
+  "model": "qwen2.5:0.5b",
+  "sources": [
+    {
+      "name": "rss",
+      "source_type": "rss",
+      "enabled": true,
+      "configured": true,
+      "status": "ready",
+      "description": "Search saved RSS articles, refreshed in the background",
+      "limitations": [
+        "Many feeds provide only a description/excerpt, not the full article.",
+        "Feed item metadata varies by publisher.",
+        "Keyword filtering is applied locally after parsing."
+      ],
+      "details": {
+        "feed_count": 8,
+        "enabled_feed_count": 8,
+        "feeds": [
+          {
+            "name": "BBC Arabic",
+            "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+            "enabled": true
+          },
+          {
+            "name": "DW Arabic",
+            "url": "https://rss.dw.com/rdf/rss-ar-all",
+            "enabled": true
+          },
+          {
+            "name": "France 24 Arabic",
+            "url": "https://www.france24.com/ar/rss",
+            "enabled": true
+          },
+          {
+            "name": "Al Jazeera Arabic",
+            "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+            "enabled": true
+          },
+          {
+            "name": "BBC Arabic SciTech",
+            "url": "https://feeds.bbci.co.uk/arabic/scienceandtech/rss.xml",
+            "enabled": true
+          },
+          {
+            "name": "DW Arabic Science",
+            "url": "https://rss.dw.com/rdf/rss-ar-sci",
+            "enabled": true
+          },
+          {
+            "name": "Tech-WD",
+            "url": "https://www.tech-wd.com/wd/feed/",
+            "enabled": true
+          },
+          {
+            "name": "ArabHardware",
+            "url": "https://www.arabhardware.net/feed/",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "website",
+      "source_type": "website",
+      "enabled": false,
+      "configured": false,
+      "status": "misconfigured",
+      "description": "Configurable HTML extraction for explicitly permitted news websites. Discovery via sitemap, search template or static article URLs.",
+      "limitations": [
+        "No website source is enabled by default; operators must confirm permission.",
+        "robots.txt is checked before fetching sitemap/search/article pages.",
+        "Extraction prefers JSON-LD/OpenGraph and may fall back to CSS selectors.",
+        "Sites without structured metadata or stable selectors may yield metadata only."
+      ],
+      "details": {
+        "source_count": 0,
+        "enabled_source_count": 0,
+        "sources": []
+      }
+    },
+    {
+      "name": "web_search",
+      "source_type": "web_search",
+      "enabled": true,
+      "configured": true,
+      "status": "ready",
+      "description": "Live Arabic news discovery via local SearXNG",
+      "limitations": [],
+      "details": {
+        "provider": "SearXNG",
+        "query_expansion_enabled": true,
+        "query_expansion_model": "qwen2.5:0.5b"
+      }
+    }
+  ],
+  "archive_rows_before": 578,
+  "archive_rows_after": 578,
+  "records": [
+    {
+      "status": "completed",
+      "original_topic": "الزراعة",
+      "queries_used": [
+        "الزراعة",
+        "الزراعة الحديثة"
+      ],
+      "expansion": {
+        "status": "used",
+        "queries": [
+          "الزراعة الحديثة"
+        ],
+        "reason": null,
+        "cached": false
+      },
+      "source_results": [
+        {
+          "source": "rss archive",
+          "source_type": "rss",
+          "status": "success",
+          "retrieved": 0,
+          "stored": 0,
+          "duplicates": 0,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 0.0
+        },
+        {
+          "source": "SearXNG News",
+          "source_type": "web_search",
+          "status": "success",
+          "retrieved": 20,
+          "stored": 0,
+          "duplicates": 2,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 1.953
+        }
+      ],
+      "discovery_cache_hit": false,
+      "enrichment_counts": {
+        "skipped": 15
+      },
+      "duration_seconds": 8.625,
+      "article_count": 15,
+      "archive_results": 0,
+      "live_results": 15,
+      "results": [
+        {
+          "title": "«الزراعة»: تلقيح أكثر من مليون رأس من الأبقار والجاموس اصطناعيًا حتى نهاية أكتوبر 2026",
+          "source_name": "almasryalyoum.com",
+          "source_url": "https://www.almasryalyoum.com/news/details/4423557",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة: تلقيح أكثر من مليون رأس من الأبقار والجاموس اصطناعيًا خلال 2026",
+          "source_name": "elbalad.news",
+          "source_url": "https://www.elbalad.news/7198488",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "ورشة عمل بدمشق حول الجيل القادم من الزراعة في سوريا ينظمها ‏إيكاردا و ‏IWMI",
+          "source_name": "sana.sy",
+          "source_url": "https://sana.sy/economy/syrian-economy/2648137/",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "\"الزراعة\" تكلف لجنة الإرشاد الزراعي بالمرور على زراعات القمح بالدقهلية",
+          "source_name": "dostor.org",
+          "source_url": "https://www.dostor.org/5794450",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "زراعة الطفيلة تدرب المزارعين على تقنيات الزراعة المائية وترشيد المياه",
+          "source_name": "msn.com",
+          "source_url": "https://www.msn.com/ar-ae/technology/general/%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D8%A9-%D8%AA%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%B1%D8%B9%D9%8A%D9%86-%D8%B9%D9%84%D9%89-%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-%D9%88%D8%AA%D8%B1%D8%B4%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87/ar-AA2iqmXD",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة تعلن انطلاق الخطة الشتوية لمحصول الحنطة بواسط",
+          "source_name": "kalimaiq.com",
+          "source_url": "https://kalimaiq.com/news/details/74411",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "وكيل الزراعة بالإسماعيلية يتفقد المزرعة الإرشادية بنفيشة (صور)",
+          "source_name": "vetogate.com",
+          "source_url": "https://www.vetogate.com/5779984",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة: المعمل المرجعي للرقابة على الإنتاج الداجني بجمصة يجتاز الاعتماد الدولي",
+          "source_name": "elbalad.news",
+          "source_url": "https://www.elbalad.news/7197221",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 17.65,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "«الزراعة» تضبط 27 طنًا من المواد الخام و5 آلاف عبوة مبيدات مخالفة داخل مصنع غير مرخص بالعبور",
+          "source_name": "almasryalyoum.com",
+          "source_url": "https://www.almasryalyoum.com/news/details/4419911",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 17.65,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "بزشكيان: يمكن تجاوز الزراعة التقليدية من خلال التعليم واستخدام التقنيات الحديثة",
+          "source_name": "ar.irna.ir",
+          "source_url": "https://ar.irna.ir/news/86333618/بزشكيان-يمكن-تجاوز-الزراعة-التقليدية-من-خلال-التعليم-واستخدام",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 12.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "original_topic": "التعليم",
+      "queries_used": [
+        "التعليم",
+        "التعليم العالي"
+      ],
+      "expansion": {
+        "status": "used",
+        "queries": [
+          "التعليم العالي"
+        ],
+        "reason": null,
+        "cached": false
+      },
+      "source_results": [
+        {
+          "source": "rss archive",
+          "source_type": "rss",
+          "status": "success",
+          "retrieved": 6,
+          "stored": 0,
+          "duplicates": 0,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 0.0
+        },
+        {
+          "source": "SearXNG News",
+          "source_type": "web_search",
+          "status": "success",
+          "retrieved": 19,
+          "stored": 0,
+          "duplicates": 2,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 1.687
+        }
+      ],
+      "discovery_cache_hit": false,
+      "enrichment_counts": {
+        "skipped": 17,
+        "cached": 3
+      },
+      "duration_seconds": 2.578,
+      "article_count": 23,
+      "archive_results": 6,
+      "live_results": 17,
+      "results": [
+        {
+          "title": "«التعليم»: انتظام الدراسة في مدارس بطرابلس وبنغازي وسبها",
+          "source_name": "alwasat.ly",
+          "source_url": "https://alwasat.ly/news/486738",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "«الوطني للمناهج»: 12 يوماً تتطلب الاحتفاء في مدارس التعليم العام",
+          "source_name": "okaz.com.sa",
+          "source_url": "https://www.okaz.com.sa/local/na/2277969",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الأكاديمية الملكية للتعليم الدامج.. خطوة لتعزيز جودة التعليم للأشخاص ذوي الإعاقة",
+          "source_name": "msn.com",
+          "source_url": "https://www.msn.com/ar-ae/news/featured/%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AF%D8%A7%D9%85%D8%AC-%D8%AE%D8%B7%D9%88%D8%A9-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%84%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9/ar-AA2iq8O3",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "وزارة التعليم تحدد موعد عقد امتحان مادة البرمجة لطلاب الثانوية",
+          "source_name": "kashqol.com",
+          "source_url": "https://www.kashqol.com/276867",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الأزمات والحروب تضرب التعليم في لبنان... تراجع المستوى وخسارة التميّز",
+          "source_name": "lebanonfiles.com",
+          "source_url": "https://www.lebanonfiles.com/2026/articles/%d8%a3%d8%ae%d8%a8%d8%a7%d8%b1-%d9%85%d8%ad%d9%84%d9%8a%d9%91%d8%a9/%d8%a7%d9%84%d8%a3%d8%b2%d9%85%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%ad%d8%b1%d9%88%d8%a8-%d8%aa%d8%b6%d8%b1%d8%a8-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86/",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "دعوة لتقديم عروض أسعار للمرة الثانية لصالح وزارة التعليم العالي والبحث – مشفى اللاذقية الجامعي",
+          "source_name": "sana.sy",
+          "source_url": "https://sana.sy/economy/syrian-economy/2648220/",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الجلال: إطلاق خدمات منصة «التعليم العالي» اعتباراً من ديسمبر المقبل",
+          "source_name": "aljarida.com",
+          "source_url": "https://www.aljarida.com/article/151917",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "التعليم العالي: المكتب الإعلامي يواصل نشر سلسلة «خطوة لقدام» لتشجيع الشباب الجامعي على بناء ...",
+          "source_name": "dostor.org",
+          "source_url": "https://www.dostor.org/5793597",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "«خطوة لقدام».. «التعليم العالي» تطلق رسالة جديدة لطلاب الجامعات حول بناء العادات الإيجابية",
+          "source_name": "almasryalyoum.com",
+          "source_url": "https://www.almasryalyoum.com/news/details/4422619",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "وزارة التعليم العالي تؤكد الالتزام بتعميم \"9 سنوات اعتبارية\" على الجامعيين",
+          "source_name": "hespress.com",
+          "source_url": "https://www.hespress.com/%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%8a-%d8%aa%d8%a4%d9%83%d8%af-%d8%a7%d9%84%d8%a7%d9%84%d8%aa%d8%b2%d8%a7%d9%85-%d8%a8%d8%aa-1846871.html",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "التعليم",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "original_topic": "الذكاء الاصطناعي",
+      "queries_used": [
+        "الذكاء الاصطناعي",
+        "الذكاء الاصطناعي في مجالات مختلفة"
+      ],
+      "expansion": {
+        "status": "used",
+        "queries": [
+          "الذكاء الاصطناعي في مجالات مختلفة"
+        ],
+        "reason": null,
+        "cached": false
+      },
+      "source_results": [
+        {
+          "source": "rss archive",
+          "source_type": "rss",
+          "status": "success",
+          "retrieved": 28,
+          "stored": 0,
+          "duplicates": 0,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 0.016
+        },
+        {
+          "source": "SearXNG News",
+          "source_type": "web_search",
+          "status": "success",
+          "retrieved": 13,
+          "stored": 0,
+          "duplicates": 1,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 1.625
+        }
+      ],
+      "discovery_cache_hit": false,
+      "enrichment_counts": {
+        "cached": 15,
+        "skipped": 5
+      },
+      "duration_seconds": 2.641,
+      "article_count": 40,
+      "archive_results": 28,
+      "live_results": 12,
+      "results": [
+        {
+          "title": "فوضى داخل \"ميتا\".. موظفون يكشفون أسرار مراقبة المحتوى بالذكاء الاصطناعي",
+          "source_name": "Al Jazeera Arabic",
+          "source_url": "https://www.aljazeera.net/tech/2026/11/29/%d9%81%d9%88%d8%b6%d9%89-%d8%af%d8%a7%d8%ae%d9%84-%d9%85%d9%8a%d8%aa%d8%a7-%d9%85%d9%88%d8%b8%d9%81%d9%88%d9%86-%d9%8a%d9%83%d8%b4%d9%81%d9%88%d9%86-%d8%a3%d8%b3%d8%b1%d8%a7%d8%b1?traffic_source=rss",
+          "origin": "archive",
+          "published_at": "2026-11-29T06:37:18Z",
+          "relevance_score": 18.9899,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "Al Jazeera requires prior written permission for automated scraping",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الذكاء الاصطناعي.. فاتورة بيئية ثقيلة",
+          "source_name": "France 24 Arabic",
+          "source_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%B9%D9%84%D9%89-%D9%87%D8%B0%D9%87-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6/20261127-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9-%D8%AB%D9%82%D9%8A%D9%84%D8%A9",
+          "origin": "archive",
+          "published_at": "2026-11-27T14:22:00Z",
+          "relevance_score": 18.934,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "ارتفاع أسعار خوادم الذكاء الاصطناعي بنسبة تصل إلى 45%",
+          "source_name": "ArabHardware",
+          "source_url": "https://arabhardware.net/post-55222",
+          "origin": "archive",
+          "published_at": "2026-11-24T05:02:44Z",
+          "relevance_score": 18.821,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الذكاء الاصطناعي في مختبرات الإنجاب: أداة جديدة لرصد أندر الخلايا المنوية",
+          "source_name": "BBC Arabic",
+          "source_url": "https://www.bbc.com/arabic/watch/cxvg2n7n9qmro?at_medium=RSS&at_campaign=rss",
+          "origin": "archive",
+          "published_at": "2026-11-23T16:42:26Z",
+          "relevance_score": 18.8039,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "BBC prohibits automated scraping without permission",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "DW تتحقق: كيف يمكنني التعرف على الصور المبتكرة بواسطة الذكاء الاصطناعي؟",
+          "source_name": "DW Arabic",
+          "source_url": "https://www.dw.com/ar/dw-تتحقق-كيف-يمكنني-التعرف-على-الصور-المبتكرة-بواسطة-الذكاء-الاصطناعي؟/a-79959704?maca=ara-rss-ar-all-1125-rdf",
+          "origin": "archive",
+          "published_at": "2026-11-20T06:14:00Z",
+          "relevance_score": 18.6893,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "DW requires prior written permission for automated scraping",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "وول ستريت تغلق على ارتفاع مع تعافي أسهم الذكاء الاصطناعي",
+          "source_name": "Al Jazeera Arabic",
+          "source_url": "https://www.aljazeera.net/ebusiness/2026/11/27/%d9%88%d9%88%d9%84-%d8%b3%d8%aa%d8%b1%d9%8a%d8%aa-%d8%aa%d8%ba%d9%84%d9%82-%d8%b9%d9%84%d9%89-%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%85%d8%b9-%d8%aa%d8%b9%d8%a7%d9%81%d9%8a-%d8%a3%d8%b3%d9%87%d9%85?traffic_source=rss",
+          "origin": "archive",
+          "published_at": "2026-11-27T16:43:36Z",
+          "relevance_score": 18.5873,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "Al Jazeera requires prior written permission for automated scraping",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "غوتيريس يدعو إلى تحرك عالمي لإدارة مخاطر الذكاء الاصطناعي وإقرار آلية رقابية خلال عام",
+          "source_name": "France 24 Arabic",
+          "source_url": "https://www.france24.com/ar/%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7/20261124-%D8%BA%D9%88%D8%AA%D9%8A%D8%B1%D9%8A%D8%B3-%D8%AA%D8%AD%D8%B1%D9%83-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A5%D9%82%D8%B1%D8%A7%D8%B1-%D8%A2%D9%84%D9%8A%D8%A9-%D8%B1%D9%82%D8%A7%D8%A8%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%B9%D8%A7%D9%85",
+          "origin": "archive",
+          "published_at": "2026-11-24T09:51:20Z",
+          "relevance_score": 18.4777,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الذكاء الاصطناعي يقترب من حساباتك المصرفية.. فمن يتحمل ثمن أخطائه المالية؟",
+          "source_name": "Al Jazeera Arabic",
+          "source_url": "https://www.aljazeera.net/video/2026/11/24/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%8a%d9%82%d8%aa%d8%b1%d8%a8-%d9%85%d9%86-%d8%ad%d8%b3%d8%a7%d8%a8%d8%a7%d8%aa%d9%83?traffic_source=rss",
+          "origin": "archive",
+          "published_at": "2026-11-24T17:08:42Z",
+          "relevance_score": 18.1378,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "Al Jazeera requires prior written permission for automated scraping",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الذكاء الاصطناعي في المدارس.. هل يعزز التعلم أم يضعف التفكير؟",
+          "source_name": "DW Arabic",
+          "source_url": "https://www.dw.com/ar/الذكاء-الاصطناعي-في-المدارس-هل-يعزز-التعلم-أم-يضعف-التفكير؟/a-79907799?maca=ara-rss-ar-all-1125-rdf",
+          "origin": "archive",
+          "published_at": "2026-11-13T05:54:00Z",
+          "relevance_score": 18.1055,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "DW requires prior written permission for automated scraping",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "6 اتجاهات تُعيد رسم مستقبل السفر العالمي بالذكاء الاصطناعي في 2027",
+          "source_name": "sabq.org",
+          "source_url": "https://sabq.org/article/6pb41rf",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الذكاء الاصطناعي",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "original_topic": "الزراعة",
+      "queries_used": [
+        "الزراعة",
+        "الزراعة الحديثة"
+      ],
+      "expansion": {
+        "status": "used",
+        "queries": [
+          "الزراعة الحديثة"
+        ],
+        "reason": null,
+        "cached": true
+      },
+      "source_results": [
+        {
+          "source": "rss archive",
+          "source_type": "rss",
+          "status": "success",
+          "retrieved": 0,
+          "stored": 0,
+          "duplicates": 0,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 0.0
+        },
+        {
+          "source": "SearXNG News",
+          "source_type": "web_search",
+          "status": "success",
+          "retrieved": 20,
+          "stored": 0,
+          "duplicates": 2,
+          "skipped": 0,
+          "errors": [],
+          "duration_seconds": 0.0
+        }
+      ],
+      "discovery_cache_hit": true,
+      "enrichment_counts": {
+        "cached": 15
+      },
+      "duration_seconds": 0.094,
+      "article_count": 15,
+      "archive_results": 0,
+      "live_results": 15,
+      "results": [
+        {
+          "title": "«الزراعة»: تلقيح أكثر من مليون رأس من الأبقار والجاموس اصطناعيًا حتى نهاية أكتوبر 2026",
+          "source_name": "almasryalyoum.com",
+          "source_url": "https://www.almasryalyoum.com/news/details/4423557",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة: تلقيح أكثر من مليون رأس من الأبقار والجاموس اصطناعيًا خلال 2026",
+          "source_name": "elbalad.news",
+          "source_url": "https://www.elbalad.news/7198488",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "ورشة عمل بدمشق حول الجيل القادم من الزراعة في سوريا ينظمها ‏إيكاردا و ‏IWMI",
+          "source_name": "sana.sy",
+          "source_url": "https://sana.sy/economy/syrian-economy/2648137/",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "\"الزراعة\" تكلف لجنة الإرشاد الزراعي بالمرور على زراعات القمح بالدقهلية",
+          "source_name": "dostor.org",
+          "source_url": "https://www.dostor.org/5794450",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "زراعة الطفيلة تدرب المزارعين على تقنيات الزراعة المائية وترشيد المياه",
+          "source_name": "msn.com",
+          "source_url": "https://www.msn.com/ar-ae/technology/general/%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D8%A9-%D8%AA%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%B1%D8%B9%D9%8A%D9%86-%D8%B9%D9%84%D9%89-%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-%D9%88%D8%AA%D8%B1%D8%B4%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87/ar-AA2iqmXD",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة تعلن انطلاق الخطة الشتوية لمحصول الحنطة بواسط",
+          "source_name": "kalimaiq.com",
+          "source_url": "https://kalimaiq.com/news/details/74411",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "وكيل الزراعة بالإسماعيلية يتفقد المزرعة الإرشادية بنفيشة (صور)",
+          "source_name": "vetogate.com",
+          "source_url": "https://www.vetogate.com/5779984",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 18.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "الزراعة: المعمل المرجعي للرقابة على الإنتاج الداجني بجمصة يجتاز الاعتماد الدولي",
+          "source_name": "elbalad.news",
+          "source_url": "https://www.elbalad.news/7197221",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 17.65,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "«الزراعة» تضبط 27 طنًا من المواد الخام و5 آلاف عبوة مبيدات مخالفة داخل مصنع غير مرخص بالعبور",
+          "source_name": "almasryalyoum.com",
+          "source_url": "https://www.almasryalyoum.com/news/details/4419911",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 17.65,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        },
+        {
+          "title": "بزشكيان: يمكن تجاوز الزراعة التقليدية من خلال التعليم واستخدام التقنيات الحديثة",
+          "source_name": "ar.irna.ir",
+          "source_url": "https://ar.irna.ir/news/86333618/بزشكيان-يمكن-تجاوز-الزراعة-التقليدية-من-خلال-التعليم-واستخدام",
+          "origin": "live",
+          "published_at": null,
+          "relevance_score": 12.0,
+          "matched_query": "الزراعة",
+          "scraping_status": "skipped",
+          "scraping_error": "publisher_policy_not_approved",
+          "main_image_url": null,
+          "extracted_text_complete": false
+        }
+      ]
+    }
+  ]
+}

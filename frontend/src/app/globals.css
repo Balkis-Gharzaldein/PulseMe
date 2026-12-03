@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --nav-height: 104px;
   --navy: #0b1f3a;
   --navy-soft: #163457;
   --teal: #0fa3a3;
@@ -26,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
 }
 
 body {
@@ -42,6 +43,23 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  line-height: 1.65;
+}
+
+section[id] {
+  scroll-margin-block-start: 16px;
+}
+
+html[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] .uppercase {
+  letter-spacing: normal;
+}
+
+bdi {
+  unicode-bidi: isolate;
 }
 
 ::selection {

@@ -15,7 +15,8 @@ export function Hero() {
   return (
     <section
       id="overview"
-      className="relative flex min-h-[94svh] items-center justify-center overflow-hidden px-4 pb-16 pt-28 sm:px-6"
+      className="relative flex items-center justify-center overflow-hidden px-4 py-12 sm:px-6"
+      style={{ minHeight: "calc(100svh - var(--nav-height))" }}
     >
       <div
         className="hero-orb animate-float"
@@ -84,7 +85,7 @@ export function Hero() {
           </button>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] bg-white/70 px-3.5 py-2 text-[0.74rem] font-semibold text-[color:var(--muted)]">
             <Sparkles size={13} style={{ color: "var(--teal)" }} />
-            GDELT · RSS · Web
+            {messages.heroSources}
           </span>
         </div>
 

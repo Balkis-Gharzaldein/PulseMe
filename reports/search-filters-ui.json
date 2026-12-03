@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "fixture_responses": true,
+  "model_loads": 0,
+  "search_requests": 1,
+  "checks": [
+    "seven-day default off and request binding",
+    "publisher multi-select counts/removal",
+    "selection preserved across language and analysis updates",
+    "validation error switches language",
+    "existing partial warning switches language",
+    "analysis outcome switches language",
+    "hero badge translated without GDELT"
+  ],
+  "page_errors": []
+}

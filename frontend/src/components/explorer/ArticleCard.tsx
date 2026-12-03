@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, Clock3, ExternalLink, Sparkles } from "lucide-react";
 import type { FreshArticle } from "@/lib/api/types";
 import { analyzeArticle } from "@/lib/analysis/article";
+import { ArticleNlp } from "@/components/insights/NlpInsights";
 import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { formatDate } from "@/lib/format";
 import { publisherColor, publisherInitial } from "@/lib/sources";
@@ -32,11 +33,19 @@ export function ArticleCard({ article, index }: { article: FreshArticle; index: 
   const { locale, messages } = useI18n();
   const [open, setOpen] = useState(false);
   const analysis = useMemo(() => analyzeArticle(article), [article]);
-  const date = formatDate(article.published_at, locale) ?? messages.unknownDate;
+  const formattedDate = formatDate(article.published_at, locale);
+  const date = formattedDate ? `${article.date_is_estimated ? `${messages.estimatedDate} ` : ""}${formattedDate}` : messages.unknownDate;
+  const dateSource = article.date_source === "rss" ? messages.dateSourceRss
+    : article.date_source === "publisher" ? messages.dateSourcePublisher
+    : article.date_source === "search_relative" ? messages.dateSourceEstimate
+    : article.date_source === "search" ? messages.dateSourceSearch : messages.unknownDate;
+  const dateEvidence = [dateSource, article.date_original_text].filter(Boolean).join(" · ");
   const language = languageKey(article.language);
   const languageLabel = language === "ar" ? messages.languageAr : language === "en" ? messages.languageEn : messages.languageOther;
   const contentLabel =
-    article.content_type === "full"
+    article.extracted_text
+      ? messages.contentExtracted
+      : article.content_type === "full"
       ? messages.contentFull
       : article.content_type === "excerpt"
         ? messages.contentExcerpt
@@ -56,16 +65,17 @@ export function ArticleCard({ article, index }: { article: FreshArticle; index: 
       style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
     >
       <div className="p-5">
+        {article.main_image_url ? <img src={article.main_image_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(event) => { event.currentTarget.style.display = "none"; }} className="mb-4 h-40 w-full rounded-2xl object-cover" /> : null}
         <div className="flex items-start gap-3">
           <span className="avatar-tile h-10 w-10 text-sm" style={{ background: publisherColor(article.source_name) }}>
             {publisherInitial(article.source_name)}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="truncate text-[0.82rem] font-bold text-[color:var(--navy)]" dir="auto">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <bdi className="max-w-full truncate text-[0.82rem] font-bold text-[color:var(--navy)]" dir="auto">
                 {article.source_name}
-              </span>
-              <span className="shrink-0 text-[0.7rem] text-slate-400">{date}</span>
+              </bdi>
+              <time dateTime={article.published_at ?? undefined} title={dateEvidence} className="max-w-full text-[0.7rem] leading-5 text-slate-500"><bdi>{date}</bdi></time>
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               <Badge>{languageLabel}</Badge>
@@ -116,6 +126,7 @@ export function ArticleCard({ article, index }: { article: FreshArticle; index: 
 
       {open ? (
         <div className="analysis-open border-t border-[color:var(--line)] bg-[#fbfcfe] p-5">
+          <ArticleNlp article={article} />
           <div className="grid gap-5 sm:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="text-[0.68rem] font-black uppercase tracking-[0.18em] text-slate-400">
@@ -142,6 +153,7 @@ export function ArticleCard({ article, index }: { article: FreshArticle; index: 
             <dl className="grid grid-cols-2 gap-2">
               <Fact label={messages.sourceLabel} value={article.source_name} />
               <Fact label={messages.publishedLabel} value={date} />
+              {article.modified_at ? <Fact label={messages.modifiedLabel} value={formatDate(article.modified_at, locale) ?? messages.unknownDate} /> : null}
               <Fact label={messages.languageLabel} value={languageLabel} />
               <Fact label={messages.contentTypeLabel} value={contentLabel} />
             </dl>

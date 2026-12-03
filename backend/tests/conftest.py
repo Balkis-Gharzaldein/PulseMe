@@ -21,6 +21,7 @@ from app.database import models  # noqa: F401
 from app.database.connection import init_db
 from app.schemas.article import ArticleCreate, ContentType, SourceType
 from app.services.article_enrichment import reset_enrichment_state
+from app.services.query_expansion import reset_expansion_state
 from app.utils.http import HttpClient
 
 
@@ -28,9 +29,11 @@ from app.utils.http import HttpClient
 def reset_shared_gdelt_gate():
     reset_gdelt_gate()
     reset_enrichment_state()
+    reset_expansion_state()
     yield
     reset_gdelt_gate()
     reset_enrichment_state()
+    reset_expansion_state()
 
 
 @pytest.fixture
@@ -47,6 +50,10 @@ def settings(tmp_path) -> Settings:
         gdelt_max_retries=0,
         scheduler_enabled=False,
         enrichment_enabled=False,
+        analysis_enabled=False,
+        resource_strict_mode=False,
+        search_provider="brave",
+        query_expansion_enabled=False,
         log_json=False,
     )
 

@@ -7,6 +7,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.schemas.analysis import AnalysisResult
 from app.schemas.article import ContentType, SourceType
 from app.schemas.enrichment import EnrichmentFields
 from app.utils.dates import ensure_utc
@@ -104,6 +105,7 @@ class FreshArticle(EnrichmentFields):
     """
 
     id: int | None = None
+    analysis: AnalysisResult | None = None
     is_new: bool = False
     title: str
     content: str | None = None

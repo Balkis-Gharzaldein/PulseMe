@@ -1,0 +1,872 @@
+{
+  "before": {
+    "rows": 852,
+    "sha256": "e05692ef8ba064e50637739125d3800f80dc9be71b43cec4e485ff69cad9fb22"
+  },
+  "backfill": {},
+  "backfill_seconds": 0.1490884000013466,
+  "archive_counts": {
+    "skipped": 6,
+    "success": 846
+  },
+  "sentiment_rows": 846,
+  "entity_mentions": 5996,
+  "live_input_source": "fresh SearXNG discovery, captured before model load",
+  "first": {
+    "seconds": 1.827461899998525,
+    "inference_calls": 5,
+    "statuses": {
+      "analyzed": 10
+    },
+    "results": [
+      {
+        "key": "https://www.almasryalyoum.com/news/details/4426019",
+        "fingerprint": "23f79530a3e7e431424a002ad086ca3afe3894e77cdbe50bf27cce8e780de2c4",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7812262773513794,
+          "scores": {
+            "positive": 0.21521775424480438,
+            "negative": 0.0035558859817683697,
+            "neutral": 0.7812262773513794
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "بالب",
+            "confidence": 0.9222326874732971,
+            "start_char": 78,
+            "end_char": 82
+          },
+          {
+            "label": "LOC",
+            "text": "حي",
+            "confidence": 0.9182350635528564,
+            "start_char": 82,
+            "end_char": 84
+          },
+          {
+            "label": "LOC",
+            "text": "رة",
+            "confidence": 0.6266501545906067,
+            "start_char": 84,
+            "end_char": 86
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.aljarida.com/article/152218",
+        "fingerprint": "74b393064575a7b1a4e0b5b0c80252bcaa013ca1ae378b437a3fad3f103ff426",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.80919349193573,
+          "scores": {
+            "positive": 0.010642816312611103,
+            "negative": 0.1801636517047882,
+            "neutral": 0.80919349193573
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.almasryalyoum.com/news/details/4425589",
+        "fingerprint": "f5478eeb3f5e93298a46da173a888f864e931af57926cdb9561fd22f4e5362d0",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8696767687797546,
+          "scores": {
+            "positive": 0.018145298585295677,
+            "negative": 0.11217798292636871,
+            "neutral": 0.8696767687797546
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/872029-الزراعة-تصدير-530-الف-راس-من-الضان-والمنتجات-الاردنية-تصل-اسواق-السويد-وكندا-وبريطانيا",
+        "fingerprint": "dbd945403446f4cbdfa9d381facd921a50481eb0b2dd6322085a68086181c53f",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8330459594726562,
+          "scores": {
+            "positive": 0.16507473587989807,
+            "negative": 0.0018792565679177642,
+            "neutral": 0.8330459594726562
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "السويد",
+            "confidence": 0.9980364441871643,
+            "start_char": 67,
+            "end_char": 73
+          },
+          {
+            "label": "LOC",
+            "text": "وكن",
+            "confidence": 0.9777241349220276,
+            "start_char": 74,
+            "end_char": 77
+          },
+          {
+            "label": "LOC",
+            "text": "دا",
+            "confidence": 0.9696133732795715,
+            "start_char": 77,
+            "end_char": 79
+          },
+          {
+            "label": "LOC",
+            "text": "وبريطانيا",
+            "confidence": 0.9819077849388123,
+            "start_char": 80,
+            "end_char": 89
+          },
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.8980553150177002,
+            "start_char": 90,
+            "end_char": 93
+          },
+          {
+            "label": "ORG",
+            "text": "ني",
+            "confidence": 0.3882654905319214,
+            "start_char": 93,
+            "end_char": 95
+          },
+          {
+            "label": "PER",
+            "text": "صا",
+            "confidence": 0.9807703495025635,
+            "start_char": 116,
+            "end_char": 118
+          },
+          {
+            "label": "PER",
+            "text": "ئب خريسات",
+            "confidence": 0.9820683201154073,
+            "start_char": 118,
+            "end_char": 127
+          },
+          {
+            "label": "MISC",
+            "text": "دينار",
+            "confidence": 0.9747889637947083,
+            "start_char": 165,
+            "end_char": 170
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.youm7.com/story/2026/12/1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%8A%D8%B2%D9%88%D8%B1-%D9%85%D8%B5%D8%A7%D8%A8%D9%8A-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D9%88%D9%8A%D8%AA%D9%81%D9%82%D8%AF-%D8%A3%D8%AC%D9%86%D8%AD%D8%A9/7638793",
+        "fingerprint": "03fcfce44aae1bc5e3bc88de9ace783879c8c8eaee77e284c7bf3d3b2889d0fe",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8792728185653687,
+          "scores": {
+            "positive": 0.11916068941354752,
+            "negative": 0.001566510763950646,
+            "neutral": 0.8792728185653687
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "الناس",
+            "confidence": 0.7215549349784851,
+            "start_char": 44,
+            "end_char": 49
+          },
+          {
+            "label": "PER",
+            "text": "علاء فاروق",
+            "confidence": 0.9933956563472748,
+            "start_char": 77,
+            "end_char": 87
+          },
+          {
+            "label": "ORG",
+            "text": "الناس",
+            "confidence": 0.8056055903434753,
+            "start_char": 137,
+            "end_char": 142
+          },
+          {
+            "label": "LOC",
+            "text": "بش",
+            "confidence": 0.9832857251167297,
+            "start_char": 150,
+            "end_char": 152
+          },
+          {
+            "label": "LOC",
+            "text": "برا الخيمة",
+            "confidence": 0.9512344598770142,
+            "start_char": 152,
+            "end_char": 162
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.msn.com/ar-eg/news/featured/%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%AD%D8%B5%D9%8A%D9%86-41-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%B1%D8%A3%D8%B3-%D9%85%D8%A7%D8%B4%D9%8A%D8%A9-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AC%D9%84%D8%AF-%D8%A7%D9%84%D8%B9%D9%82%D8%AF%D9%8A-%D9%88%D8%B7%D8%A7%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/ar-AA2iBp0I",
+        "fingerprint": "bf4ed8aec17ffc9482585cd1a987a72b89acc6542e994d9daae9602e1057dcce",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7954093217849731,
+          "scores": {
+            "positive": 0.2019795924425125,
+            "negative": 0.0026110392063856125,
+            "neutral": 0.7954093217849731
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.sarahanews.net/1414812-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%B9%D8%B2%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%AD",
+        "fingerprint": "ad3fd1f6dd35778d2eb6ada8f0aeded7085182633cb46e778fd26c3e81e321fc",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.5822389125823975,
+          "scores": {
+            "positive": 0.5822389125823975,
+            "negative": 0.0016764313913881779,
+            "neutral": 0.4160846769809723
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "صراحة",
+            "confidence": 0.6050873398780823,
+            "start_char": 53,
+            "end_char": 58
+          },
+          {
+            "label": "PER",
+            "text": "صا",
+            "confidence": 0.9837978482246399,
+            "start_char": 84,
+            "end_char": 86
+          },
+          {
+            "label": "PER",
+            "text": "ئب خريسات",
+            "confidence": 0.9841903845469157,
+            "start_char": 86,
+            "end_char": 95
+          },
+          {
+            "label": "MISC",
+            "text": "دينار",
+            "confidence": 0.9678966403007507,
+            "start_char": 133,
+            "end_char": 138
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.msn.com/ar-ae/money/general/%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D8%AA%D9%86%D8%A7%D9%82%D8%B4-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-2027/ar-AA2iyShL",
+        "fingerprint": "37ccc4ec850218bd6a6a348b0358cbdbc8afabe63fb095445b38cd8d95cd4fbf",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.981584370136261,
+          "scores": {
+            "positive": 0.01700405590236187,
+            "negative": 0.001411651261150837,
+            "neutral": 0.981584370136261
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "عمان",
+            "confidence": 0.9941484928131104,
+            "start_char": 44,
+            "end_char": 48
+          },
+          {
+            "label": "PER",
+            "text": "سليمان",
+            "confidence": 0.9606004953384399,
+            "start_char": 155,
+            "end_char": 161
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.dostor.org/5795675",
+        "fingerprint": "707c9af89050fd82980d6be22415fb87c4c868c2c9bc5906000d11c465dc8315",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7977909445762634,
+          "scores": {
+            "positive": 0.20015497505664825,
+            "negative": 0.002054099692031741,
+            "neutral": 0.7977909445762634
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "بالمن",
+            "confidence": 0.9744399785995483,
+            "start_char": 65,
+            "end_char": 70
+          },
+          {
+            "label": "LOC",
+            "text": "وفية",
+            "confidence": 0.9763785600662231,
+            "start_char": 70,
+            "end_char": 74
+          },
+          {
+            "label": "PER",
+            "text": "علاء فاروق",
+            "confidence": 0.9952748119831085,
+            "start_char": 185,
+            "end_char": 195
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.elbalad.news/7197219",
+        "fingerprint": "d41d6e81d706cdd74e3d16ff6727e2c8b65616ed78fc753136f76a7a4f459bb2",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8339031338691711,
+          "scores": {
+            "positive": 0.16471123695373535,
+            "negative": 0.0013856325531378388,
+            "neutral": 0.8339031338691711
+          }
+        },
+        "entities": [
+          {
+            "label": "MISC",
+            "text": "جنيه",
+            "confidence": 0.9765217304229736,
+            "start_char": 10,
+            "end_char": 14
+          },
+          {
+            "label": "MISC",
+            "text": "البت",
+            "confidence": 0.7458166480064392,
+            "start_char": 18,
+            "end_char": 22
+          },
+          {
+            "label": "LOC",
+            "text": "إندونيسيا",
+            "confidence": 0.7693285644054413,
+            "start_char": 34,
+            "end_char": 43
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      }
+    ]
+  },
+  "repeat": {
+    "seconds": 0.018098200000167708,
+    "inference_calls": 0,
+    "statuses": {
+      "cached": 10
+    },
+    "results": [
+      {
+        "key": "https://www.almasryalyoum.com/news/details/4426019",
+        "fingerprint": "23f79530a3e7e431424a002ad086ca3afe3894e77cdbe50bf27cce8e780de2c4",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7812262773513794,
+          "scores": {
+            "positive": 0.21521775424480438,
+            "negative": 0.0035558859817683697,
+            "neutral": 0.7812262773513794
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "بالب",
+            "confidence": 0.9222326874732971,
+            "start_char": 78,
+            "end_char": 82
+          },
+          {
+            "label": "LOC",
+            "text": "حي",
+            "confidence": 0.9182350635528564,
+            "start_char": 82,
+            "end_char": 84
+          },
+          {
+            "label": "LOC",
+            "text": "رة",
+            "confidence": 0.6266501545906067,
+            "start_char": 84,
+            "end_char": 86
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.aljarida.com/article/152218",
+        "fingerprint": "74b393064575a7b1a4e0b5b0c80252bcaa013ca1ae378b437a3fad3f103ff426",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.80919349193573,
+          "scores": {
+            "positive": 0.010642816312611103,
+            "negative": 0.1801636517047882,
+            "neutral": 0.80919349193573
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.almasryalyoum.com/news/details/4425589",
+        "fingerprint": "f5478eeb3f5e93298a46da173a888f864e931af57926cdb9561fd22f4e5362d0",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8696767687797546,
+          "scores": {
+            "positive": 0.018145298585295677,
+            "negative": 0.11217798292636871,
+            "neutral": 0.8696767687797546
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/872029-الزراعة-تصدير-530-الف-راس-من-الضان-والمنتجات-الاردنية-تصل-اسواق-السويد-وكندا-وبريطانيا",
+        "fingerprint": "dbd945403446f4cbdfa9d381facd921a50481eb0b2dd6322085a68086181c53f",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8330459594726562,
+          "scores": {
+            "positive": 0.16507473587989807,
+            "negative": 0.0018792565679177642,
+            "neutral": 0.8330459594726562
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "السويد",
+            "confidence": 0.9980364441871643,
+            "start_char": 67,
+            "end_char": 73
+          },
+          {
+            "label": "LOC",
+            "text": "وكن",
+            "confidence": 0.9777241349220276,
+            "start_char": 74,
+            "end_char": 77
+          },
+          {
+            "label": "LOC",
+            "text": "دا",
+            "confidence": 0.9696133732795715,
+            "start_char": 77,
+            "end_char": 79
+          },
+          {
+            "label": "LOC",
+            "text": "وبريطانيا",
+            "confidence": 0.9819077849388123,
+            "start_char": 80,
+            "end_char": 89
+          },
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.8980553150177002,
+            "start_char": 90,
+            "end_char": 93
+          },
+          {
+            "label": "ORG",
+            "text": "ني",
+            "confidence": 0.3882654905319214,
+            "start_char": 93,
+            "end_char": 95
+          },
+          {
+            "label": "PER",
+            "text": "صا",
+            "confidence": 0.9807703495025635,
+            "start_char": 116,
+            "end_char": 118
+          },
+          {
+            "label": "PER",
+            "text": "ئب خريسات",
+            "confidence": 0.9820683201154073,
+            "start_char": 118,
+            "end_char": 127
+          },
+          {
+            "label": "MISC",
+            "text": "دينار",
+            "confidence": 0.9747889637947083,
+            "start_char": 165,
+            "end_char": 170
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.youm7.com/story/2026/12/1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%8A%D8%B2%D9%88%D8%B1-%D9%85%D8%B5%D8%A7%D8%A8%D9%8A-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D9%88%D9%8A%D8%AA%D9%81%D9%82%D8%AF-%D8%A3%D8%AC%D9%86%D8%AD%D8%A9/7638793",
+        "fingerprint": "03fcfce44aae1bc5e3bc88de9ace783879c8c8eaee77e284c7bf3d3b2889d0fe",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8792728185653687,
+          "scores": {
+            "positive": 0.11916068941354752,
+            "negative": 0.001566510763950646,
+            "neutral": 0.8792728185653687
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "الناس",
+            "confidence": 0.7215549349784851,
+            "start_char": 44,
+            "end_char": 49
+          },
+          {
+            "label": "PER",
+            "text": "علاء فاروق",
+            "confidence": 0.9933956563472748,
+            "start_char": 77,
+            "end_char": 87
+          },
+          {
+            "label": "ORG",
+            "text": "الناس",
+            "confidence": 0.8056055903434753,
+            "start_char": 137,
+            "end_char": 142
+          },
+          {
+            "label": "LOC",
+            "text": "بش",
+            "confidence": 0.9832857251167297,
+            "start_char": 150,
+            "end_char": 152
+          },
+          {
+            "label": "LOC",
+            "text": "برا الخيمة",
+            "confidence": 0.9512344598770142,
+            "start_char": 152,
+            "end_char": 162
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.msn.com/ar-eg/news/featured/%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%AD%D8%B5%D9%8A%D9%86-41-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%B1%D8%A3%D8%B3-%D9%85%D8%A7%D8%B4%D9%8A%D8%A9-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AC%D9%84%D8%AF-%D8%A7%D9%84%D8%B9%D9%82%D8%AF%D9%8A-%D9%88%D8%B7%D8%A7%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/ar-AA2iBp0I",
+        "fingerprint": "bf4ed8aec17ffc9482585cd1a987a72b89acc6542e994d9daae9602e1057dcce",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7954093217849731,
+          "scores": {
+            "positive": 0.2019795924425125,
+            "negative": 0.0026110392063856125,
+            "neutral": 0.7954093217849731
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.sarahanews.net/1414812-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%B9%D8%B2%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%AD",
+        "fingerprint": "ad3fd1f6dd35778d2eb6ada8f0aeded7085182633cb46e778fd26c3e81e321fc",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.5822389125823975,
+          "scores": {
+            "positive": 0.5822389125823975,
+            "negative": 0.0016764313913881779,
+            "neutral": 0.4160846769809723
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "صراحة",
+            "confidence": 0.6050873398780823,
+            "start_char": 53,
+            "end_char": 58
+          },
+          {
+            "label": "PER",
+            "text": "صا",
+            "confidence": 0.9837978482246399,
+            "start_char": 84,
+            "end_char": 86
+          },
+          {
+            "label": "PER",
+            "text": "ئب خريسات",
+            "confidence": 0.9841903845469157,
+            "start_char": 86,
+            "end_char": 95
+          },
+          {
+            "label": "MISC",
+            "text": "دينار",
+            "confidence": 0.9678966403007507,
+            "start_char": 133,
+            "end_char": 138
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.msn.com/ar-ae/money/general/%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D8%AA%D9%86%D8%A7%D9%82%D8%B4-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-2027/ar-AA2iyShL",
+        "fingerprint": "37ccc4ec850218bd6a6a348b0358cbdbc8afabe63fb095445b38cd8d95cd4fbf",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.981584370136261,
+          "scores": {
+            "positive": 0.01700405590236187,
+            "negative": 0.001411651261150837,
+            "neutral": 0.981584370136261
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "عمان",
+            "confidence": 0.9941484928131104,
+            "start_char": 44,
+            "end_char": 48
+          },
+          {
+            "label": "PER",
+            "text": "سليمان",
+            "confidence": 0.9606004953384399,
+            "start_char": 155,
+            "end_char": 161
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.dostor.org/5795675",
+        "fingerprint": "707c9af89050fd82980d6be22415fb87c4c868c2c9bc5906000d11c465dc8315",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7977909445762634,
+          "scores": {
+            "positive": 0.20015497505664825,
+            "negative": 0.002054099692031741,
+            "neutral": 0.7977909445762634
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "بالمن",
+            "confidence": 0.9744399785995483,
+            "start_char": 65,
+            "end_char": 70
+          },
+          {
+            "label": "LOC",
+            "text": "وفية",
+            "confidence": 0.9763785600662231,
+            "start_char": 70,
+            "end_char": 74
+          },
+          {
+            "label": "PER",
+            "text": "علاء فاروق",
+            "confidence": 0.9952748119831085,
+            "start_char": 185,
+            "end_char": 195
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      },
+      {
+        "key": "https://www.elbalad.news/7197219",
+        "fingerprint": "d41d6e81d706cdd74e3d16ff6727e2c8b65616ed78fc753136f76a7a4f459bb2",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8339031338691711,
+          "scores": {
+            "positive": 0.16471123695373535,
+            "negative": 0.0013856325531378388,
+            "neutral": 0.8339031338691711
+          }
+        },
+        "entities": [
+          {
+            "label": "MISC",
+            "text": "جنيه",
+            "confidence": 0.9765217304229736,
+            "start_char": 10,
+            "end_char": 14
+          },
+          {
+            "label": "MISC",
+            "text": "البت",
+            "confidence": 0.7458166480064392,
+            "start_char": 18,
+            "end_char": 22
+          },
+          {
+            "label": "LOC",
+            "text": "إندونيسيا",
+            "confidence": 0.7693285644054413,
+            "start_char": 34,
+            "end_char": 43
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:29:26.518826Z"
+      }
+    ]
+  },
+  "archive_api_results": 36,
+  "archive_api_with_sentiment": 36,
+  "live_keys": [
+    "https://www.almasryalyoum.com/news/details/4426019",
+    "https://www.aljarida.com/article/152218",
+    "https://www.almasryalyoum.com/news/details/4425589",
+    "https://www.khaberni.com/news/872029-الزراعة-تصدير-530-الف-راس-من-الضان-والمنتجات-الاردنية-تصل-اسواق-السويد-وكندا-وبريطانيا",
+    "https://www.youm7.com/story/2026/12/1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%8A%D8%B2%D9%88%D8%B1-%D9%85%D8%B5%D8%A7%D8%A8%D9%8A-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82-%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D9%88%D9%8A%D8%AA%D9%81%D9%82%D8%AF-%D8%A3%D8%AC%D9%86%D8%AD%D8%A9/7638793",
+    "https://www.msn.com/ar-eg/news/featured/%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%AD%D8%B5%D9%8A%D9%86-41-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%B1%D8%A3%D8%B3-%D9%85%D8%A7%D8%B4%D9%8A%D8%A9-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AC%D9%84%D8%AF-%D8%A7%D9%84%D8%B9%D9%82%D8%AF%D9%8A-%D9%88%D8%B7%D8%A7%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/ar-AA2iBp0I",
+    "https://www.sarahanews.net/1414812-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AA%D8%B9%D8%B2%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%AD",
+    "https://www.msn.com/ar-ae/money/general/%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D8%AA%D9%86%D8%A7%D9%82%D8%B4-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-2027/ar-AA2iyShL",
+    "https://www.dostor.org/5795675",
+    "https://www.elbalad.news/7197219"
+  ],
+  "after": {
+    "rows": 852,
+    "sha256": "e05692ef8ba064e50637739125d3800f80dc9be71b43cec4e485ff69cad9fb22"
+  },
+  "original_article_fields_preserved": true
+}

@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from app.api.deps import SessionDep
 from app.database.repository import ArticleRepository
 from app.schemas.article import ArticleListResponse, ArticleOut, SourceType
+from app.services.analysis_service import attach_analysis
 from app.utils.dates import ensure_utc
 
 router = APIRouter(prefix="/articles", tags=["articles"])
@@ -58,7 +59,7 @@ async def list_articles(
     )
     pages = (total + page_size - 1) // page_size if total else 0
     return ArticleListResponse(
-        items=[ArticleOut.model_validate(item) for item in items],
+        items=await attach_analysis(session, [ArticleOut.model_validate(item) for item in items]),
         total=total,
         page=page,
         page_size=page_size,
@@ -79,4 +80,5 @@ async def get_article(article_id: int, session: SessionDep) -> ArticleOut:
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Article {article_id} not found",
         )
-    return ArticleOut.model_validate(article)
+    attached = await attach_analysis(session, [ArticleOut.model_validate(article)])
+    return attached[0]

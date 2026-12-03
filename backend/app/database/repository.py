@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models import Article
 from app.schemas.article import ArticleCreate, SourceType
+from app.schemas.publication import PublicationDate
 
 logger = logging.getLogger("pulseme.repository")
 
@@ -66,6 +67,29 @@ class ArticleRepository:
     async def get_by_id(self, article_id: int) -> Article | None:
         return await self.session.get(Article, article_id)
 
+    async def publication_evidence(self, urls: list[str]) -> dict[str, dict]:
+        if not urls:
+            return {}
+        rows = (await self.session.scalars(select(Article).where(
+            Article.canonical_url.in_(urls)
+        ))).all()
+        evidence = {row.canonical_url: self.publication_for(row) for row in rows}
+        await self.session.commit()
+        return evidence
+
+    @staticmethod
+    def publication_for(row: Article) -> dict:
+        published = row.published_at or row.publisher_published_at
+        reported_source = {"rss": "rss", "website": "publisher"}.get(row.source_type, "search")
+        source = reported_source if row.published_at else (
+            "publisher" if row.publisher_published_at else "unknown"
+        )
+        return PublicationDate(
+            published_at=published, modified_at=row.publisher_modified_at, date_source=source,
+            date_precision="timestamp" if row.published_at else row.publisher_date_precision,
+            date_observed_at=row.last_scraping_attempt if source == "publisher" else None,
+        ).model_dump()
+
     async def enrichment_candidates(self, cutoff: datetime, limit: int) -> list[int]:
         result = await self.session.scalars(
             select(Article.id).where(
@@ -106,7 +130,8 @@ class ArticleRepository:
         await self.session.commit()
 
     async def search_archive(
-        self, expression: str, sources: list[str], limit: int = 500
+        self, expression: str, sources: list[str], limit: int = 500,
+        *, start_date: datetime | None = None, end_date: datetime | None = None,
     ) -> list[Article]:
         if not expression or not sources:
             return []
@@ -118,9 +143,15 @@ class ArticleRepository:
             "WHERE articles_fts MATCH :query AND "
             "((:rss = 1 AND a.source_type = 'rss') OR "
             "(:website = 1 AND a.source_type = 'website')) "
+            "AND (:start_date IS NULL OR julianday(COALESCE(a.published_at, "
+            "a.publisher_published_at)) >= julianday(:start_date)) "
+            "AND (:end_date IS NULL OR julianday(COALESCE(a.published_at, "
+            "a.publisher_published_at)) <= julianday(:end_date)) "
             "ORDER BY bm25(articles_fts, 6.0, 3.0, 1.0), a.published_at DESC LIMIT :limit"
         ), {"query": expression, "rss": int("rss" in sources),
-            "website": int("website" in sources), "limit": limit})).scalars().all()
+            "website": int("website" in sources), "limit": limit,
+            "start_date": start_date.isoformat() if start_date else None,
+            "end_date": end_date.isoformat() if end_date else None})).scalars().all()
         if not ids:
             return []
         return list((await self.session.scalars(select(Article).where(Article.id.in_(ids)))).all())

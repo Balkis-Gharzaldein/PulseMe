@@ -46,13 +46,15 @@ function EmptyResults({ title, body }: { title: string; body: string }) {
   );
 }
 
-export function ExplorerSection({ phase, articles, query, keywords, notice }: { phase: Phase; articles: FreshArticle[]; query: string; keywords: string[]; notice?: string | null }) {
-  const { messages } = useI18n();
+export function ExplorerSection({ phase, articles, query, keywords, notice, emptyTitle, relatedQueries = [] }: { phase: Phase; articles: FreshArticle[]; query: string; keywords: string[]; notice?: string | null; emptyTitle?: string; relatedQueries?: string[] }) {
+  const { locale, messages } = useI18n();
   const [text, setText] = useState("");
   const [sourceFilter, setSourceFilter] = useState<SourceType | "all">("all");
   const [languageFilter, setLanguageFilter] = useState("all");
   const [sort, setSort] = useState<SortMode>("relevance");
   const [grouped, setGrouped] = useState(false);
+  const [publishers, setPublishers] = useState<string[]>([]);
+  const resultIdentity = articles.map(a => a.canonical_url || a.source_url).join("|");
 
   useEffect(() => {
     setText("");
@@ -60,7 +62,23 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
     setLanguageFilter("all");
     setSort("relevance");
     setGrouped(false);
-  }, [articles]);
+    setPublishers([]);
+  }, [resultIdentity, query]);
+
+  const publisherOptions = useMemo(() => {
+    const options = new Map<string, { key: string; label: string; count: number }>();
+    for (const article of articles) {
+      const label = article.source_name.trim();
+      const key = label.toLowerCase();
+      const entry = options.get(key);
+      if (entry) entry.count += 1;
+      else options.set(key, { key, label, count: 1 });
+    }
+    return [...options.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale));
+  }, [articles, locale]);
+
+  const togglePublisher = (key: string) => setPublishers(current =>
+    current.includes(key) ? current.filter(value => value !== key) : [...current, key]);
 
   const sourceOptions = useMemo(
     () => SOURCE_TYPE_ORDER.filter((type) => articles.some((article) => article.source_type === type)),
@@ -84,6 +102,7 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
       .filter((article) => {
         if (sourceFilter !== "all" && article.source_type !== sourceFilter) return false;
         if (languageFilter !== "all" && languageKey(article.language) !== languageFilter) return false;
+        if (publishers.length && !publishers.includes(article.source_name.trim().toLowerCase())) return false;
         if (!needle) return true;
         return normalizeForMatch([article.title, article.excerpt, article.content, article.source_name].join(" ")).includes(needle);
       })
@@ -99,13 +118,13 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
         if (Number.isNaN(rightTime)) return -1;
         return sort === "oldest" ? leftTime - rightTime : rightTime - leftTime;
       });
-  }, [articles, languageFilter, relevanceScores, sort, sourceFilter, text]);
+  }, [articles, languageFilter, publishers, relevanceScores, sort, sourceFilter, text]);
 
   const groups = useMemo(
     () => SOURCE_TYPE_ORDER.map((type) => ({ type, items: filtered.filter((article) => article.source_type === type) })).filter((group) => group.items.length),
     [filtered],
   );
-  const hasFilters = Boolean(text || sourceFilter !== "all" || languageFilter !== "all" || sort !== "relevance" || grouped);
+  const hasFilters = Boolean(text || publishers.length || sourceFilter !== "all" || languageFilter !== "all" || sort !== "relevance" || grouped);
 
   const clearFilters = () => {
     setText("");
@@ -113,6 +132,7 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
     setLanguageFilter("all");
     setSort("relevance");
     setGrouped(false);
+    setPublishers([]);
   };
 
   const subtitle = query ? formatMessage(messages.resultsFor, { q: query }) : messages.resultsSubtitle;
@@ -128,13 +148,14 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
         />
 
         <div className="mt-7">
+          {phase === "ready" && relatedQueries.length ? <div className="mb-4 flex flex-wrap items-center gap-2 text-[0.74rem] text-slate-500"><span>{messages.searchesUsed}</span>{relatedQueries.map((value) => <span className="chip" key={value} dir="auto">{value}</span>)}</div> : null}
           {notice && articles.length > 0 ? <p role="status" className="mb-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">{notice}</p> : null}
           {phase === "loading" ? (
             <div className="grid gap-3 md:grid-cols-2"><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /></div>
           ) : phase === "idle" ? (
             <EmptyResults title={messages.emptyTitle} body={messages.emptyBody} />
           ) : phase === "error" || articles.length === 0 ? (
-            <EmptyResults title={messages.noResultsTitle} body={notice || messages.noResultsBody} />
+            <EmptyResults title={emptyTitle || messages.noResultsTitle} body={notice || messages.noResultsBody} />
           ) : (
             <>
               <div className="card p-3 sm:p-4">
@@ -145,7 +166,7 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
                     {text ? <button type="button" onClick={() => setText("")} className="text-slate-400" aria-label={messages.clearFilters}><X size={15} /></button> : null}
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="segmented shrink-0" role="group" aria-label="Sort">
+                    <div className="segmented shrink-0" role="group" aria-label={messages.sortLabel}>
                       <button type="button" data-active={sort === "relevance"} onClick={() => setSort("relevance")}>{messages.sortRelevant}</button>
                       <button type="button" data-active={sort === "newest"} onClick={() => setSort("newest")}>{messages.sortNewest}</button>
                       <button type="button" data-active={sort === "oldest"} onClick={() => setSort("oldest")}>{messages.sortOldest}</button>
@@ -164,10 +185,25 @@ export function ExplorerSection({ phase, articles, query, keywords, notice }: { 
                   {languageOptions.map((language) => <button type="button" key={language} onClick={() => setLanguageFilter(language)} className="chip" data-active={languageFilter === language}>{languageLabel(language, messages)}</button>)}
                   {hasFilters ? <button type="button" onClick={clearFilters} className="ms-auto inline-flex items-center gap-1 text-[0.72rem] font-bold text-[color:var(--teal-dark)]"><X size={13} />{messages.clearFilters}</button> : null}
                 </div>
-                <div className="mt-3 text-[0.72rem] font-semibold text-slate-400">{formatMessage(messages.filteredCount, { shown: filtered.length, total: articles.length })}</div>
+                <details className="mt-3 rounded-xl border border-[color:var(--line)] p-3">
+                  <summary className="cursor-pointer text-[0.78rem] font-bold text-[color:var(--navy)]">{messages.publishers} · {publishers.length || messages.allPublishers}</summary>
+                  <p className="mt-2 text-xs text-slate-500">{messages.publisherHint}</p>
+                  <button type="button" className="chip mt-3" aria-pressed={!publishers.length} onClick={() => setPublishers([])}>{messages.allPublishers}</button>
+                  <fieldset className="mt-3 grid max-h-48 gap-2 overflow-y-auto sm:grid-cols-2">
+                    <legend className="sr-only">{messages.publishers}</legend>
+                    {publisherOptions.map(publisher => <label key={publisher.key} className="flex cursor-pointer items-center gap-2 text-sm">
+                      <input type="checkbox" checked={publishers.includes(publisher.key)} onChange={() => togglePublisher(publisher.key)} className="accent-teal-600" />
+                      <span dir="auto">{publisher.label} ({publisher.count})</span>
+                    </label>)}
+                  </fieldset>
+                </details>
+                {publishers.length ? <div className="mt-3 flex flex-wrap gap-2">{publisherOptions.filter(p => publishers.includes(p.key)).map(p =>
+                  <button type="button" key={p.key} className="chip gap-1" aria-label={`${messages.clearFilters}: ${p.label}`} onClick={() => togglePublisher(p.key)}><span dir="auto">{p.label}</span><X size={12} /></button>
+                )}</div> : null}
+                <div role="status" className="mt-3 text-[0.72rem] font-semibold text-slate-400">{formatMessage(messages.filteredCount, { shown: filtered.length, total: articles.length })}</div>
               </div>
 
-              {filtered.length === 0 ? <div className="mt-4"><EmptyResults title={messages.noResultsTitle} body={messages.noResultsBody} /></div> : grouped ? (
+              {filtered.length === 0 ? <div className="mt-4"><EmptyResults title={messages.noResultsTitle} body={messages.noFilteredResults} /></div> : grouped ? (
                 <div className="mt-5 space-y-7">
                   {groups.map((group) => <div key={group.type}><div className="mb-3 flex items-center gap-2"><span className="text-sm font-extrabold text-[color:var(--navy)]">{sourceLabel(group.type, messages)}</span><span className="chip">{group.items.length}</span></div><div className="grid gap-3 md:grid-cols-2">{group.items.map((article, index) => <ArticleCard key={article.canonical_url || `${article.title}-${index}`} article={article} index={index} />)}</div></div>)}
                 </div>

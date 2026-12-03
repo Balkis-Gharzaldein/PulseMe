@@ -1,0 +1,606 @@
+{
+  "before": {
+    "rows": 852,
+    "sha256": "e05692ef8ba064e50637739125d3800f80dc9be71b43cec4e485ff69cad9fb22"
+  },
+  "backfill": {
+    "success": 846,
+    "skipped": 6
+  },
+  "backfill_seconds": 266.1622009999992,
+  "archive_counts": {
+    "skipped": 6,
+    "success": 846
+  },
+  "sentiment_rows": 846,
+  "entity_mentions": 5996,
+  "live_input_source": "saved SearXNG payload; provider unavailable",
+  "first": {
+    "seconds": 1.1695638000001054,
+    "inference_calls": 4,
+    "statuses": {
+      "analyzed": 7
+    },
+    "results": [
+      {
+        "key": "https://www.aletihad.ae/news/الإمارات/4708684/-التربية--تطلق-دليلا-وطنيا-لأولياء-الأمور-حول-الذكاء-الاصطنا",
+        "fingerprint": "3b0d679de545f393ed30417b870d2289a4bd1af685c5fe630b7b3f147adf6db2",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8200384378433228,
+          "scores": {
+            "positive": 0.17833824455738068,
+            "negative": 0.001623240183107555,
+            "neutral": 0.8200384378433228
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://petra.gov.jo/ar/news/%C2%A0%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA-%D8%AA%D9%86%D9%81%D8%B0-%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A-%D9%88%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85",
+        "fingerprint": "5a3611ab1d2805e42b92e531e8e14ac59f487d48a86ef3430e3c75e40283e82c",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7209341526031494,
+          "scores": {
+            "positive": 0.2771855890750885,
+            "negative": 0.0018802654230967164,
+            "neutral": 0.7209341526031494
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/871049-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-8-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+        "fingerprint": "4ef0a35400ace1eb36d5abe022837def1621afef5010182dc36e78f03730820f",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "negative",
+          "confidence": 0.5135585069656372,
+          "scores": {
+            "positive": 0.008874485269188881,
+            "negative": 0.5135585069656372,
+            "neutral": 0.4775671064853668
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.5448263883590698,
+            "start_char": 76,
+            "end_char": 79
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://alanbatnews.net/article/486662",
+        "fingerprint": "9e7ae3ad6ec7a025605b69211a72f98f6276a84f341105f2bca26f3036ff1d10",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7021207809448242,
+          "scores": {
+            "positive": 0.29552820324897766,
+            "negative": 0.0023510383907705545,
+            "neutral": 0.7021207809448242
+          }
+        },
+        "entities": [
+          {
+            "label": "PER",
+            "text": "نس",
+            "confidence": 0.9894382357597351,
+            "start_char": 9,
+            "end_char": 11
+          },
+          {
+            "label": "PER",
+            "text": "رين عقيلان",
+            "confidence": 0.943268338839213,
+            "start_char": 11,
+            "end_char": 21
+          },
+          {
+            "label": "ORG",
+            "text": "شومان",
+            "confidence": 0.3417544811964035,
+            "start_char": 73,
+            "end_char": 78
+          },
+          {
+            "label": "PER",
+            "text": "عبد الحميد شومان",
+            "confidence": 0.9525078684091568,
+            "start_char": 91,
+            "end_char": 107
+          },
+          {
+            "label": "PER",
+            "text": "نس",
+            "confidence": 0.9864375591278076,
+            "start_char": 199,
+            "end_char": 201
+          },
+          {
+            "label": "PER",
+            "text": "رين",
+            "confidence": 0.8793449401855469,
+            "start_char": 201,
+            "end_char": 204
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/871352-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%AC%D8%A7-%D9%85%D9%86-%D8%B9%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9--%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%88%D8%B1%D8%B4%D8%A9-%D8%B9%D9%85%D9%84-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A",
+        "fingerprint": "af1075c9dc2f1eb2c420b41c7ff10902bd8f0d632631566aa5f0fdabc53f1fe1",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7710328102111816,
+          "scores": {
+            "positive": 0.22755375504493713,
+            "negative": 0.0014134623343124986,
+            "neutral": 0.7710328102111816
+          }
+        },
+        "entities": [
+          {
+            "label": "PER",
+            "text": "العرجا",
+            "confidence": 0.7036407987276713,
+            "start_char": 9,
+            "end_char": 15
+          },
+          {
+            "label": "LOC",
+            "text": "عمان العربية تُشارك",
+            "confidence": 0.7560939788818359,
+            "start_char": 19,
+            "end_char": 38
+          },
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.6043701767921448,
+            "start_char": 88,
+            "end_char": 91
+          },
+          {
+            "label": "ORG",
+            "text": "جامعة عمان العربية",
+            "confidence": 0.9888822436332703,
+            "start_char": 109,
+            "end_char": 127
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.elbalad.news/7195552",
+        "fingerprint": "410160b4bd73bed9385335178eb0332e93f5f5cdcbb6f897e54e0a24568d0345",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.9268156886100769,
+          "scores": {
+            "positive": 0.07208136469125748,
+            "negative": 0.001102961366996169,
+            "neutral": 0.9268156886100769
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "الألكسو",
+            "confidence": 0.9060774445533752,
+            "start_char": 0,
+            "end_char": 7
+          },
+          {
+            "label": "LOC",
+            "text": "إفريقيا",
+            "confidence": 0.9873994588851929,
+            "start_char": 49,
+            "end_char": 56
+          },
+          {
+            "label": "LOC",
+            "text": "العربية",
+            "confidence": 0.7526111006736755,
+            "start_char": 66,
+            "end_char": 73
+          },
+          {
+            "label": "LOC",
+            "text": "وأ",
+            "confidence": 0.9574986100196838,
+            "start_char": 74,
+            "end_char": 76
+          },
+          {
+            "label": "LOC",
+            "text": "وروبا",
+            "confidence": 0.8291301131248474,
+            "start_char": 76,
+            "end_char": 81
+          },
+          {
+            "label": "ORG",
+            "text": "المنظمة العربية للتربية والثقافة والعلوم",
+            "confidence": 0.9913023591041565,
+            "start_char": 88,
+            "end_char": 128
+          },
+          {
+            "label": "ORG",
+            "text": "الألكسو",
+            "confidence": 0.8482333819071451,
+            "start_char": 130,
+            "end_char": 137
+          },
+          {
+            "label": "ORG",
+            "text": "العالمية للتعليم",
+            "confidence": 0.7481081187725067,
+            "start_char": 180,
+            "end_char": 196
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4704745/-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85--%D8%AA%D9%85%D9%83%D9%86-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9-%D9%85%D9%86-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84",
+        "fingerprint": "1dc0ccf07bf2314e68e4b0842d110b120a769d1fc76725579f6067bd93e0fede",
+        "status": "analyzed",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8294752240180969,
+          "scores": {
+            "positive": 0.16895529627799988,
+            "negative": 0.001569535001181066,
+            "neutral": 0.8294752240180969
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      }
+    ]
+  },
+  "repeat": {
+    "seconds": 0.012401100000715815,
+    "inference_calls": 0,
+    "statuses": {
+      "cached": 7
+    },
+    "results": [
+      {
+        "key": "https://www.aletihad.ae/news/الإمارات/4708684/-التربية--تطلق-دليلا-وطنيا-لأولياء-الأمور-حول-الذكاء-الاصطنا",
+        "fingerprint": "3b0d679de545f393ed30417b870d2289a4bd1af685c5fe630b7b3f147adf6db2",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8200384378433228,
+          "scores": {
+            "positive": 0.17833824455738068,
+            "negative": 0.001623240183107555,
+            "neutral": 0.8200384378433228
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://petra.gov.jo/ar/news/%C2%A0%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA-%D8%AA%D9%86%D9%81%D8%B0-%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A-%D9%88%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85",
+        "fingerprint": "5a3611ab1d2805e42b92e531e8e14ac59f487d48a86ef3430e3c75e40283e82c",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7209341526031494,
+          "scores": {
+            "positive": 0.2771855890750885,
+            "negative": 0.0018802654230967164,
+            "neutral": 0.7209341526031494
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/871049-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-8-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+        "fingerprint": "4ef0a35400ace1eb36d5abe022837def1621afef5010182dc36e78f03730820f",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "negative",
+          "confidence": 0.5135585069656372,
+          "scores": {
+            "positive": 0.008874485269188881,
+            "negative": 0.5135585069656372,
+            "neutral": 0.4775671064853668
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.5448263883590698,
+            "start_char": 76,
+            "end_char": 79
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://alanbatnews.net/article/486662",
+        "fingerprint": "9e7ae3ad6ec7a025605b69211a72f98f6276a84f341105f2bca26f3036ff1d10",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7021207809448242,
+          "scores": {
+            "positive": 0.29552820324897766,
+            "negative": 0.0023510383907705545,
+            "neutral": 0.7021207809448242
+          }
+        },
+        "entities": [
+          {
+            "label": "PER",
+            "text": "نس",
+            "confidence": 0.9894382357597351,
+            "start_char": 9,
+            "end_char": 11
+          },
+          {
+            "label": "PER",
+            "text": "رين عقيلان",
+            "confidence": 0.943268338839213,
+            "start_char": 11,
+            "end_char": 21
+          },
+          {
+            "label": "ORG",
+            "text": "شومان",
+            "confidence": 0.3417544811964035,
+            "start_char": 73,
+            "end_char": 78
+          },
+          {
+            "label": "PER",
+            "text": "عبد الحميد شومان",
+            "confidence": 0.9525078684091568,
+            "start_char": 91,
+            "end_char": 107
+          },
+          {
+            "label": "PER",
+            "text": "نس",
+            "confidence": 0.9864375591278076,
+            "start_char": 199,
+            "end_char": 201
+          },
+          {
+            "label": "PER",
+            "text": "رين",
+            "confidence": 0.8793449401855469,
+            "start_char": 201,
+            "end_char": 204
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.khaberni.com/news/871352-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%AC%D8%A7-%D9%85%D9%86-%D8%B9%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9--%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%88%D8%B1%D8%B4%D8%A9-%D8%B9%D9%85%D9%84-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A",
+        "fingerprint": "af1075c9dc2f1eb2c420b41c7ff10902bd8f0d632631566aa5f0fdabc53f1fe1",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7710328102111816,
+          "scores": {
+            "positive": 0.22755375504493713,
+            "negative": 0.0014134623343124986,
+            "neutral": 0.7710328102111816
+          }
+        },
+        "entities": [
+          {
+            "label": "PER",
+            "text": "العرجا",
+            "confidence": 0.7036407987276713,
+            "start_char": 9,
+            "end_char": 15
+          },
+          {
+            "label": "LOC",
+            "text": "عمان العربية تُشارك",
+            "confidence": 0.7560939788818359,
+            "start_char": 19,
+            "end_char": 38
+          },
+          {
+            "label": "ORG",
+            "text": "خبر",
+            "confidence": 0.6043701767921448,
+            "start_char": 88,
+            "end_char": 91
+          },
+          {
+            "label": "ORG",
+            "text": "جامعة عمان العربية",
+            "confidence": 0.9888822436332703,
+            "start_char": 109,
+            "end_char": 127
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.elbalad.news/7195552",
+        "fingerprint": "410160b4bd73bed9385335178eb0332e93f5f5cdcbb6f897e54e0a24568d0345",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.9268156886100769,
+          "scores": {
+            "positive": 0.07208136469125748,
+            "negative": 0.001102961366996169,
+            "neutral": 0.9268156886100769
+          }
+        },
+        "entities": [
+          {
+            "label": "ORG",
+            "text": "الألكسو",
+            "confidence": 0.9060774445533752,
+            "start_char": 0,
+            "end_char": 7
+          },
+          {
+            "label": "LOC",
+            "text": "إفريقيا",
+            "confidence": 0.9873994588851929,
+            "start_char": 49,
+            "end_char": 56
+          },
+          {
+            "label": "LOC",
+            "text": "العربية",
+            "confidence": 0.7526111006736755,
+            "start_char": 66,
+            "end_char": 73
+          },
+          {
+            "label": "LOC",
+            "text": "وأ",
+            "confidence": 0.9574986100196838,
+            "start_char": 74,
+            "end_char": 76
+          },
+          {
+            "label": "LOC",
+            "text": "وروبا",
+            "confidence": 0.8291301131248474,
+            "start_char": 76,
+            "end_char": 81
+          },
+          {
+            "label": "ORG",
+            "text": "المنظمة العربية للتربية والثقافة والعلوم",
+            "confidence": 0.9913023591041565,
+            "start_char": 88,
+            "end_char": 128
+          },
+          {
+            "label": "ORG",
+            "text": "الألكسو",
+            "confidence": 0.8482333819071451,
+            "start_char": 130,
+            "end_char": 137
+          },
+          {
+            "label": "ORG",
+            "text": "العالمية للتعليم",
+            "confidence": 0.7481081187725067,
+            "start_char": 180,
+            "end_char": 196
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      },
+      {
+        "key": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4704745/-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85--%D8%AA%D9%85%D9%83%D9%86-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9-%D9%85%D9%86-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84",
+        "fingerprint": "1dc0ccf07bf2314e68e4b0842d110b120a769d1fc76725579f6067bd93e0fede",
+        "status": "cached",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.8294752240180969,
+          "scores": {
+            "positive": 0.16895529627799988,
+            "negative": 0.001569535001181066,
+            "neutral": 0.8294752240180969
+          }
+        },
+        "entities": [],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:59.633767Z"
+      }
+    ]
+  },
+  "archive_api_results": 36,
+  "archive_api_with_sentiment": 36,
+  "live_keys": [
+    "https://www.aletihad.ae/news/الإمارات/4708684/-التربية--تطلق-دليلا-وطنيا-لأولياء-الأمور-حول-الذكاء-الاصطنا",
+    "https://petra.gov.jo/ar/news/%C2%A0%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA-%D8%AA%D9%86%D9%81%D8%B0-%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A-%D9%88%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85",
+    "https://www.khaberni.com/news/871049-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-8-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+    "https://alanbatnews.net/article/486662",
+    "https://www.khaberni.com/news/871352-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%AC%D8%A7-%D9%85%D9%86-%D8%B9%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9--%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%88%D8%B1%D8%B4%D8%A9-%D8%B9%D9%85%D9%84-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A",
+    "https://www.elbalad.news/7195552",
+    "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4704745/-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85--%D8%AA%D9%85%D9%83%D9%86-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9-%D9%85%D9%86-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84"
+  ],
+  "after": {
+    "rows": 852,
+    "sha256": "e05692ef8ba064e50637739125d3800f80dc9be71b43cec4e485ff69cad9fb22"
+  },
+  "original_article_fields_preserved": true
+}

@@ -1,0 +1,92 @@
+{
+  "parent_before_rss_mib": 60.11328125,
+  "available_before_mib": 1301.62890625,
+  "seconds": 18.63476719999744,
+  "output": [
+    {
+      "task_errors": {},
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9944525361061096,
+        "scores": {
+          "positive": 0.9944525361061096,
+          "negative": 0.001371221267618239,
+          "neutral": 0.0041762590408325195
+        }
+      },
+      "entities": []
+    },
+    {
+      "task_errors": {},
+      "sentiment": {
+        "label": "negative",
+        "confidence": 0.988754391670227,
+        "scores": {
+          "positive": 0.004171520471572876,
+          "negative": 0.988754391670227,
+          "neutral": 0.007074183784425259
+        }
+      },
+      "entities": []
+    },
+    {
+      "task_errors": {},
+      "sentiment": {
+        "label": "neutral",
+        "confidence": 0.9697239995002747,
+        "scores": {
+          "positive": 0.028695646673440933,
+          "negative": 0.0015804166905581951,
+          "neutral": 0.9697239995002747
+        }
+      },
+      "entities": [
+        {
+          "label": "PER",
+          "start_char": 6,
+          "end_char": 10,
+          "text": "محمد",
+          "confidence": 0.9898499250411987
+        },
+        {
+          "label": "LOC",
+          "start_char": 31,
+          "end_char": 38,
+          "text": "القاهرة",
+          "confidence": 0.9977821707725525
+        }
+      ]
+    }
+  ],
+  "matches_existing_fp32": true,
+  "repeat_child_starts": 0,
+  "model_metrics": [
+    {
+      "task": "sentiment",
+      "pid": 1660,
+      "load_seconds": 16.32390160000068,
+      "total_seconds": 16.659367100000964,
+      "rss_mib": 708.578125,
+      "peak_rss_mib": 708.91796875,
+      "private_mib": 1018.9140625
+    }
+  ],
+  "children_exited": true,
+  "parent_has_torch": false,
+  "parent_after_rss_mib": 61.10546875,
+  "min_available_mib": 711.65234375,
+  "resources": {
+    "mode": "strict",
+    "active": null,
+    "child_pid": null,
+    "waiting": 0,
+    "foreground_requests": 0,
+    "reason": null,
+    "history": [
+      {
+        "profile": "sentiment",
+        "seconds": 18.578000000008615
+      }
+    ]
+  }
+}

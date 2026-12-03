@@ -58,6 +58,7 @@ export function SourcesSection({
           subtitle={messages.sourcesSubtitle}
           aside={
             <div className="flex items-center gap-1.5">
+              <button type="button" onClick={onRetry} disabled={loading} aria-label={messages.refreshSources} title={messages.refreshSources} className="btn-ghost h-8 w-8 px-0"><RefreshCw size={14} className={loading ? "animate-spin" : ""} /></button>
               <button type="button" onClick={onSelectAll} className="btn-ghost h-8 px-3 text-[0.74rem]">
                 {messages.selectAll}
               </button>
@@ -145,7 +146,7 @@ export function SourcesSection({
                         />
                         <span style={{ color: available ? "var(--teal-dark)" : "#94a3b8" }}>
                           {available
-                            ? type === "web_search" ? messages.sourceConfigured : messages.sourceReady
+                            ? source.status === "sleeping" ? messages.sourceSleeping : type === "web_search" && source.status !== "ready" ? messages.sourceConfigured : messages.sourceReady
                             : needsSetup
                               ? messages.sourceNeedsSetup
                               : messages.sourceDisabled}
@@ -162,6 +163,8 @@ export function SourcesSection({
                           </span>
                         </p>
                       ) : null}
+                      {type === "web_search" && source.status === "offline" ? <p className="mt-2 text-[0.7rem] leading-5 text-slate-400">{messages.sourceLocalOffline}</p> : null}
+                      {type === "web_search" && typeof source.details.provider === "string" ? <p className="mt-2 text-[0.68rem] text-slate-400">{source.details.provider}</p> : null}
                     </button>
                   );
                 })}

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:nlp": "node --test tests/nlp.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.78.0",

@@ -6,7 +6,7 @@ import { ApiError, api } from "@/lib/api/client";
 import { extractKeywords } from "@/lib/keywords/extract";
 import { suggestRelated } from "@/lib/keywords/related";
 import { SOURCE_TYPE_ORDER } from "@/lib/sources";
-import { formatMessage } from "@/lib/i18n/dictionary";
+import { formatMessage, type Messages } from "@/lib/i18n/dictionary";
 import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { TopNav } from "@/components/layout/TopNav";
 import { Footer } from "@/components/layout/Footer";
@@ -21,6 +21,8 @@ import { RoadmapSection } from "@/components/roadmap/RoadmapSection";
 import { DebugPanel } from "@/components/debug/DebugPanel";
 
 type Phase = "idle" | "loading" | "ready" | "error";
+type MessageKey = { [K in keyof Messages]: Messages[K] extends string ? K : never }[keyof Messages];
+type LocalizedNotice = { key: MessageKey; values?: Record<string, string | number> };
 
 export function PulseMeApp() {
   const { messages } = useI18n();
@@ -34,13 +36,19 @@ export function PulseMeApp() {
   const [articles, setArticles] = useState<FreshArticle[]>([]);
   const [summary, setSummary] = useState<SearchResponse | null>(null);
   const [matchMode, setMatchMode] = useState<MatchMode>("topic");
-  const [notice, setNotice] = useState<string | null>(null);
+  const [expandQuery, setExpandQuery] = useState(true);
+  const [lastWeek, setLastWeek] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<MessageKey | null>(null);
   const [lastQuery, setLastQuery] = useState("");
   const [lastKeywords, setLastKeywords] = useState<string[]>([]);
   const [tourOpen, setTourOpen] = useState(false);
   const [debugEnabled, setDebugEnabled] = useState(false);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analysisNotice, setAnalysisNotice] = useState<LocalizedNotice | null>(null);
+  const [modelStatus, setModelStatus] = useState("loading");
+  const [modelReason, setModelReason] = useState<string | null>(null);
+  const searchEpoch = useRef(0);
   const initializedSources = useRef(false);
 
   const loadSources = useCallback(async () => {
@@ -61,6 +69,15 @@ export function PulseMeApp() {
   }, []);
 
   useEffect(() => { void loadSources(); }, [loadSources]);
+  useEffect(() => {
+    let active = true;
+    const update = () => api.analysisStatus().then(r => {
+      if (active) { setModelStatus(r.status); setModelReason(r.reason ?? null); }
+    }).catch(() => { if (active) setModelStatus("unavailable"); });
+    void update();
+    const timer = window.setInterval(update, 15_000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -107,54 +124,97 @@ export function PulseMeApp() {
   const runSearch = async () => {
     if (phase === "loading") return;
     const finalKeywords = (keywordsDirty ? keywords : extractKeywords(intent)).map((value) => value.trim()).filter(Boolean).slice(0, 10);
-    if (!finalKeywords.length) { setErrorMessage(messages.needQuery); setPhase("error"); document.getElementById("search")?.scrollIntoView({ behavior: "smooth" }); return; }
-    if (!selected.length) { setErrorMessage(messages.needSources); setPhase("error"); document.getElementById("sources")?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (!finalKeywords.length) { setErrorKey("needQuery"); setPhase("error"); document.getElementById("search")?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (!selected.length) { setErrorKey("needSources"); setPhase("error"); document.getElementById("sources")?.scrollIntoView({ behavior: "smooth" }); return; }
 
     setPhase("loading");
-    setErrorMessage(null);
-    setNotice(null);
+    searchEpoch.current += 1;
+    setAnalysisNotice(null);
+    setErrorKey(null);
     setArticles([]);
     setSummary(null);
-    setLastQuery(finalKeywords.join(" · "));
-    setLastKeywords(finalKeywords);
+    const originalTopic = intent.trim() || finalKeywords[0];
+    setLastQuery(originalTopic);
+    setLastKeywords([originalTopic]);
     try {
       const result = await api.search({
+        topic: originalTopic,
         keywords: finalKeywords,
         sources: selected.filter((source) => source !== "gdelt"),
         match_mode: matchMode,
+        expand_query: expandQuery && matchMode === "topic",
+        last_week: lastWeek,
       });
       setSummary(result);
-      if (result.status !== "failed") {
+      const liveMemoryDenied = result.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure"));
+      if (result.status !== "failed" || liveMemoryDenied) {
         setArticles(result.articles);
-        setNotice(result.archive_refreshing && result.articles.length === 0
-          ? messages.archiveWarming
-          : result.status === "partial" ? messages.partialSearch : null);
         setPhase("ready");
         window.setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
       } else {
         setPhase("error");
-        setErrorMessage(messages.errorNetwork);
+        setErrorKey("errorNetwork");
       }
     } catch (error) {
       setPhase("error");
-      if (error instanceof ApiError && error.status === 409) setErrorMessage(messages.errorAlreadyRunning);
-      else if (error instanceof ApiError && error.status === 422) setErrorMessage(messages.errorValidation);
-      else if (error instanceof ApiError && error.timedOut) setErrorMessage(messages.errorTimeout);
-      else setErrorMessage(messages.errorNetwork);
+      if (error instanceof ApiError && error.status === 409) setErrorKey("errorAlreadyRunning");
+      else if (error instanceof ApiError && error.status === 422) setErrorKey("errorValidation");
+      else if (error instanceof ApiError && error.timedOut) setErrorKey("errorTimeout");
+      else setErrorKey("errorNetwork");
     }
   };
 
   const related = suggestRelated(intent, keywords);
+  const analyzeLive = async () => {
+    if (analyzing) return;
+    const epoch = searchEpoch.current;
+    const live = articles.filter(a => a.origin === "live").sort((a, b) => (b.relevance_score ?? 0) - (a.relevance_score ?? 0)).slice(0, 10);
+    setAnalyzing(true);
+    setAnalysisNotice(null);
+    try {
+      const response = await api.analyze(live.map(a => ({
+        key: `${a.canonical_url}|${a.content_hash}`, title: a.title.slice(0, 1000),
+        content: a.content?.slice(0, 4000), excerpt: a.excerpt?.slice(0, 4000),
+        extracted_text: a.extracted_text?.slice(0, 4000), language: a.language,
+      })));
+      if (epoch !== searchEpoch.current) return;
+      const byKey = new Map(response.results.map(r => [r.key, r]));
+      setArticles(current => current.map(a => ({ ...a, analysis: byKey.get(`${a.canonical_url}|${a.content_hash}`) ?? a.analysis })));
+      const analyzed = response.results.filter(r => r.status === "analyzed" || r.status === "partial").length;
+      const cached = response.results.filter(r => r.status === "cached").length;
+      setAnalysisNotice({ key: "nlpOutcome", values: { analyzed, cached, other: response.results.length - analyzed - cached } });
+    } catch {
+      if (epoch === searchEpoch.current) setAnalysisNotice({ key: "nlpUnavailable" });
+    } finally { setAnalyzing(false); }
+  };
+
+  // Derive text from structured state so an existing notice follows locale changes.
+  const liveMemoryDenied = summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure"));
+  const memoryDenied = summary?.expansion.reason === "memory_pressure" || liveMemoryDenied;
+  const noticeParts = summary ? [
+    summary.last_week ? messages.lastWeekApplied : null,
+    summary.archive_broadened ? messages.archiveBroadened : null,
+    memoryDenied ? (summary.articles.length || !liveMemoryDenied ? messages.resourceMemory : messages.memorySearchEmpty) : null,
+    summary.archive_refreshing && summary.articles.length === 0 ? messages.archiveWarming : null,
+    summary.status === "partial" && !memoryDenied ? messages.partialSearch : null,
+    summary.expansion.status === "unavailable" && !memoryDenied ? messages.modelFallback : null,
+  ].filter(Boolean) : [];
+  const notice = noticeParts.join(" ") || null;
 
   return (
     <>
       <TopNav />
       <main>
         <Hero />
-        <SearchSection intent={intent} onIntentChange={(value) => { setIntent(value); setKeywordsDirty(false); }} keywords={keywords} related={related} matchMode={matchMode} onMatchModeChange={setMatchMode} onAddKeyword={addKeyword} onRemoveKeyword={(value) => { setKeywordsDirty(true); setKeywords((current) => current.filter((item) => item !== value)); }} onSuggest={() => { setKeywordsDirty(false); setKeywords(extractKeywords(intent)); }} onSubmit={runSearch} />
+        <SearchSection intent={intent} onIntentChange={(value) => { setIntent(value); setKeywordsDirty(false); }} keywords={keywords} related={related} matchMode={matchMode} onMatchModeChange={setMatchMode} expandQuery={expandQuery} onExpandQueryChange={setExpandQuery} lastWeek={lastWeek} onLastWeekChange={setLastWeek} onAddKeyword={addKeyword} onRemoveKeyword={(value) => { setKeywordsDirty(true); setKeywords((current) => current.filter((item) => item !== value)); }} onSuggest={() => { setKeywordsDirty(false); setKeywords(extractKeywords(intent)); }} onSubmit={runSearch} />
         <SourcesSection sources={sources} selected={selected} loading={sourcesLoading} error={sourcesError} onToggle={toggleSource} onSelectAll={() => setSelected(sources.filter((source) => source.enabled && source.configured).map((source) => source.source_type))} onClear={() => setSelected([])} onRetry={loadSources} />
-        <CollectionSection phase={phase} sourceCount={selected.length} canSearch={Boolean(intent.trim() || keywords.length) && selected.length > 0} errorMessage={errorMessage} onSearch={runSearch} />
-        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} />
+        <CollectionSection phase={phase} sourceCount={selected.length} canSearch={Boolean(intent.trim() || keywords.length) && selected.length > 0} errorMessage={errorKey ? messages[errorKey] : null} onSearch={runSearch} />
+        {articles.length > 0 ? <div className="mx-auto max-w-6xl px-5 py-4">
+          <p className="text-xs text-slate-500" role="status">{modelReason === "memory_pressure" ? messages.resourceMemory : modelStatus === "idle" ? messages.nlpIdle : modelStatus === "ready" ? messages.nlpReady : modelStatus === "loading" ? messages.nlpLoading : messages.nlpUnavailable}</p>
+          {articles.some(a => a.origin === "live") ? <button className="btn-primary mt-3" disabled={analyzing || phase === "loading"} onClick={analyzeLive}>{analyzing ? messages.nlpAnalyzing : messages.nlpAnalyze}</button> : null}
+          {analysisNotice ? <p className="mt-2 text-sm" role="status">{formatMessage(messages[analysisNotice.key], analysisNotice.values ?? {})}</p> : null}
+        </div> : null}
+        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} emptyTitle={summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure")) ? messages.memorySearchTitle : undefined} relatedQueries={summary?.queries_used.filter((q) => q !== summary.original_topic) ?? []} />
         <InsightsSection articles={articles} />
         <RoadmapSection />
       </main>

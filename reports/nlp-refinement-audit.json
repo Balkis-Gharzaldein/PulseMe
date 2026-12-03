@@ -1,0 +1,234 @@
+{
+  "processing_version": "entities-v1-word-boundaries",
+  "archive_analysis_rows": 1043,
+  "raw_entity_spans": 7370,
+  "processed_mentions": 4839,
+  "statistics": {
+    "source_spans": 7370,
+    "rejected_spans": 931,
+    "duplicate_spans": 0,
+    "valid_mentions": 4839,
+    "merged_fragment_spans": 1600
+  },
+  "raw_results_preserved": true,
+  "database_opened_read_only": true,
+  "raw_snapshot_sha256": "e74065095e344f3bd5b4d35ea231efc09f76ca0e71f0582de9ce51077869d562",
+  "problematic_surfaces": {
+    "CI": {
+      "before": 0,
+      "after": 0
+    },
+    "Cl": {
+      "before": 9,
+      "after": 0
+    },
+    "a": {
+      "before": 3,
+      "after": 0
+    },
+    "ude": {
+      "before": 2,
+      "after": 0
+    },
+    "إن": {
+      "before": 41,
+      "after": 0
+    },
+    "يا": {
+      "before": 38,
+      "after": 0
+    }
+  },
+  "examples": [
+    {
+      "article_id": 1,
+      "raw_entity": {
+        "label": "LOC",
+        "text": "إن",
+        "confidence": 0.6914018988609314,
+        "start_char": 13,
+        "end_char": 15
+      },
+      "context": "استقالة رئيس إنفيديا وسط مزاعم عن ع",
+      "displayed_entities": [
+        "إنفيديا",
+        "الولايات المتحدة",
+        "واشنطن",
+        "وبكين"
+      ]
+    },
+    {
+      "article_id": 1,
+      "raw_entity": {
+        "label": "LOC",
+        "text": "يا",
+        "confidence": 0.7616084814071655,
+        "start_char": 18,
+        "end_char": 20
+      },
+      "context": "استقالة رئيس إنفيديا وسط مزاعم عن علاقة ",
+      "displayed_entities": [
+        "إنفيديا",
+        "الولايات المتحدة",
+        "واشنطن",
+        "وبكين"
+      ]
+    },
+    {
+      "article_id": 378,
+      "raw_entity": {
+        "label": "MISC",
+        "text": "Cl",
+        "confidence": 0.5247587561607361,
+        "start_char": 6,
+        "end_char": 8
+      },
+      "context": "نموذج Claude يحول artifacts ",
+      "displayed_entities": [
+        "Anthropic",
+        "artifact"
+      ]
+    },
+    {
+      "article_id": 378,
+      "raw_entity": {
+        "label": "ORG",
+        "text": "a",
+        "confidence": 0.47386887669563293,
+        "start_char": 260,
+        "end_char": 261
+      },
+      "context": " منتج مستقل يبنيه Claude، وقد يكون صفحة و",
+      "displayed_entities": [
+        "Anthropic",
+        "artifact"
+      ]
+    },
+    {
+      "article_id": 378,
+      "raw_entity": {
+        "label": "ORG",
+        "text": "ude",
+        "confidence": 0.540950670838356,
+        "start_char": 932,
+        "end_char": 935
+      },
+      "context": " شائعة تتحكم بها Claude بإحكام، مثل النوافذ",
+      "displayed_entities": [
+        "Anthropic",
+        "artifact"
+      ]
+    }
+  ],
+  "torch_imported": false,
+  "tokenizer_probe": {
+    "tokens": [
+      "[CLS]",
+      "إن",
+      "##فيد",
+      "##يا",
+      "Cl",
+      "##a",
+      "##ud",
+      "##e",
+      "C",
+      "##I",
+      "L",
+      "##i",
+      "A",
+      "##I",
+      "إن",
+      "يا",
+      "[SEP]"
+    ],
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        24,
+        26
+      ],
+      [
+        27,
+        29
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "word_ids": [
+      null,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      null
+    ]
+  }
+}

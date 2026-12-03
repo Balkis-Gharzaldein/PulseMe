@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
@@ -221,6 +221,39 @@ class Settings(BaseSettings):
     brave_search_api_key: SecretStr = SecretStr("")
     search_timeout_seconds: float = Field(default=10, gt=0, le=30)
     search_max_external_results: int = Field(default=20, ge=1, le=50)
+    search_provider: Literal["searxng", "brave"] = "searxng"
+    searxng_base_url: str = "http://localhost:8888"
+    searxng_time_range: Literal["day", "month", "year", ""] = "month"
+    search_max_queries: int = Field(default=3, ge=1, le=5)
+    search_cache_seconds: int = Field(default=300, ge=0, le=3600)
+    query_expansion_enabled: bool = True
+    analysis_enabled: bool = True
+    # Benchmarked: FP32 retained a missed PER and had a lower loading peak.
+    analysis_quantize: bool = False
+    analysis_torch_threads: int = Field(default=2, ge=1, le=8)
+    analysis_batch_size: int = Field(default=2, ge=1, le=8)
+    analysis_max_tokens: int = Field(default=256, ge=32, le=512)
+    analysis_warmup_on_start: bool = False
+    resource_strict_mode: bool = True
+    resource_reserve_mb: int = Field(default=512, ge=256)
+    resource_nlp_peak_mb: int = Field(default=768, ge=256)
+    resource_qwen_peak_mb: int = Field(default=768, ge=256)
+    resource_search_peak_mb: int = Field(default=1152, ge=128)
+    resource_queue_seconds: float = Field(default=30, ge=0, le=60)
+    resource_worker_seconds: float = Field(default=90, ge=5, le=120)
+    local_services_managed: bool = True
+    local_service_startup_seconds: float = Field(default=20, ge=1, le=60)
+    analysis_min_available_mb: int = Field(default=512, ge=128)
+    analysis_max_private_mb: int = Field(default=2300, ge=512)
+    analysis_interval_minutes: int = Field(default=10, ge=1)
+    analysis_run_budget_seconds: int = Field(default=60, ge=1, le=600)
+    analysis_max_articles_per_run: int = Field(default=30, ge=1, le=1000)
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:0.5b"
+    query_expansion_timeout_seconds: float = Field(default=20, gt=0, le=30)
+    query_expansion_max_queries: int = Field(default=2, ge=0, le=3)
+    search_enrichment_max_pages: int = Field(default=2, ge=0, le=5)
+    search_enrichment_timeout_seconds: float = Field(default=10, gt=0, le=30)
 
     @property
     def rss_feed_configs(self) -> list[RssFeedConfig]:

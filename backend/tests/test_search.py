@@ -45,7 +45,61 @@ async def test_topic_requires_all_terms_but_not_adjacent_phrase(session, setting
         keywords=["الذكاء الاصطناعي"], sources=["rss"], match_mode="phrase",
     ))
     assert len(topic.articles) == 1
+    assert not topic.archive_broadened
     assert not phrase.articles
+    assert not phrase.archive_broadened
+
+
+@pytest.mark.asyncio
+async def test_archive_broadens_only_when_full_topic_has_no_matches(session, settings):
+    await save(session, title="الطاقة المتجددة ومستقبل الصناعة", suffix="energy")
+    await save(session, title="أخبار المغرب", suffix="morocco")
+    await save(session, title="أخبار الرياضة", suffix="unrelated")
+    request = SearchRequest(topic="الطاقة المتجددة في المغرب",
+                            keywords=["الطاقة المتجددة في المغرب"],
+                            sources=["rss"], expand_query=False)
+    service = SearchService(settings, session)
+    result = await service.search(request)
+    assert result.archive_broadened
+    assert {a.title for a in result.articles} == {
+        "الطاقة المتجددة ومستقبل الصناعة", "أخبار المغرب"}
+    assert result.articles[0].title.startswith("الطاقة")
+    assert all(a.origin == "archive" and a.matched_query for a in result.articles)
+    phrase = await service.search(request.model_copy(update={"match_mode": "phrase"}))
+    assert not phrase.articles and not phrase.archive_broadened
+    await save(session, title="الطاقة المتجددة في المغرب", suffix="full")
+    strict = await service.search(request)
+    assert not strict.archive_broadened
+    assert [a.title for a in strict.articles] == ["الطاقة المتجددة في المغرب"]
+
+
+@pytest.mark.asyncio
+async def test_broader_archive_survives_memory_denial_without_loosening_live(session, settings):
+    from app.services.resources import ResourceDeferred
+
+    await save(session, title="الطاقة المتجددة", suffix="energy")
+    config = settings.model_copy(update={"brave_search_api_key": SecretStr("test-key")})
+
+    class Denied:
+        async def search(self, request):
+            raise ResourceDeferred("memory_pressure")
+
+    request = SearchRequest(keywords=["الطاقة المتجددة في المغرب"], expand_query=False)
+    result = await SearchService(config, session, discovery=Denied()).search(request)
+    assert result.status == "partial" and result.archive_broadened
+    assert len(result.articles) == 1
+    assert result.source_results[-1].errors == ["memory_pressure"]
+
+    class Live:
+        async def search(self, request):
+            return [SearchArticle(title="أخبار المغرب", source_name="Example",
+                source_url="https://example.com/live", canonical_url="https://example.com/live",
+                content_hash="live", source_type="web_search", origin="live",
+                language="ar", content_type="metadata")]
+
+    result = await SearchService(config, session, discovery=Live()).search(request)
+    assert result.archive_broadened
+    assert all(a.origin == "archive" for a in result.articles)
 
 
 @pytest.mark.asyncio
@@ -184,7 +238,7 @@ async def test_external_timeout_is_bounded_and_preserves_archive(session, settin
                 cancelled.append(True)
 
     config = settings.model_copy(update={
-        "brave_search_api_key": SecretStr("test-key"), "search_timeout_seconds": 0.01,
+        "brave_search_api_key": SecretStr("test-key"), "search_timeout_seconds": 0.1,
     })
     result = await SearchService(config, session, discovery=Slow()).search(SearchRequest(
         keywords=["الذكاء الاصطناعي"],

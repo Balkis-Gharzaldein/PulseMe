@@ -27,6 +27,7 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("ar");
+  const [storageReady, setStorageReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -37,18 +38,21 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } catch {
       // storage can be unavailable
     }
+    setStorageReady(true);
   }, []);
 
   useEffect(() => {
     const dir: Direction = locale === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, locale);
-    } catch {
-      // storage can be unavailable
+    if (storageReady) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, locale);
+      } catch {
+        // storage can be unavailable
+      }
     }
-  }, [locale]);
+  }, [locale, storageReady]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

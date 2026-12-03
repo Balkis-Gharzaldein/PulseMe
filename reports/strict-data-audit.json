@@ -1,0 +1,27 @@
+{
+  "original_rows": 852,
+  "preserved_rows": 852,
+  "original_fields_preserved": false,
+  "total_articles": 1031,
+  "sentiment_rows": 942,
+  "entity_mentions": 6840,
+  "foreign_key_errors": [],
+  "original_sha256": "4645276f3e601bc90b9eae0894239324ebe291fd61f62f468b663cd7e74c60d2",
+  "changed_fields": [
+    {
+      "id": 92,
+      "field": "last_scraping_attempt",
+      "before": "2026-11-29 20:45:33.041038",
+      "after": "2026-12-01 22:37:53.901749"
+    },
+    {
+      "id": 93,
+      "field": "last_scraping_attempt",
+      "before": "2026-11-29 20:45:33.076443",
+      "after": "2026-12-01 22:37:53.935797"
+    }
+  ],
+  "remaining_test_workers": [],
+  "article_content_identity_and_dates_preserved": true,
+  "interpretation": "Two pre-existing scraper-attempt timestamps advanced; original article content, identity, publication fields and all rows preserved."
+}

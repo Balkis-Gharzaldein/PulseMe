@@ -1,35 +1,351 @@
 # PulseMe — Arabic News Search
 
-PulseMe combines a searchable Arabic news archive, background RSS ingestion,
-optional external news discovery, and a bilingual Next.js interface. Its FastAPI
+PulseMe combines live Arabic news search, optional local Qwen query expansion,
+background RSS ingestion, and a bilingual Next.js interface. Its FastAPI
 backend cleans and deduplicates articles and persists collected RSS/website
 content in SQLite.
 
-Search uses normalized SQLite FTS5 and transparent relevance scoring. It does
-not claim sentiment analysis, semantic understanding, or comprehensive coverage.
+Search uses normalized SQLite FTS5 and transparent lexical relevance scoring.
+Optional local CAMeLBERT models provide Arabic sentiment and named entities;
+these predictions do not change article ranking or imply comprehensive coverage.
+
+## Search filters and language switching
+
+- **Last 7 days / آخر 7 أيام** is optional and off by default. Select it in the
+  search form, then run the search. The backend uses a rolling seven-day UTC
+  publication window, excludes future/unknown dates, and filters the archive
+  before its retrieval limit. A publisher date is used only when the original
+  RSS publication date is absent. Broader archive fallback uses the same window.
+- Live SearXNG discovery requests `time_range=week` when enabled. Discovery cache
+  keys separate filtered/unfiltered requests, and cached dates are checked against
+  the current window before enrichment and again afterward. Estimated dates retain
+  their labels; the filter is based on available evidence, not a precision claim.
+  With the checkbox off, existing archive and configured live-range behaviour is
+  preserved. The API request/response field is `last_week` (default `false`).
+- Expand **Publishers / الناشرون** in the results controls to select multiple
+  publishers. Counts describe all loaded results, selection is OR between
+  publishers and combines with the existing source/language/text filters. Chips
+  remove individual selections; **Clear filters** resets the local result filters.
+  The displayed count shows filtered versus loaded articles. This does not submit
+  another search or run any model. The date checkbox is a separate search option.
+- Existing validation errors, search warnings, and analysis notices now follow
+  Arabic/English changes immediately. Results and publisher selections are kept;
+  article text and publisher names retain their original language. The hero badge
+  is translated as **RSS Archive · Live News**, replacing the retired GDELT label.
+
+Verification: 32 focused backend tests passed, including date bounds, missing
+dates, publisher-date precedence, archive fallback, cache isolation/revalidation,
+and the SearXNG week parameter. Lint and the production build/TypeScript passed.
+The isolated browser fixture check covers publisher controls, request binding,
+warning/error/outcome language switching, and the hero badge without model loads:
+[`reports/search-filters-ui.json`](reports/search-filters-ui.json).
+
+## Arabic NLP: local sentiment and named entities
+
+### Final processing and analytics refinement
+
+The API now adds versioned `entity_groups` on every saved/cache read while keeping
+raw `entities` intact. New inference also preserves a word-aggregated view. Safe
+touching subword fragments are repaired; incomplete/invalid predictions are hidden
+without a cache purge or full-archive reanalysis. Article badges show one group
+with a mention count; analytics distinguish mentions from unique articles.
+
+The dashboard uses lightweight SVG donut/line charts, accurate task coverage and
+explicit pending/partial/skipped/failed states. Text scope and probability-versus-
+accuracy wording are visible. Arabic key-term handling preserves combining marks
+and expression boundaries. Sticky navigation now participates in document flow
+and measures its height to keep anchors clear.
+
+Details, before/after examples, evidence and limitations:
+[`reports/nlp-refinement.md`](reports/nlp-refinement.md).
+
+**Strict Low-RAM Mode is now the default.** FastAPI no longer retains PyTorch
+models. Sentiment and NER run sequentially in temporary single-model processes,
+which exit after the requested batch. Qwen uses the same heavy-work slot and
+`keep_alive=0`. Existing FP32 predictions and cache identities are preserved.
+See [Strict Low-RAM resource management](#strict-low-ram-resource-management)
+for the current lifecycle and measured limitations. The benchmark/backfill
+numbers below describe the original resident-model implementation.
+
+Both CAMeL-Lab models are public Apache-2.0 downloads, run on CPU, and require no
+account, card, inference subscription, or paid API. PyTorch CPU and Transformers
+are optional dependencies: search and existing saved analysis remain usable if
+model setup is unavailable. No computer vision is included.
+
+### Setup (Windows PowerShell, project root)
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+& .\.venv\Scripts\python.exe -m pip install -r backend\requirements-nlp.txt
+& .\.venv\Scripts\python.exe backend\scripts\download_models.py
+& .\.venv\Scripts\python.exe backend\scripts\download_models.py --check
+```
+
+Downloads are pinned to specific model revisions, resumable, and checked against
+published SHA-256 hashes. The `--check` command verifies locally without network
+requests. About 873 MB of weight files are stored under ignored `backend/.models`.
+Normal application startup uses `local_files_only=True` and never downloads models.
+If a large PyTorch wheel repeatedly times out, `backend/scripts/download_torch.py`
+resumes the CPU wheel in the approved temporary directory, checks its published
+hash, and installs it. Normal pip installation works on other Python/platform versions;
+the fallback wheel downloader specifically targets this project's Windows Python 3.11.
+
+Restart the backend after setup. In strict mode no weights are warmed at startup.
+A background task checks archive work every ten minutes, processing
+up to 30 articles within a soft 60-second budget. Its
+configuration is independent of RSS scheduling. The status is exposed through
+`GET /api/v1/analysis/status`. Set `ANALYSIS_ENABLED=false` for search-only operation.
+
+### Archive backfill and on-demand live analysis
+
+```powershell
+# Backend stopped: CLI owns the models and resumes completed work safely.
+& .\.venv\Scripts\python.exe backend\scripts\analyze_backfill.py --limit 10000 --budget 600
+
+# Backend running: use its existing models instead of loading another copy.
+& .\.venv\Scripts\python.exe backend\scripts\analyze_backfill.py --api http://127.0.0.1:8000 --limit 10000 --budget 120
+```
+
+The API form starts a bounded task; poll `/api/v1/analysis/status` for progress and
+invoke it again if a backlog remains. A process-held file lease prevents CLI/API
+workers from running competing heavy workloads. Run one Uvicorn worker. Completed
+archive predictions do not expire; changed input or model settings invalidate them.
+Failures retry after six hours, preserve previous rows, and are isolated per task.
+Unknown language articles with Arabic text may be analyzed; non-Arabic or fewer
+than 80 characters are explicitly skipped.
+
+The **Analyze top 10 live results** button submits the ten highest-relevance live
+results to `POST /api/v1/analysis/live`. Analysis is opt-in and does not fetch
+additional publisher pages. Live predictions are cached only; no article rows are
+created. Identical analyzed text plus model revisions, preprocessing version,
+quantization mode, and token limit reuse a **72-hour** cache. Expired entries are
+removed on analysis requests. Cache hits work without loading models, and an
+explicit uncached request may retry a previously deferred model warmup.
+
+Article/search API responses include a nested `analysis` object. `article_sentiment`
+and `article_entities` store queryable archive results; `article_analysis` stores
+the exact input snapshot and task outcomes (including successful NER with zero
+mentions); `analysis_cache` stores short-lived shared text-level predictions.
+Migrations are additive and retain existing article data.
+
+### Hardware measurements and scope
+
+Measured on this 8 GB Windows/i7-1065G7 machine: at 256 tokens and batch size two,
+FP32 processed 20 real articles at **5.04 articles/sec**; INT8 reached **13.21/sec**.
+Their process peaks, including loading and a batch-four long-text stress probe,
+were **1,221 MiB** and **1,341 MiB** respectively. INT8 missed a person in one
+smoke test. Therefore FP32, two threads, batch two, and 256 NER tokens are the
+default; `ANALYSIS_QUANTIZE=true` remains an opt-in alternative.
+
+These are historical process measurements, not total machine use. The resident
+implementation deferred loading below 1,536 MiB and checked memory between batches.
+Strict mode instead uses the admission budgets and disposable-worker watchdogs
+described below. With WSL, browser, Ollama, and this harness running,
+simultaneous model loading hit the guard; the fresh-search trial captured results
+first, then ran inference after releasing WSL. The UI reports memory pressure;
+close unnecessary apps and retry instead of assuming all services fit concurrently.
+
+Sentiment sees the title and first **up to 200 tokens**; NER sees up to the
+configured token limit (default 256), drawn from at most 4,000 characters. Extracted
+lead text is preferred over stored content, snippets, then title. These are lead/
+snippet predictions, not certified whole-article interpretations. Entity offsets
+refer to the stored input snapshot. `PER`, `ORG`, `LOC`, and `MISC` are surface-form
+labels; there is no entity linking or entity-targeted sentiment.
+
+Confidence is raw softmax model probability, not calibrated accuracy. Sentiment
+was trained on Arabic social-text datasets; news-domain accuracy has not been
+established with a human-labeled evaluation corpus. Raw NER confidence averages
+token probabilities within each BIO span; the new word view averages BIO
+distributions per tokenizer word before span decoding. Dashboard counts show actual
+task coverage, both entity mentions and unique articles, and sentiment timelines
+exclude estimated dates unless opted in. They describe the returned result set,
+not the whole archive or population opinion.
+
+Actual archive, API/cache and browser results: [`reports/arabic-nlp.md`](reports/arabic-nlp.md).
+
+## Strict Low-RAM resource management
+
+### Optional tighter admission profile
+
+The active defaults remain unchanged. For a deliberate lower-headroom trial,
+replace these values in the root `.env` (avoid duplicate entries), then restart
+the backend:
+
+```dotenv
+RESOURCE_RESERVE_MB=256
+RESOURCE_SEARCH_PEAK_MB=640
+QUERY_EXPANSION_ENABLED=false
+```
+
+These settings reduce cold-search admission from **1,664 MiB** to **896 MiB**
+available RAM and skip Qwen expansion. They are provisional admission allowances,
+**not a validated 640 MiB cold WSL/SearXNG peak**. They permit a tighter attempt;
+they do not make the service consume less memory or guarantee a successful search.
+Swapping/slowdowns may increase. No cold-service measurement was forced while
+the machine was below the normal admission threshold.
+
+To return to the defaults, restore `RESOURCE_RESERVE_MB=512`,
+`RESOURCE_SEARCH_PEAK_MB=1152`, and `QUERY_EXPANSION_ENABLED=true`, then restart.
+The commented example is in `.env.example`; it is not automatically enabled.
+The last admission check's `available_mb` and `required_mb` appear under
+`resources.memory_admission` in `/api/v1/analysis/status` and in denial logs.
+These are last-check snapshots, not continuously refreshed memory readings.
+
+### Archive fallback and search notices
+
+Topic-mode archive search first requires all meaningful topic terms. If that
+query has no matches, it retries the original topic's terms as alternatives and
+ranks related archive articles by relevance. API responses identify this using
+`archive_broadened`; the UI labels those results as partial-topic matches. Exact
+phrase mode and live-result matching remain unchanged. A memory-blocked live
+search with no results has its own empty-state explanation in Arabic and English,
+including when only live search was selected.
+
+The default `RESOURCE_STRICT_MODE=true` keeps the API lightweight. No weights or
+PyTorch runtime are imported into FastAPI. A cache miss starts one offline
+sentiment worker, waits for exit, then starts one NER worker. Each worker uses
+the existing FP32 model, exact input, and token limits; two-item Torch micro-batches
+are unchanged. Task-level 72-hour caches preserve a completed stage if the next
+stage is deferred. Complete result caches and stored archive analysis remain
+usable without a worker. No completed archive analysis is repeated for this change.
+
+One priority-aware coordinator and cross-process file lease serialize Qwen,
+NLP workers and managed SearXNG sessions. Cached reads bypass this slot. Archive
+work uses short logical slices (up to ten items, two-item inference micro-batches),
+yields between stages to waiting interactive work, and starts on the first
+scheduled tick rather than competing with startup RSS collection. Successful
+stages commit before the next stage. Memory deferrals retry later without the
+six-hour inference-error backoff; existing article status rows are the durable
+archive queue. The time budget is soft at stage boundaries, not a guarantee that
+a cold worker completes within 60 seconds.
+
+On this machine a disposable sentiment worker measured **709 MiB peak resident**
+memory, while its parent stayed about **61 MiB** and had no imported `torch` module.
+That worker exited successfully; reference FP32 labels, entity spans, and confidence
+values matched (probability tolerance 0.0001). The already-completed NER stage was
+reused from its task cache rather than repeated. The later refinement's real
+single-model NER check measured **710 MiB peak RSS** with its worker exiting cleanly
+(`reports/nlp-refinement-smoke.json`). Resource budgets are conservative admission
+settings, not guarantees or newly measured peaks for all services.
+
+Default admission budgets reserve 512 MiB of system headroom in addition to
+768 MiB for a new NLP/Qwen task or 1,152 MiB for cold WSL/SearXNG startup. An already
+running external search service has a smaller incremental allowance. If memory
+is insufficient, work fails fast with `memory_pressure`: no model is loaded and
+alternative queries do not repeat the denied workload. Busy slots may queue for
+up to 30 seconds. Worker lifetime is bounded to 90 seconds per stage; the browser
+allows up to five minutes for cold/queued analysis. Worker watchdogs monitor
+available memory and the private-memory cap; cancellation/timeouts terminate and
+wait for the owned process tree before releasing the AI slot.
+
+In strict managed mode, **do not run the manual SearXNG keeper for normal use**.
+A configured sleeping source remains selectable. PulseMe starts its Ubuntu service
+on a cache miss and stops the service/keeper it owns at the end of the search
+session. It never terminates a WSL distro or unrelated user session. WSL kernel
+memory may remain until Windows reclaims it; strict mode cannot promise immediate
+VM memory release. Existing externally started services are left running.
+
+If Ollama is stopped, PulseMe can start the installed local daemon. It limits its
+owned daemon to one loaded model/parallel request, requests two CPU threads, and
+unloads Qwen after expansion. An owned daemon is then stopped; an external daemon
+is not terminated. An unconfirmed unload blocks competing inference until release
+is confirmed. No account, cloud inference, additional download, or paid service
+is involved in these lifecycle operations.
+
+The single real browser run of strict mode reached its memory-admission guard:
+minimum available RAM **682 MiB**, archive search and RSS ingestion worked, but
+Qwen/SearXNG were not admitted and live NLP was not attempted. The full concurrent
+flow is **not verified as passing** on the current host workload. Its earlier
+50-second generic timeout exposed an error-reporting issue; that has been changed
+to fail-fast, explicit resource reasons and covered by focused tests. The real
+flow was not repeated after that correction.
+
+Keep production `next start` and one Uvicorn worker for normal use; development
+compilation/builds should not run alongside inference. Global WSL caps/reclamation
+and unrelated desktop applications were not changed. Closing unnecessary apps
+may be required even though the laptop has 8 GB installed RAM.
+
+Future model adapters can register a measured peak with the same coordinator and
+use the shared slot/disposable-worker lifecycle. No Computer Vision model, runtime,
+analysis table, or pipeline has been implemented.
+
+Evidence: [`reports/strict-resource-check.json`](reports/strict-resource-check.json),
+[`reports/strict-e2e-browser.json`](reports/strict-e2e-browser.json),
+[`reports/strict-e2e-memory.json`](reports/strict-e2e-memory.json),
+and [`reports/strict-low-ram.md`](reports/strict-low-ram.md).
 
 ## How search works
 
+**The free local pipeline is connected:** SearXNG under Ubuntu/WSL2 supplies live
+news results, alongside the RSS archive. Qwen runs locally through Ollama; see
+[`ops/searxng/README.md`](ops/searxng/README.md) for controls, test evidence,
+and the limitations found during testing.
+
+Connected-pipeline live results and verification are documented in
+[`reports/local-pipeline.md`](reports/local-pipeline.md).
+
 1. On startup and every 15 minutes, the scheduler collects **all topics** from
    enabled RSS feeds into the archive. Searches do not wait for a feed refresh.
-2. `POST /api/v1/search` searches saved articles, including older articles that
-   no longer appear in a publisher's current feed.
-3. If selected and configured, Brave News Search discovers additional Arabic
-   articles in parallel. An external outage leaves archive results usable.
+2. `POST /api/v1/search` preserves the user's original topic. In topic mode,
+   Qwen may add up to two validated, closely related search phrases. Exact-phrase
+   mode never expands. A slow/offline model falls back to the original query.
+3. SearXNG searches the internet for news, and SQLite FTS5 searches the saved RSS
+   articles. The original query comes first; live searches are capped at three
+   queries total. An external outage leaves archive results usable.
 4. Results are deduplicated by canonical URL, content hash, and identical long
    normalized headlines. Phrase/title matches receive more weight than excerpt
    or body matches; recency and a small publisher repetition penalty refine the
    order. Similar but differently worded stories are not semantically clustered.
-5. Each result identifies its publication date and whether it came from the
+5. The existing policy-aware scraper enriches permitted results, reusing stored
+   RSS extractions and a separate canonical-URL cache. Restricted pages keep
+   their search/feed snippets and original links.
+6. Final ranking uses the **original topic**, not the generated phrases. An
+   expanded-only match receives a smaller bonus and must retain the original
+   topic's lexical anchors. This is a conservative lexical check, not semantic
+   understanding or a guarantee that Qwen will generate useful synonyms.
+7. Each result identifies its publication date and whether it came from the
    archive or live discovery. Unknown publication dates stay unknown.
 
 Topic mode requires all meaningful terms of a keyword entry, in any order.
 Exact-phrase mode requires the normalized phrase. Additional keyword chips are
 explicit OR alternatives. Arabic letter variants and diacritics are normalized;
-Latin terms such as `AI` match whole tokens. There is no automatic synonym
-expansion or Arabic stemming.
+Latin terms such as `AI` match whole tokens. Query expansion is optional and
+visible in the UI; it does not silently replace the original topic. Simple
+Arabic word-prefix anchors guard against drift; there is no full Arabic stemmer.
 
 GDELT is disabled by default and absent from the user-facing source picker.
+
+### Publication dates and timeline coverage
+
+Dates carry provenance: `rss`, `publisher`, `search`, `search_relative`, or
+`unknown`. API results include `date_is_estimated`, `date_precision`, the
+original date label, its observation time, and a separate `modified_at` value.
+
+Search time labels such as “منذ 9 ساعة” are interpreted relative to the time the
+result was fetched and explicitly marked **Approx.** They are not recalculated
+as if freshly observed when a cached result is reused. Missing or incomplete
+dates remain unknown; discovery time, HTTP modification headers, dates embedded
+in URLs, and dates mentioned in article bodies are not substituted for publication.
+
+Known RSS dates can be reused for an identical canonical URL. Permitted publisher
+pages can contribute structured `datePublished`, publication meta tags, or an
+explicit article publication `<time>` element. `dateModified` stays separate.
+RSS dates are not overwritten; separately stored publisher dates are used when
+the original date is absent. Existing successful extractions are not automatically
+scraped again solely to backfill dates.
+
+Newest/oldest sorting uses available dates, including clearly marked estimates,
+and puts unknown dates last. Timeline charts exclude estimated dates by default;
+users can opt in. Date-coverage counts show reported, estimated, and undated
+articles so the chart's limitations remain visible. Dates are displayed and
+grouped in UTC with a Gregorian calendar, consistently across server and browser.
+
+The date/cache migration is additive. It preserves the original RSS publication
+field and adds publisher evidence plus cached date provenance. Discovery cache
+keys are versioned so older dateless responses are refreshed normally.
+
+See [`reports/date-and-hydration.md`](reports/date-and-hydration.md) for live
+recovery results and browser verification.
 
 ## What is implemented
 
@@ -122,6 +438,13 @@ npm run typecheck
 npm run build
 ```
 
+Development output uses `.next-dev`; production builds use `.next`, preventing
+build checks from replacing a running dev server's client artifacts. If an old
+browser tab reports a hydration mismatch after a frontend update, restart
+`npm run dev` and perform a hard refresh (`Ctrl+Shift+R`) to load matching HTML
+and client modules. Arabic and restored English locale rendering are checked
+without disabling SSR or suppressing component hydration warnings.
+
 Use `http://localhost:3000/?debug=1` to reveal the developer-only diagnostics
 panel. It is hidden during normal use and includes per-source counts plus the
 visible articles' relevance score and matched field.
@@ -132,11 +455,33 @@ suggestions (including `AI`). The website and live-search cards show “requires
 setup” until configured. The first feed refresh may take a little time; the UI
 reports when the archive is still being refreshed.
 
-### Optional live news search
+### Start the free local pipeline
+
+From `C:\Users\HP\Desktop\Opinify\Pulsme`, run this in its own PowerShell terminal:
+
+```powershell
+.\ops\searxng\start.ps1
+```
+
+**Leave that terminal open.** WSL can shut down when there is no foreground user
+session even while systemd services are enabled. This helper waits for SearXNG
+to become ready and keeps the session alive; Ctrl+C releases it. Opening Ubuntu
+and leaving its terminal open also works.
+
+Keep Ollama running with `qwen2.5:0.5b` installed, then start/restart FastAPI and
+the frontend normally. The source picker checks local search readiness, selects
+available sources by default, and offers a refresh button if Ubuntu was started
+after the page loaded. No paid API key is required.
+
+Search expansion, queries used, discovery-cache hits, and enrichment outcomes
+are visible at `?debug=1`. The UI also shows the related queries actually searched.
+
+### Optional legacy Brave provider
 
 Create a server-side `.env` using `.env.example`, then set:
 
 ```dotenv
+SEARCH_PROVIDER=brave
 BRAVE_SEARCH_API_KEY=your_key_here
 SEARCH_TIMEOUT_SECONDS=10
 SEARCH_MAX_EXTERNAL_RESULTS=20
@@ -146,15 +491,19 @@ Use a Brave subscription that supports its News Search endpoint:
 `https://api.search.brave.com/res/v1/news/search`. Restart the backend after
 changing settings. Never put this key in `NEXT_PUBLIC_*` or frontend files.
 
-Without a key the archive still works; live search is shown as requiring setup.
+In Brave mode, without a key the archive still works and live search requires setup.
 The adapter is tested with mocked responses, but **live Arabic coverage has not
 been verified with an account key**. Evaluate it against representative Arabic
-queries before treating it as a dependable production source. There is one live
-provider call per search, bounded by a timeout, with no automatic retry.
+queries before treating it as a dependable production source. Provider calls
+are bounded by the total discovery timeout, with no automatic retry.
 
-Provider results are displayed as snippets/metadata and are not persisted in
-the archive. The RSS archive continues to grow independently. This keeps live
-discovery separate from the existing RSS/website persistence schema.
+Live results and extraction outcomes use two separate SQLite caches created
+automatically at startup: `discovery_cache` (five-minute default lifetime) and
+`web_enrichment_cache` (successful extraction reused; failed/skipped attempts
+deferred for the configured retry window). They do not become collected RSS
+records or change existing article bodies, hashes, or provenance. The RSS archive
+continues to grow independently. Publisher images are only fetched by the browser
+when displayed; the backend stores image URLs and performs no image analysis.
 
 ## Configuration
 
@@ -183,6 +532,17 @@ All settings are environment variables and can also be placed in `.env` or
 | `SCHEDULER_KEYWORDS` | `[]` | Empty collects all RSS topics; nonempty enables keyword-filtered ingestion |
 | `SCHEDULER_SOURCES` | `rss` | Scheduled sources; broad ingestion always uses RSS only |
 | `BRAVE_SEARCH_API_KEY` | empty | Optional server-side Brave News credential |
+| `SEARCH_PROVIDER` | `searxng` | Free local discovery; optional explicit legacy `brave` mode |
+| `SEARXNG_BASE_URL` | `http://localhost:8888` | Local news-search endpoint |
+| `SEARXNG_TIME_RANGE` | `month` | Requested provider date window; missing dates remain unknown |
+| `SEARCH_MAX_QUERIES` | `3` | Original query first, then manual alternatives and model phrases |
+| `SEARCH_CACHE_SECONDS` | `300` | Provider-result cache lifetime |
+| `QUERY_EXPANSION_ENABLED` | `true` | Enable optional local model suggestions |
+| `OLLAMA_MODEL` | `qwen2.5:0.5b` | Existing local model, never downloaded automatically |
+| `QUERY_EXPANSION_TIMEOUT_SECONDS` | `20` | Model/queue timeout; original-query fallback |
+| `QUERY_EXPANSION_MAX_QUERIES` | `2` | Maximum accepted model suggestions |
+| `SEARCH_ENRICHMENT_MAX_PAGES` | `2` | Maximum approved pages requested per user search |
+| `SEARCH_ENRICHMENT_TIMEOUT_SECONDS` | `10` | Total publisher-fetch budget per search |
 | `SEARCH_TIMEOUT_SECONDS` | `10` | Total external discovery timeout |
 | `SEARCH_MAX_EXTERNAL_RESULTS` | `20` | Maximum external candidates per search |
 
@@ -264,8 +624,10 @@ RSS fields, hashes, and uniqueness constraints. It also creates an enrichment
 queue index. The article APIs expose these additive fields. The existing
 `content_type=full` value is a legacy feed-body classification, **not proof of
 publisher-page completeness**; enrichment never promotes that field to `full`.
-The frontend and existing archive search behavior are not redesigned by this
-change; extracted text is returned separately and is not added to the search index.
+Extracted text stays separate in storage and is not added to the RSS FTS index.
+Search responses prefer available extracted text for reading/ranking and classify
+it as an unverified extract, never verified full content. The UI can display a
+main image URL when available. No NLP or image-analysis model is involved.
 
 ### Configuration and trial
 
@@ -310,10 +672,14 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/search `
 ```
 
 Add `web_search` to `sources` to include live discovery when configured.
+`topic` optionally identifies the original topic separately from editable keyword
+alternatives. `expand_query` defaults to true; set it false to skip Qwen.
 `match_mode` is `topic` (default) or `phrase`; `max_results` defaults to 100
 (maximum 200). The response has `articles`, per-source diagnostics, status,
 and `archive_refreshing`. Articles include `origin`, `relevance_score`, and
 `matched_in`. An empty successful search is distinct from source failure.
+The response also reports `original_topic`, `queries_used`, `expansion`,
+`discovery_cache_hit`, and `enrichment_counts` for transparent diagnostics.
 
 `GET /api/v1/search/sources` lists user-facing sources without GDELT or secrets.
 

@@ -21,6 +21,9 @@ export interface InsightsData {
   timeline: TimelinePoint[];
   topTerms: RankedTerm[];
   dated: number;
+  reportedDates: number;
+  estimatedDates: number;
+  unknownDates: number;
 }
 
 function countBy<T extends string>(
@@ -42,7 +45,7 @@ function countBy<T extends string>(
     });
 }
 
-export function buildInsights(articles: FreshArticle[]): InsightsData {
+export function buildInsights(articles: FreshArticle[], includeEstimatedDates = false): InsightsData {
   const sourceValues = articles
     .map((article) => article.source_type)
     .filter((value): value is SourceType => Boolean(value));
@@ -54,15 +57,21 @@ export function buildInsights(articles: FreshArticle[]): InsightsData {
 
   const timelineMap = new Map<string, number>();
   let dated = 0;
+  let reportedDates = 0;
+  let estimatedDates = 0;
   for (const article of articles) {
     if (!article.published_at) {
       continue;
     }
-    const date = article.published_at.slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const parsed = new Date(article.published_at);
+    if (Number.isNaN(parsed.getTime())) {
       continue;
     }
+    const date = parsed.toISOString().slice(0, 10);
     dated += 1;
+    if (article.date_is_estimated) estimatedDates += 1;
+    else reportedDates += 1;
+    if (article.date_is_estimated && !includeEstimatedDates) continue;
     timelineMap.set(date, (timelineMap.get(date) ?? 0) + 1);
   }
 
@@ -73,7 +82,7 @@ export function buildInsights(articles: FreshArticle[]): InsightsData {
 
   const corpus = articles
     .map((article) => articleText([article.title, article.excerpt]))
-    .join(" ");
+    .join("\n\n");
 
   return {
     total: articles.length,
@@ -83,5 +92,8 @@ export function buildInsights(articles: FreshArticle[]): InsightsData {
     timeline,
     topTerms: topTerms(corpus, 10),
     dated,
+    reportedDates,
+    estimatedDates,
+    unknownDates: articles.length - dated,
   };
 }

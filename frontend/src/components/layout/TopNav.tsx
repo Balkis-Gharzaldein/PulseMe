@@ -14,6 +14,17 @@ export function TopNav() {
   const active = useActiveSection(SECTION_IDS);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const update = () => document.documentElement.style.setProperty("--nav-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   const links = [
     { id: "overview", label: messages.navOverview },
@@ -42,7 +53,7 @@ export function TopNav() {
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
+    <header ref={headerRef} className="sticky top-0 z-50 px-3 py-3 sm:px-5 sm:py-5">
       <div ref={menuRef} className="mx-auto max-w-6xl">
         <div className="glass flex items-center gap-3 rounded-full py-2 pe-2 ps-3 sm:pe-2.5 sm:ps-4">
           <a href="#overview" className="tap flex items-center gap-2.5" aria-label="PulseMe">
@@ -55,7 +66,7 @@ export function TopNav() {
             </span>
           </a>
 
-          <nav className="mx-auto hidden items-center gap-0.5 md:flex" aria-label="Sections">
+          <nav className="mx-auto hidden items-center gap-0.5 md:flex" aria-label={messages.sectionsLabel}>
             {links.map((link) => (
               <a
                 key={link.id}
@@ -92,7 +103,7 @@ export function TopNav() {
               type="button"
               onClick={() => setMenuOpen((value) => !value)}
               aria-expanded={menuOpen}
-              aria-label="Menu"
+              aria-label={messages.menuLabel}
               className="tap inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line)] bg-white/80 md:hidden"
             >
               {menuOpen ? <X size={17} /> : <Menu size={17} />}

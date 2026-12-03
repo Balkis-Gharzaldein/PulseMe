@@ -12,23 +12,30 @@ interface Token {
   display: string;
   key: string;
   usable: boolean;
+  segment: number;
 }
 
-const TOKEN_SPLIT = /[^\p{L}\p{N}]+/u;
+const TOKEN_PATTERN = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[-’'][\p{L}\p{M}\p{N}]+)*/gu;
+const PHRASE_HEADS = new Set(["المملكة", "الولايات", "وزارة", "جامعة", "مجلس", "منظمة", "وكالة", "هيئة", "بنك"].map(normalizeArabic));
 
 function tokenize(input: string): Token[] {
-  return input
-    .split(TOKEN_SPLIT)
-    .map((token) => token.trim())
-    .filter(Boolean)
-    .map((token) => {
+  let previousEnd = 0;
+  let segment = 0;
+  const text = input.normalize("NFC");
+  return [...text.matchAll(TOKEN_PATTERN)].map((match) => {
+      const token = match[0];
+      const gap = text.slice(previousEnd, match.index);
+      if (/[^\t ]/u.test(gap)) segment++;
+      previousEnd = match.index + token.length;
       const key = normalizeArabic(token);
+      const stopKey = key.replace(/^[وف](?=.{2,})/u, "");
       const usable =
-        key.length >= 3 &&
+        (key.length >= 3 || /^[A-Z][A-Z0-9]+$/.test(token)) &&
         !/^\d+$/.test(key) &&
         !STOPWORDS.has(key) &&
+        !STOPWORDS.has(stopKey) &&
         /[\p{L}]/u.test(token);
-      return { display: token, key, usable };
+      return { display: token, key, usable, segment };
     });
 }
 
@@ -71,19 +78,25 @@ export function rankTerms(input: string, limit = 10): RankedTerm[] {
   }
 
   for (let index = 0; index < tokens.length - 1; index += 1) {
-    const left = tokens[index];
-    const right = tokens[index + 1];
-    if (left.usable && right.usable) {
-      pushTerm(
-        bucket,
-        `${left.display} ${right.display}`,
-        `${left.key} ${right.key}`,
-        true,
-      );
+    for (const size of [2, 3]) {
+      const phrase = tokens.slice(index, index + size);
+      if (phrase.length === size && new Set(phrase.map(token => token.key)).size === size && phrase.every(token => token.usable && token.segment === phrase[0].segment)) {
+        pushTerm(bucket, phrase.map(t => t.display).join(" "), phrase.map(t => t.key).join(" "), true);
+      }
     }
   }
 
-  return [...bucket.values()]
+  // Do not repeat a phrase and its components when all occurrences are in that phrase.
+  const entries = [...bucket.entries()].filter(([key, term]) => key.split(" ").length < 3 || term.count > 1 || PHRASE_HEADS.has(key.split(" ")[0]));
+  const phraseCounts = new Map<string, number>();
+  for (const [key, term] of entries) {
+    const parts = key.split(" ");
+    for (let size = 1; size < parts.length; size++) for (let index = 0; index + size <= parts.length; index++) {
+      const component = parts.slice(index, index + size).join(" ");
+      phraseCounts.set(component, Math.max(phraseCounts.get(component) ?? 0, term.count));
+    }
+  }
+  return entries.filter(([key, term]) => (phraseCounts.get(key) ?? 0) < term.count).map(([, term]) => term)
     .sort(
       (a, b) =>
         b.score - a.score ||

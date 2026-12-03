@@ -12,6 +12,9 @@ htmlcov/
 
 node_modules/
 frontend/.next/
+frontend/.next-dev/
 frontend/out/
 frontend/next-env.d.ts
 *.tsbuildinfo
+ops/searxng/.runtime/
+backend/.models/

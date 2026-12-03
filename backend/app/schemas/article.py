@@ -7,6 +7,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.schemas.analysis import AnalysisResult
 from app.schemas.enrichment import EnrichmentFields
 from app.utils.dates import ensure_utc
 
@@ -70,6 +71,7 @@ class ArticleCreate(EnrichmentFields):
 
 
 class ArticleOut(EnrichmentFields):
+    analysis: AnalysisResult | None = None
     model_config = ConfigDict(from_attributes=True)
 
     id: int

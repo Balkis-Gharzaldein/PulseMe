@@ -150,6 +150,7 @@ export function DebugPanel({
       <div className="mt-4 text-[0.7rem] font-bold text-slate-400">
         {messages.debugSources}
       </div>
+      {summary ? <div className="mt-3 rounded-xl bg-white/5 p-3 text-[0.68rem] leading-6 text-slate-400"><div>Qwen: {summary.expansion.status}{summary.expansion.cached ? " (cached)" : ""}</div><div>Search cache: {summary.discovery_cache_hit ? "hit" : "miss / partial"}</div><div dir="auto">Queries: {summary.queries_used.join(" · ")}</div><div>Enrichment: {JSON.stringify(summary.enrichment_counts)}</div></div> : null}
       <SourceTable rows={summary?.source_results ?? []} messages={messages} />
 
       <div className="mt-4 text-[0.7rem] font-bold text-slate-400">

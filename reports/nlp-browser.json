@@ -1,0 +1,24 @@
+{
+  "browser": "Edge",
+  "api": "Controlled replay of real NLP trial responses (not an inference benchmark)",
+  "records": [
+    {
+      "locale": "ar",
+      "articles": 46,
+      "top10Only": true,
+      "dashboardUpdated": true,
+      "repeatedCachedUI": true,
+      "perArticleScopeShown": true,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "articles": 46,
+      "top10Only": true,
+      "dashboardUpdated": true,
+      "repeatedCachedUI": true,
+      "perArticleScopeShown": true,
+      "errors": []
+    }
+  ]
+}

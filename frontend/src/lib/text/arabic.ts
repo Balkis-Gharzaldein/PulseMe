@@ -53,5 +53,12 @@ export function languageKey(value: string | null | undefined): string {
 }
 
 export function articleText(parts: Array<string | null | undefined>): string {
-  return parts.filter((part): part is string => Boolean(part && part.trim())).join(" ");
+  const seen = new Set<string>();
+  return parts.filter((part): part is string => {
+    if (!part?.trim()) return false;
+    const key = part.normalize("NFC").replace(/\s+/gu, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).join("\n");
 }

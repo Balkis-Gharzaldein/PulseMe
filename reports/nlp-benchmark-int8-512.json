@@ -1,0 +1,102 @@
+{
+  "mode": "int8",
+  "tokens": 512,
+  "threads": 2,
+  "available_start_mb": 2079.94921875,
+  "peak_rss_mb": 1350.30078125,
+  "peak_private_mb": 2113.5625,
+  "min_available_mb": 806.09765625,
+  "load_seconds": 10.476846900000965,
+  "loaded_rss_mb": 1282.41015625,
+  "loaded_private_mb": 2024.02734375,
+  "smoke_results": [
+    {
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9771694540977478,
+        "scores": {
+          "positive": 0.9771694540977478,
+          "negative": 0.0016734200762584805,
+          "neutral": 0.021157030016183853
+        }
+      },
+      "entities": []
+    },
+    {
+      "sentiment": {
+        "label": "negative",
+        "confidence": 0.9820685982704163,
+        "scores": {
+          "positive": 0.0065995617769658566,
+          "negative": 0.9820685982704163,
+          "neutral": 0.011331861838698387
+        }
+      },
+      "entities": []
+    },
+    {
+      "sentiment": {
+        "label": "neutral",
+        "confidence": 0.9127267599105835,
+        "scores": {
+          "positive": 0.08360468596220016,
+          "negative": 0.0036685375962406397,
+          "neutral": 0.9127267599105835
+        }
+      },
+      "entities": [
+        {
+          "label": "LOC",
+          "start_char": 31,
+          "end_char": 38,
+          "text": "القاهرة",
+          "confidence": 0.9560037851333618
+        }
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "batch_size": 1,
+      "articles": 20,
+      "elapsed_seconds": 1.7814954000004946,
+      "articles_per_second": 11.226523515016906,
+      "per_article_p50_seconds": 0.08184164999966015,
+      "per_article_p95_seconds": 0.12615469999946072
+    },
+    {
+      "batch_size": 2,
+      "articles": 20,
+      "elapsed_seconds": 2.094817500001227,
+      "articles_per_second": 9.547371071698745,
+      "per_article_p50_seconds": 0.09375917500028663,
+      "per_article_p95_seconds": 0.17115629999989324
+    },
+    {
+      "batch_size": 4,
+      "articles": 20,
+      "elapsed_seconds": 2.4645479999999225,
+      "articles_per_second": 8.115078302390796,
+      "per_article_p50_seconds": 0.13522452500001236,
+      "per_article_p95_seconds": 0.1585155749999103
+    }
+  ],
+  "long_text": [
+    {
+      "batch_size": 1,
+      "batch_seconds": 0.6779578999994555,
+      "articles_per_second": 1.4750178440295527
+    },
+    {
+      "batch_size": 2,
+      "batch_seconds": 1.019082900000285,
+      "articles_per_second": 1.9625488760526162
+    },
+    {
+      "batch_size": 4,
+      "batch_seconds": 1.8803047999990667,
+      "articles_per_second": 2.1273146779192316
+    }
+  ],
+  "final_rss_mb": 1342.5
+}

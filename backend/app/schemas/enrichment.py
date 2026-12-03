@@ -19,8 +19,11 @@ class EnrichmentFields(BaseModel):
     scraping_error: str | None = None
     # Extraction is not proof of completeness, including RSS body content.
     extracted_text_complete: bool = False
+    publisher_published_at: datetime | None = None
+    publisher_modified_at: datetime | None = None
+    publisher_date_precision: str = "unknown"
 
-    @field_validator("last_scraping_attempt")
+    @field_validator("last_scraping_attempt", "publisher_published_at", "publisher_modified_at")
     @classmethod
     def _attempt_utc(cls, value: datetime | None) -> datetime | None:
         return ensure_utc(value) if value else None

@@ -13,6 +13,10 @@ interface SearchSectionProps {
   related: string[];
   matchMode: MatchMode;
   onMatchModeChange: (mode: MatchMode) => void;
+  expandQuery: boolean;
+  onExpandQueryChange: (enabled: boolean) => void;
+  lastWeek: boolean;
+  onLastWeekChange: (enabled: boolean) => void;
   onAddKeyword: (value: string) => void;
   onRemoveKeyword: (value: string) => void;
   onSuggest: () => void;
@@ -26,6 +30,10 @@ export function SearchSection({
   related,
   matchMode,
   onMatchModeChange,
+  expandQuery,
+  onExpandQueryChange,
+  lastWeek,
+  onLastWeekChange,
   onAddKeyword,
   onRemoveKeyword,
   onSuggest,
@@ -97,6 +105,14 @@ export function SearchSection({
           </div>
 
           <div id="keywords" className="mt-6 scroll-mt-32">
+            <label className="mb-4 flex cursor-pointer items-start gap-2 text-[0.78rem] text-[color:var(--muted)]">
+              <input type="checkbox" checked={lastWeek} onChange={(event) => onLastWeekChange(event.target.checked)} className="mt-0.5 accent-teal-600" />
+              <span><span className="font-bold text-[color:var(--navy)]">{messages.lastWeek}</span><span className="mt-1 block text-[0.72rem]">{messages.lastWeekHint}</span></span>
+            </label>
+            <label className="mb-4 flex cursor-pointer items-start gap-2 text-[0.78rem] text-[color:var(--muted)]">
+              <input type="checkbox" checked={expandQuery && matchMode === "topic"} disabled={matchMode === "phrase"} onChange={(event) => onExpandQueryChange(event.target.checked)} className="mt-0.5 accent-teal-600" />
+              <span><span className="font-bold text-[color:var(--navy)]">{messages.expandQueryLabel}</span><span className="mt-1 block text-[0.72rem]">{messages.expandQueryHint}</span></span>
+            </label>
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles size={15} style={{ color: "var(--teal)" }} />

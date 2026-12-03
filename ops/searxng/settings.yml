@@ -1,0 +1,50 @@
+# Local news-focused instance. Bing News was verified with Arabic queries.
+# No paid/API-key engines are enabled.
+use_default_settings:
+  engines:
+    keep_only:
+      - bing news
+
+general:
+  debug: false
+  instance_name: "PulseMe Local Search"
+  enable_metrics: true
+
+search:
+  default_lang: ar
+  safe_search: 1
+  autocomplete: ""
+  formats:
+    - html
+    - json
+
+server:
+  bind_address: "127.0.0.1"
+  port: 8888
+  base_url: "http://localhost:8888/"
+  secret_key: "__LOCAL_SECRET__"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+valkey:
+  url: "valkey://127.0.0.1:6379/1"
+
+ui:
+  default_locale: ar
+  results_on_new_tab: true
+
+categories_as_tabs:
+  news:
+
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 12.0
+  pool_connections: 12
+
+engines:
+  - name: bing news
+    disabled: false
+    # SearXNG's default form falls back to 'general'. Route that default to
+    # news too, so the homepage works without choosing a category first.
+    categories: [general, news]

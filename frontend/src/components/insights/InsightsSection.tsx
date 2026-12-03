@@ -1,15 +1,17 @@
 "use client";
 
 import { BarChart3, Languages, Newspaper, Sparkles } from "lucide-react";
+import { useState } from "react";
 import type { FreshArticle } from "@/lib/api/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { formatMessage } from "@/lib/i18n/dictionary";
 import { formatDate, formatNumber } from "@/lib/format";
 import { buildInsights } from "@/lib/insights/aggregate";
+import { NlpInsights } from "./NlpInsights";
 
 function sourceLabel(type: string, messages: ReturnType<typeof useI18n>["messages"]): string {
-  return type === "gdelt" ? messages.sourceGdelt : type === "rss" ? messages.sourceRss : messages.sourceWebsite;
+  return type === "web_search" ? messages.sourceWebSearch : type === "rss" ? messages.sourceRss : messages.sourceWebsite;
 }
 
 function contentLabel(type: string, messages: ReturnType<typeof useI18n>["messages"]): string {
@@ -18,7 +20,8 @@ function contentLabel(type: string, messages: ReturnType<typeof useI18n>["messag
 
 export function InsightsSection({ articles }: { articles: FreshArticle[] }) {
   const { locale, messages } = useI18n();
-  const data = buildInsights(articles);
+  const [includeEstimates, setIncludeEstimates] = useState(false);
+  const data = buildInsights(articles, includeEstimates);
   const maxSource = Math.max(1, ...data.sourceMix.map((entry) => entry.count));
   const maxLanguage = Math.max(1, ...data.languageMix.map((entry) => entry.count));
   const maxContent = Math.max(1, ...data.contentMix.map((entry) => entry.count));
@@ -37,6 +40,7 @@ export function InsightsSection({ articles }: { articles: FreshArticle[] }) {
           </div>
         ) : (
           <>
+            <NlpInsights articles={articles} />
             <p className="mt-5 text-[0.78rem] font-semibold text-slate-400">{formatMessage(messages.insightsScope, { n: formatNumber(data.total, locale) })}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -60,8 +64,10 @@ export function InsightsSection({ articles }: { articles: FreshArticle[] }) {
             </div>
 
             <InsightCard title={messages.timeline} className="mt-3">
+              <p className="mb-3 text-[0.76rem] leading-6 text-slate-500">{formatMessage(messages.dateCoverage, { reported: data.reportedDates, estimated: data.estimatedDates, unknown: data.unknownDates, total: data.total })}</p>
+              {data.estimatedDates > 0 ? <label className="mb-4 flex cursor-pointer items-center gap-2 text-[0.76rem] text-slate-500"><input type="checkbox" checked={includeEstimates} onChange={(event) => setIncludeEstimates(event.target.checked)} className="accent-teal-600" />{messages.includeEstimatedDates}</label> : null}
               {data.timeline.length === 0 ? (
-                <p className="py-8 text-center text-sm text-slate-400">{messages.noDates}</p>
+                <p className="py-8 text-center text-sm text-slate-400">{data.estimatedDates > 0 ? messages.noReportedDates : messages.noDates}</p>
               ) : (
                 <div>
                   <div className="flex h-44 items-end gap-1.5 border-b border-[color:var(--line)] px-1 pt-5 sm:gap-2">

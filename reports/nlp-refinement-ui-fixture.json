@@ -1,0 +1,641 @@
+{
+  "status": "completed",
+  "articles": [
+    {
+      "id": 1,
+      "title": "استقالة رئيس إنفيديا وسط مزاعم عن علاقة غرامية ثانية",
+      "content": null,
+      "excerpt": "تجاوزت القضية حدود الفضيحة الشخصية، إذ فتحت باباً واسعاً من التساؤلات بشأن احتمال استغلال العلاقات الشخصية للوصول إلى معلومات حساسة داخل واحدة من أهم الشركات الإستراتيجية في الولايات المتحدة، وبخاصة في ظل التنافس المتصاعد بين واشنطن وبكين على امتلاك مفاتيح التفوق في مجال الذكاء الاصطناعي.",
+      "content_type": "excerpt",
+      "source_name": "BBC Arabic",
+      "source_url": "https://www.bbc.com/arabic/watch/cqd090n1nvg3o?at_medium=RSS&at_campaign=rss",
+      "canonical_url": "https://www.bbc.com/arabic/watch/cqd090n1nvg3o",
+      "published_at": "2026-11-12T15:05:34+00:00",
+      "language": "ar",
+      "author": null,
+      "collected_at": "2026-11-20 12:36:18.378529",
+      "search_keyword": "الذكاء الاصطناعي",
+      "source_type": "rss",
+      "content_hash": "73756fca669081cbee31d837e8b012d05f56e7196efb1b1f3281e633d77f7479",
+      "created_at": "2026-11-20 12:36:18.384528",
+      "extracted_text": null,
+      "main_image_url": null,
+      "content_source": "rss",
+      "scraping_status": "skipped",
+      "last_scraping_attempt": "2026-12-02 23:12:30.376477",
+      "scraping_error": "BBC prohibits automated scraping without permission",
+      "extracted_text_complete": 0,
+      "publisher_published_at": null,
+      "publisher_modified_at": null,
+      "publisher_date_precision": "unknown",
+      "analysis_status": "success",
+      "analysis_retry_after": null,
+      "analysis_error": null,
+      "analysis_attempted_at": "2026-12-01 18:23:57.094050",
+      "analysis_key": "70da018b77e6ad3bf2695d3340a7cb85808678205cf6fac15d7c5295d013fa33",
+      "analysis": {
+        "key": "1",
+        "fingerprint": "70da018b77e6ad3bf2695d3340a7cb85808678205cf6fac15d7c5295d013fa33",
+        "status": "success",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "negative",
+          "confidence": 0.609799861907959,
+          "scores": {
+            "positive": 0.004992554895579815,
+            "negative": 0.609799861907959,
+            "neutral": 0.3852076232433319
+          }
+        },
+        "entities": [
+          {
+            "label": "LOC",
+            "text": "إن",
+            "confidence": 0.6914018988609314,
+            "start_char": 13,
+            "end_char": 15
+          },
+          {
+            "label": "LOC",
+            "text": "فيد",
+            "confidence": 0.7613041400909424,
+            "start_char": 15,
+            "end_char": 18
+          },
+          {
+            "label": "LOC",
+            "text": "يا",
+            "confidence": 0.7616084814071655,
+            "start_char": 18,
+            "end_char": 20
+          },
+          {
+            "label": "LOC",
+            "text": "الولايات المتحدة",
+            "confidence": 0.9923045039176941,
+            "start_char": 227,
+            "end_char": 243
+          },
+          {
+            "label": "LOC",
+            "text": "واشنطن",
+            "confidence": 0.9916753768920898,
+            "start_char": 279,
+            "end_char": 285
+          },
+          {
+            "label": "LOC",
+            "text": "وبك",
+            "confidence": 0.9333383440971375,
+            "start_char": 286,
+            "end_char": 289
+          },
+          {
+            "label": "LOC",
+            "text": "ين",
+            "confidence": 0.8342757821083069,
+            "start_char": 289,
+            "end_char": 291
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:56.835237Z",
+        "entity_groups": [
+          {
+            "label": "LOC",
+            "normalized_text": "إنفيديا",
+            "text": "إنفيديا",
+            "mention_count": 1,
+            "confidence": 0.7381048401196798,
+            "variants": [
+              "إنفيديا"
+            ]
+          },
+          {
+            "label": "LOC",
+            "normalized_text": "الولايات المتحدة",
+            "text": "الولايات المتحدة",
+            "mention_count": 1,
+            "confidence": 0.9923045039176941,
+            "variants": [
+              "الولايات المتحدة"
+            ]
+          },
+          {
+            "label": "LOC",
+            "normalized_text": "واشنطن",
+            "text": "واشنطن",
+            "mention_count": 1,
+            "confidence": 0.9916753768920898,
+            "variants": [
+              "واشنطن"
+            ]
+          },
+          {
+            "label": "LOC",
+            "normalized_text": "وبكين",
+            "text": "وبكين",
+            "mention_count": 1,
+            "confidence": 0.8838070631027222,
+            "variants": [
+              "وبكين"
+            ]
+          }
+        ],
+        "processing_version": "entities-v1-word-boundaries",
+        "entity_processing": {
+          "source_spans": 7,
+          "rejected_spans": 0,
+          "duplicate_spans": 0,
+          "valid_mentions": 4,
+          "merged_fragment_spans": 3
+        }
+      },
+      "origin": "archive",
+      "is_new": false,
+      "date_source": "rss",
+      "date_is_estimated": false
+    },
+    {
+      "id": 13,
+      "title": "الأسهم اليابانية تقفز بعد عودة هوانغ رئيسا تنفيذيا لإنفيديا",
+      "content": null,
+      "excerpt": "ارتفع المؤشر ⁠نيكي الياباني أكثر ⁠من 4% اليوم الثلاثاء مقتفيا مكاسب وول ⁠ستريت بعد أن أدى قرار \"إنفيديا\" بإعادة تعيين جنسن هوانغ ⁠رئيسا تنفيذيا إلى إحياء حماس المستثمرين تجاه قطاع الذكاء الاصطناعي.",
+      "content_type": "excerpt",
+      "source_name": "Al Jazeera Arabic",
+      "source_url": "https://www.aljazeera.net/ebusiness/2026/11/24/%d9%86%d9%8a%d9%83%d9%8a-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a-%d9%8a%d9%82%d9%81%d8%b2-%d8%a5%d9%86%d9%81%d9%8a%d8%af%d9%8a%d8%a7?traffic_source=rss",
+      "canonical_url": "https://www.aljazeera.net/ebusiness/2026/11/24/%d9%86%d9%8a%d9%83%d9%8a-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a-%d9%8a%d9%82%d9%81%d8%b2-%d8%a5%d9%86%d9%81%d9%8a%d8%af%d9%8a%d8%a7",
+      "published_at": "2026-11-24T04:10:24+00:00",
+      "language": "ar",
+      "author": null,
+      "collected_at": "2026-11-24 09:11:45.808598",
+      "search_keyword": "الذكاء الاصطناعي",
+      "source_type": "rss",
+      "content_hash": "77cdb15af4b63e542e60d391bf747863ddb66021d6381d8f00a9f798403d6f4e",
+      "created_at": "2026-11-24 09:11:45.868239",
+      "extracted_text": null,
+      "main_image_url": null,
+      "content_source": "rss",
+      "scraping_status": "skipped",
+      "last_scraping_attempt": "2026-12-02 23:12:30.742537",
+      "scraping_error": "Al Jazeera requires prior written permission for automated scraping",
+      "extracted_text_complete": 0,
+      "publisher_published_at": null,
+      "publisher_modified_at": null,
+      "publisher_date_precision": "unknown",
+      "analysis_status": "success",
+      "analysis_retry_after": null,
+      "analysis_error": null,
+      "analysis_attempted_at": "2026-12-01 18:23:53.616908",
+      "analysis_key": "d50c39f221b422c9aa91d86aa2d588b3bea0f6c82affe6ae263f610cd2e10b89",
+      "analysis": {
+        "key": "13",
+        "fingerprint": "d50c39f221b422c9aa91d86aa2d588b3bea0f6c82affe6ae263f610cd2e10b89",
+        "status": "success",
+        "reason": null,
+        "text_scope": "snippet",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.5181830525398254,
+          "scores": {
+            "positive": 0.4766007661819458,
+            "negative": 0.005216180346906185,
+            "neutral": 0.5181830525398254
+          }
+        },
+        "entities": [
+          {
+            "label": "PER",
+            "text": "هوا",
+            "confidence": 0.9935737252235413,
+            "start_char": 31,
+            "end_char": 34
+          },
+          {
+            "label": "PER",
+            "text": "نغ",
+            "confidence": 0.5839337110519409,
+            "start_char": 34,
+            "end_char": 36
+          },
+          {
+            "label": "LOC",
+            "text": "لإن",
+            "confidence": 0.7184367775917053,
+            "start_char": 51,
+            "end_char": 54
+          },
+          {
+            "label": "LOC",
+            "text": "فيد",
+            "confidence": 0.8733462691307068,
+            "start_char": 54,
+            "end_char": 57
+          },
+          {
+            "label": "LOC",
+            "text": "يا",
+            "confidence": 0.8419272899627686,
+            "start_char": 57,
+            "end_char": 59
+          },
+          {
+            "label": "MISC",
+            "text": "نيك",
+            "confidence": 0.6958405375480652,
+            "start_char": 74,
+            "end_char": 77
+          },
+          {
+            "label": "MISC",
+            "text": "ي",
+            "confidence": 0.38828685879707336,
+            "start_char": 77,
+            "end_char": 78
+          },
+          {
+            "label": "ORG",
+            "text": "وول ⁠ستريت",
+            "confidence": 0.9689648747444153,
+            "start_char": 128,
+            "end_char": 138
+          },
+          {
+            "label": "ORG",
+            "text": "إن",
+            "confidence": 0.9811125993728638,
+            "start_char": 156,
+            "end_char": 158
+          },
+          {
+            "label": "ORG",
+            "text": "فيديا",
+            "confidence": 0.7272664904594421,
+            "start_char": 158,
+            "end_char": 163
+          },
+          {
+            "label": "PER",
+            "text": "جنس",
+            "confidence": 0.9894882440567017,
+            "start_char": 178,
+            "end_char": 181
+          },
+          {
+            "label": "PER",
+            "text": "ن هوانغ",
+            "confidence": 0.9541616241137186,
+            "start_char": 181,
+            "end_char": 188
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:23:53.387904Z",
+        "entity_groups": [
+          {
+            "label": "PER",
+            "normalized_text": "هوانغ",
+            "text": "هوانغ",
+            "mention_count": 1,
+            "confidence": 0.7887537181377411,
+            "variants": [
+              "هوانغ"
+            ]
+          },
+          {
+            "label": "LOC",
+            "normalized_text": "لإنفيديا",
+            "text": "لإنفيديا",
+            "mention_count": 1,
+            "confidence": 0.8112367788950602,
+            "variants": [
+              "لإنفيديا"
+            ]
+          },
+          {
+            "label": "MISC",
+            "normalized_text": "نيكي",
+            "text": "نيكي",
+            "mention_count": 1,
+            "confidence": 0.5420636981725693,
+            "variants": [
+              "نيكي"
+            ]
+          },
+          {
+            "label": "ORG",
+            "normalized_text": "وول ⁠ستريت",
+            "text": "وول ⁠ستريت",
+            "mention_count": 1,
+            "confidence": 0.9689648747444153,
+            "variants": [
+              "وول ⁠ستريت"
+            ]
+          },
+          {
+            "label": "ORG",
+            "normalized_text": "إنفيديا",
+            "text": "إنفيديا",
+            "mention_count": 1,
+            "confidence": 0.854189544916153,
+            "variants": [
+              "إنفيديا"
+            ]
+          },
+          {
+            "label": "PER",
+            "normalized_text": "جنسن هوانغ",
+            "text": "جنسن هوانغ",
+            "mention_count": 1,
+            "confidence": 0.9718249340852101,
+            "variants": [
+              "جنسن هوانغ"
+            ]
+          }
+        ],
+        "processing_version": "entities-v1-word-boundaries",
+        "entity_processing": {
+          "source_spans": 12,
+          "rejected_spans": 0,
+          "duplicate_spans": 0,
+          "valid_mentions": 6,
+          "merged_fragment_spans": 6
+        }
+      },
+      "origin": "archive",
+      "is_new": false,
+      "date_source": "rss",
+      "date_is_estimated": false
+    },
+    {
+      "id": 378,
+      "title": "نموذج Claude يحول artifacts إلى تطبيقات مستقلة على Mac وWindows في نسخة تجريبية",
+      "content": null,
+      "excerpt": "بدأت Anthropic طرح نسخة تجريبية من ميزة جديدة في Claude تتيح تثبيت الـ artifacts كتطبيقات حية على حواسيب Mac، وتعمل الميزة نفسها على أنظمة Windows. الـ…\nالتدوينة\nنموذج Claude يحول artifacts إلى تطبيقات مستقلة على Mac وWindows في نسخة تجريبية\nظهرت أولاً على\nعالم التقنية\n.",
+      "content_type": "excerpt",
+      "source_name": "Tech-WD",
+      "source_url": "https://www.tech-wd.com/wd/2026/11/26/%d9%86%d9%85%d9%88%d8%b0%d8%ac-claude-%d9%8a%d8%ad%d9%88%d9%84-artifacts-%d8%a5%d9%84%d9%89-%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d8%a7%d8%aa-%d9%85%d8%b3%d8%aa%d9%82%d9%84%d8%a9-%d8%b9%d9%84%d9%89-mac/",
+      "canonical_url": "https://www.tech-wd.com/wd/2026/11/26/%d9%86%d9%85%d9%88%d8%b0%d8%ac-claude-%d9%8a%d8%ad%d9%88%d9%84-artifacts-%d8%a5%d9%84%d9%89-%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d8%a7%d8%aa-%d9%85%d8%b3%d8%aa%d9%82%d9%84%d8%a9-%d8%b9%d9%84%d9%89-mac",
+      "published_at": "2026-11-26T04:15:36+00:00",
+      "language": "ar",
+      "author": "فريق التحرير",
+      "collected_at": "2026-11-27 07:16:33.312865",
+      "search_keyword": null,
+      "source_type": "rss",
+      "content_hash": "735501515545f2ccd193d2465890f58c4bec39b47bbedeb56055b374c0a33e04",
+      "created_at": "2026-11-27 07:16:33.313863",
+      "extracted_text": "بدأت Anthropic طرح نسخة تجريبية من ميزة جديدة في Claude تتيح تثبيت الـ artifacts كتطبيقات حية على حواسيب Mac، وتعمل الميزة نفسها على أنظمة Windows.\nالـ artifact منتج مستقل يبنيه Claude، وقد يكون صفحة ويب أو أداة تفاعلية أو مستنداً أو عرضاً تقديمياً أو تصميماً، ويمكن فتحه واستخدامه وتعديله ومشاركته.\nوهو يختلف عن المحادثة العادية، ويتوفر في جميع خطط Anthropic داخل قسم مستقل في الشريط الجانبي لـ Claude باسم Artifacts.\nوبعد تثبيته على Mac، يحصل الـ artifact على أيقونة خاصة ويفتح داخل نافذته الخاصة. ويحتاج إلى إذن للعمل على الجهاز، ويمكن للمستخدم ضبط قيود مشاركة البيانات.\nوتناسب هذه التطبيقات مهاماً مثل أنظمة التحضير للاجتماعات وتتبع الطلبات وغيرها من المهام الحية، وليس العروض التقديمية فقط.\nوتقدم Anthropic ثلاثة مستويات من الأذونات:\n- الافتراضي: يقتصر التطبيق على ما يستطيع فعله داخل المتصفح.\n- أذونات التطبيق: يمكنه طلب ميزات شائعة تتحكم بها Claude بإحكام، مثل النوافذ الدائمة في الأعلى والاستماع للاختصارات العامة وإرسال الإشعارات.\n- الوصول الكامل للحاسوب: يمكنه طلب تشغيل البرامج وقراءة الملفات وتعديلها أو حذفها دون طلب الإذن في كل مرة.\nوكانت Apple قد حدثت في وقت سابق من الشهر بعض إعدادات macOS لمنح المستخدمين تحكماً أكبر في البيانات التي تشاركها التطبيقات.\nوحذرت الشركة من أن منح تطبيق وصولاً استثنائياً كهذا يعرض كل بيانات الحاسوب للخطر، وأن التغييرات تهدف إلى مساعدة المستخدمين على اتخاذ قرارات مدروسة بشأن بياناتهم وخصوصيتهم.\nويمكن للمستخدم سحب هذه الأذونات بسهولة كما يمنحها.",
+      "main_image_url": null,
+      "content_source": "web_scraping",
+      "scraping_status": "success",
+      "last_scraping_attempt": "2026-11-29 11:11:52.678878",
+      "scraping_error": null,
+      "extracted_text_complete": 0,
+      "publisher_published_at": null,
+      "publisher_modified_at": null,
+      "publisher_date_precision": "unknown",
+      "analysis_status": "success",
+      "analysis_retry_after": null,
+      "analysis_error": null,
+      "analysis_attempted_at": "2026-12-01 18:21:57.267830",
+      "analysis_key": "294384214588135482d31bea8c0767e93e8e795047b3f834360ab40f318bb7fe",
+      "analysis": {
+        "key": "378",
+        "fingerprint": "294384214588135482d31bea8c0767e93e8e795047b3f834360ab40f318bb7fe",
+        "status": "success",
+        "reason": null,
+        "text_scope": "extracted_lead",
+        "sentiment": {
+          "label": "neutral",
+          "confidence": 0.7085870504379272,
+          "scores": {
+            "positive": 0.2880679965019226,
+            "negative": 0.0033449295442551374,
+            "neutral": 0.7085870504379272
+          }
+        },
+        "entities": [
+          {
+            "label": "MISC",
+            "text": "Cl",
+            "confidence": 0.5247587561607361,
+            "start_char": 6,
+            "end_char": 8
+          },
+          {
+            "label": "ORG",
+            "text": "M",
+            "confidence": 0.5105607509613037,
+            "start_char": 51,
+            "end_char": 52
+          },
+          {
+            "label": "ORG",
+            "text": "W",
+            "confidence": 0.7437394857406616,
+            "start_char": 56,
+            "end_char": 57
+          },
+          {
+            "label": "ORG",
+            "text": "An",
+            "confidence": 0.7768821716308594,
+            "start_char": 85,
+            "end_char": 87
+          },
+          {
+            "label": "ORG",
+            "text": "thropic",
+            "confidence": 0.5118091478943825,
+            "start_char": 87,
+            "end_char": 94
+          },
+          {
+            "label": "ORG",
+            "text": "Cl",
+            "confidence": 0.6627410650253296,
+            "start_char": 129,
+            "end_char": 131
+          },
+          {
+            "label": "ORG",
+            "text": "ud",
+            "confidence": 0.41600385308265686,
+            "start_char": 132,
+            "end_char": 134
+          },
+          {
+            "label": "ORG",
+            "text": "M",
+            "confidence": 0.4940599203109741,
+            "start_char": 185,
+            "end_char": 186
+          },
+          {
+            "label": "MISC",
+            "text": "ar",
+            "confidence": 0.5542923212051392,
+            "start_char": 232,
+            "end_char": 234
+          },
+          {
+            "label": "MISC",
+            "text": "tifact",
+            "confidence": 0.544456015030543,
+            "start_char": 234,
+            "end_char": 240
+          },
+          {
+            "label": "ORG",
+            "text": "Cl",
+            "confidence": 0.7197960019111633,
+            "start_char": 258,
+            "end_char": 260
+          },
+          {
+            "label": "ORG",
+            "text": "a",
+            "confidence": 0.47386887669563293,
+            "start_char": 260,
+            "end_char": 261
+          },
+          {
+            "label": "ORG",
+            "text": "An",
+            "confidence": 0.7692592144012451,
+            "start_char": 430,
+            "end_char": 432
+          },
+          {
+            "label": "ORG",
+            "text": "thro",
+            "confidence": 0.3752552568912506,
+            "start_char": 432,
+            "end_char": 436
+          },
+          {
+            "label": "MISC",
+            "text": "p",
+            "confidence": 0.34796425700187683,
+            "start_char": 436,
+            "end_char": 437
+          },
+          {
+            "label": "MISC",
+            "text": "Ar",
+            "confidence": 0.49470996856689453,
+            "start_char": 488,
+            "end_char": 490
+          },
+          {
+            "label": "MISC",
+            "text": "tifact",
+            "confidence": 0.566547304391861,
+            "start_char": 490,
+            "end_char": 496
+          },
+          {
+            "label": "MISC",
+            "text": "ar",
+            "confidence": 0.409128338098526,
+            "start_char": 529,
+            "end_char": 531
+          },
+          {
+            "label": "MISC",
+            "text": "tifact",
+            "confidence": 0.5068608323733012,
+            "start_char": 531,
+            "end_char": 537
+          },
+          {
+            "label": "ORG",
+            "text": "An",
+            "confidence": 0.7117233872413635,
+            "start_char": 782,
+            "end_char": 784
+          },
+          {
+            "label": "ORG",
+            "text": "thropic",
+            "confidence": 0.45790522545576096,
+            "start_char": 784,
+            "end_char": 791
+          },
+          {
+            "label": "ORG",
+            "text": "Cl",
+            "confidence": 0.7625443935394287,
+            "start_char": 929,
+            "end_char": 931
+          },
+          {
+            "label": "ORG",
+            "text": "ude",
+            "confidence": 0.540950670838356,
+            "start_char": 932,
+            "end_char": 935
+          }
+        ],
+        "task_errors": {},
+        "model_version": "[\"lead-v2-per\", {\"ner\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-ner\", \"40b8059a6f3bfbb49d64038e131f49b93cc37417\"], \"sentiment\": [\"CAMeL-Lab/bert-base-arabic-camelbert-mix-sentiment\", \"6ef16021f303c8a2bac02fd5af16601593e665d2\"]}, false, 256]",
+        "analyzed_at": "2026-12-01T18:21:56.509602Z",
+        "entity_groups": [
+          {
+            "label": "ORG",
+            "normalized_text": "anthropic",
+            "text": "Anthropic",
+            "mention_count": 2,
+            "confidence": 0.6145799830555916,
+            "variants": [
+              "Anthropic"
+            ]
+          },
+          {
+            "label": "MISC",
+            "normalized_text": "artifact",
+            "text": "artifact",
+            "mention_count": 2,
+            "confidence": 0.5036843766768773,
+            "variants": [
+              "artifact"
+            ]
+          }
+        ],
+        "processing_version": "entities-v1-word-boundaries",
+        "entity_processing": {
+          "source_spans": 23,
+          "rejected_spans": 12,
+          "duplicate_spans": 0,
+          "valid_mentions": 4,
+          "merged_fragment_spans": 7
+        }
+      },
+      "origin": "archive",
+      "is_new": false,
+      "date_source": "rss",
+      "date_is_estimated": false
+    }
+  ],
+  "source_results": [],
+  "keywords": [
+    "الذكاء الاصطناعي"
+  ],
+  "archive_refreshing": false,
+  "archive_broadened": false,
+  "last_week": false,
+  "duration_seconds": 0,
+  "original_topic": "الذكاء الاصطناعي",
+  "queries_used": [],
+  "expansion": {
+    "status": "disabled",
+    "queries": [],
+    "reason": null,
+    "cached": false
+  },
+  "discovery_cache_hit": false,
+  "enrichment_counts": {}
+}

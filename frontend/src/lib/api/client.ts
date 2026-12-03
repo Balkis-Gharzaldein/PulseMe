@@ -4,6 +4,7 @@ import type {
   SourceInfo,
   SearchRequest,
   SearchResponse,
+  NlpAnalysis,
 } from "./types";
 
 const BASE_URL = (
@@ -82,6 +83,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const api = {
+  analysisStatus: () => request<{ status: string; reason?: string | null }>("/api/v1/analysis/status"),
+  analyze: (items: { key: string; title: string; content?: string | null; excerpt?: string | null; extracted_text?: string | null; language: string }[]) =>
+    request<{ results: NlpAnalysis[] }>("/api/v1/analysis/live", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items }), timeoutMs: 300_000,
+    }),
   baseUrl: BASE_URL,
   listSources: () => request<SourceInfo[]>("/api/v1/search/sources"),
   search: (body: SearchRequest) =>
@@ -89,7 +96,7 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      timeoutMs: 45_000,
+      timeoutMs: 60_000,
     }),
   collect: (body: CollectionRequest) =>
     request<CollectionSummary>("/api/v1/ingestion/collect", {
