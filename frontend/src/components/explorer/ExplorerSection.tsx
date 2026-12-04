@@ -46,7 +46,7 @@ function EmptyResults({ title, body }: { title: string; body: string }) {
   );
 }
 
-export function ExplorerSection({ phase, articles, query, keywords, notice, emptyTitle, relatedQueries = [] }: { phase: Phase; articles: FreshArticle[]; query: string; keywords: string[]; notice?: string | null; emptyTitle?: string; relatedQueries?: string[] }) {
+export function ExplorerSection({ phase, articles, query, keywords, notice, emptyTitle, relatedQueries = [], visionBusyKey, visionDisabled, onAnalyzeImage }: { phase: Phase; articles: FreshArticle[]; query: string; keywords: string[]; notice?: string | null; emptyTitle?: string; relatedQueries?: string[]; visionBusyKey?: string | null; visionDisabled?: boolean; onAnalyzeImage?: (key: string) => void }) {
   const { locale, messages } = useI18n();
   const [text, setText] = useState("");
   const [sourceFilter, setSourceFilter] = useState<SourceType | "all">("all");
@@ -205,10 +205,10 @@ export function ExplorerSection({ phase, articles, query, keywords, notice, empt
 
               {filtered.length === 0 ? <div className="mt-4"><EmptyResults title={messages.noResultsTitle} body={messages.noFilteredResults} /></div> : grouped ? (
                 <div className="mt-5 space-y-7">
-                  {groups.map((group) => <div key={group.type}><div className="mb-3 flex items-center gap-2"><span className="text-sm font-extrabold text-[color:var(--navy)]">{sourceLabel(group.type, messages)}</span><span className="chip">{group.items.length}</span></div><div className="grid gap-3 md:grid-cols-2">{group.items.map((article, index) => <ArticleCard key={article.canonical_url || `${article.title}-${index}`} article={article} index={index} />)}</div></div>)}
+                  {groups.map((group) => <div key={group.type}><div className="mb-3 flex items-center gap-2"><span className="text-sm font-extrabold text-[color:var(--navy)]">{sourceLabel(group.type, messages)}</span><span className="chip">{group.items.length}</span></div><div className="grid gap-3 md:grid-cols-2">{group.items.map((article, index) => <ArticleCard key={article.canonical_url || `${article.title}-${index}`} article={article} index={index} visionBusyKey={visionBusyKey} visionDisabled={visionDisabled} onAnalyzeImage={onAnalyzeImage} />)}</div></div>)}
                 </div>
               ) : (
-                <div className="mt-5 grid gap-3 md:grid-cols-2">{filtered.map((article, index) => <ArticleCard key={article.canonical_url || `${article.title}-${index}`} article={article} index={index} />)}</div>
+                <div className="mt-5 grid gap-3 md:grid-cols-2">{filtered.map((article, index) => <ArticleCard key={article.canonical_url || `${article.title}-${index}`} article={article} index={index} visionBusyKey={visionBusyKey} visionDisabled={visionDisabled} onAnalyzeImage={onAnalyzeImage} />)}</div>
               )}
             </>
           )}

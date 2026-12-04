@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from app.schemas.analysis import AnalysisResult
 from app.schemas.article import ContentType, SourceType
 from app.schemas.enrichment import EnrichmentFields
+from app.schemas.vision import VisionResult
 from app.utils.dates import ensure_utc
 
 
@@ -106,6 +107,7 @@ class FreshArticle(EnrichmentFields):
 
     id: int | None = None
     analysis: AnalysisResult | None = None
+    visual: VisionResult | None = None
     is_new: bool = False
     title: str
     content: str | None = None

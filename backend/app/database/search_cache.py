@@ -69,6 +69,8 @@ class SearchCacheRepository:
             "extracted_text", "main_image_url", "scraping_status", "scraping_error",
             "last_scraping_attempt",
         )}
+        fields['image_source'] = getattr(row, 'image_source', None) or (
+            'publisher_metadata' if row.main_image_url else None)
         fields.update(ArticleRepository.publication_for(row) if isinstance(row, Article) else
                       {key: getattr(row, key) for key in PublicationDate.model_fields})
         return fields

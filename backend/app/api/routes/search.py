@@ -11,6 +11,7 @@ from app.services.analysis_service import attach_analysis
 from app.services.local_search_health import searxng_available
 from app.services.local_services import managed_search
 from app.services.search_service import SearchService
+from app.services.vision_service import attach_visual
 
 router = APIRouter(prefix="/search", tags=["search"])
 
@@ -21,6 +22,7 @@ async def search(request: SearchRequest, session: SessionDep, settings: Settings
     result = await SearchService(settings, session).search(request)
     result.articles = await attach_analysis(session, result.articles,
         http_request.app.state.analysis_worker.engine.version)
+    result.articles = await attach_visual(session, result.articles, settings)
     return result
 
 

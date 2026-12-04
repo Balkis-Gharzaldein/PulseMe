@@ -9,6 +9,8 @@ export type SourceRunStatus = "success" | "partial" | "failed" | "skipped";
 export type CollectionRunStatus = "completed" | "partial" | "failed" | "already_running";
 
 export interface FreshArticle {
+  visual?: VisualAnalysis | null;
+  image_source?: string | null;
   analysis?: NlpAnalysis | null;
   id: number | null;
   is_new: boolean;
@@ -41,6 +43,25 @@ export interface FreshArticle {
   date_original_text?: string | null;
   date_observed_at?: string | null;
   modified_at?: string | null;
+}
+
+export interface VisualAnalysis {
+  status: string;
+  reason?: string | null;
+  image_key?: string | null;
+  image_hash?: string | null;
+  image_source?: string | null;
+  validation: { status?: string; width?: number; height?: number; format?: string; flags?: string[]; reason?: string | null };
+  sentiment?: "positive" | "neutral" | "negative" | null;
+  similarities: Record<string, number>;
+  themes: string[];
+  theme_scores: Record<string, number>;
+  image_type?: string | null;
+  suitable?: boolean | null;
+  face_count?: number | null;
+  face_status: string;
+  model_version?: string | null;
+  thresholds_provisional: boolean;
 }
 
 export interface NlpAnalysis {

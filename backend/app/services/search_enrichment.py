@@ -44,7 +44,10 @@ async def enrich_results(
             )
             if cached is not None:
                 fields = {key: value for key, value in cached.items()
-                          if key not in PublicationDate.model_fields}
+                           if key not in PublicationDate.model_fields}
+                if not fields.get('main_image_url'):
+                    fields.pop('main_image_url', None)
+                    fields.pop('image_source', None)
                 enriched = article.model_copy(update=fields)
                 result[index] = apply_extracted_text(merge_publication(enriched, cached))
                 counts["cached"] += 1
@@ -79,7 +82,9 @@ async def enrich_results(
             )
             counts[outcome.status] += 1
             result[index] = apply_extracted_text(article.model_copy(update={
-                "extracted_text": outcome.text, "main_image_url": outcome.image_url,
+                "extracted_text": outcome.text,
+                "main_image_url": outcome.image_url or article.main_image_url,
+                'image_source': 'publisher_metadata' if outcome.image_url else article.image_source,
                 "scraping_status": outcome.status, "scraping_error": outcome.reason,
                 "last_scraping_attempt": attempt, "extracted_text_complete": False,
             }))

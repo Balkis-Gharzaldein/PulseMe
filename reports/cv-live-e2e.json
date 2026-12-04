@@ -1,0 +1,43 @@
+{
+  "archive_articles_before": 1170,
+  "query": "الذكاء الاصطناعي",
+  "source_results": [
+    {
+      "source": "SearXNG News",
+      "source_type": "web_search",
+      "status": "success",
+      "retrieved": 10,
+      "stored": 0,
+      "duplicates": 0,
+      "skipped": 0,
+      "errors": [],
+      "duration_seconds": 11.094
+    }
+  ],
+  "live_articles": 10,
+  "image_candidates": 9,
+  "article_url": "https://sabq.org/article/OvqDMdh",
+  "image_source": "search_thumbnail",
+  "visual": {
+    "status": "deferred",
+    "reason": "memory_pressure",
+    "image_key": "919e335417b57537ea1fb41fb2338c45672edfe8a498fc47ccbea7babb3aeb0e",
+    "image_hash": null,
+    "image_source": "search_thumbnail",
+    "validation": {},
+    "sentiment": null,
+    "similarities": {},
+    "themes": [],
+    "theme_scores": {},
+    "image_type": null,
+    "image_type_scores": {},
+    "suitable": null,
+    "face_count": null,
+    "face_status": "not_run",
+    "model_version": null,
+    "metrics": {},
+    "thresholds_provisional": true
+  },
+  "outcome": "blocked",
+  "archive_articles_after": 1170
+}

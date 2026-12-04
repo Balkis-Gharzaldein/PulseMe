@@ -5,6 +5,7 @@ import type {
   SearchRequest,
   SearchResponse,
   NlpAnalysis,
+  VisualAnalysis,
 } from "./types";
 
 const BASE_URL = (
@@ -83,6 +84,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const api = {
+  analyzeImage: (image_key: string) => request<VisualAnalysis>("/api/v1/vision/analyze", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ image_key }), timeoutMs: 60_000,
+  }),
   analysisStatus: () => request<{ status: string; reason?: string | null }>("/api/v1/analysis/status"),
   analyze: (items: { key: string; title: string; content?: string | null; excerpt?: string | null; extracted_text?: string | null; language: string }[]) =>
     request<{ results: NlpAnalysis[] }>("/api/v1/analysis/live", {

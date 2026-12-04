@@ -1,0 +1,3 @@
+-r requirements-vision.txt
+# Setup/quantization only, not imported by FastAPI or ordinary image workers.
+onnx==1.19.1

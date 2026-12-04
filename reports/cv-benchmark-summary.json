@@ -1,0 +1,70 @@
+{
+  "metrics": {
+    "fp32": {
+      "images": 10,
+      "worker_seconds": {
+        "mean": 1.9846684900010587,
+        "median": 1.9566242000073544,
+        "p95_nearest_rank": 2.337330900001689,
+        "maximum": 2.337330900001689
+      },
+      "load_seconds": {
+        "mean": 0.69567309999984,
+        "median": 0.6974098499995307,
+        "p95_nearest_rank": 0.7129832000064198,
+        "maximum": 0.7129832000064198
+      },
+      "inference_seconds": {
+        "mean": 0.06839252999634482,
+        "median": 0.06760954999481328,
+        "p95_nearest_rank": 0.07479699999385048,
+        "maximum": 0.07479699999385048
+      },
+      "peak_rss_mib": {
+        "mean": 456.83984375,
+        "median": 462.830078125,
+        "p95_nearest_rank": 473.52734375,
+        "maximum": 473.52734375
+      },
+      "non_abstained": 4,
+      "face_detection_completed": 10
+    },
+    "int8": {
+      "images": 10,
+      "worker_seconds": {
+        "mean": 1.57938170999696,
+        "median": 1.5275191999971867,
+        "p95_nearest_rank": 2.267554999998538,
+        "maximum": 2.267554999998538
+      },
+      "load_seconds": {
+        "mean": 0.3254589100019075,
+        "median": 0.3248748500045622,
+        "p95_nearest_rank": 0.34159000001091044,
+        "maximum": 0.34159000001091044
+      },
+      "inference_seconds": {
+        "mean": 0.03391624999785563,
+        "median": 0.03393774999858579,
+        "p95_nearest_rank": 0.042443300000741147,
+        "maximum": 0.042443300000741147
+      },
+      "peak_rss_mib": {
+        "mean": 216.186328125,
+        "median": 222.619140625,
+        "p95_nearest_rank": 233.8515625,
+        "maximum": 233.8515625
+      },
+      "non_abstained": 4,
+      "face_detection_completed": 10
+    }
+  },
+  "cases": 10,
+  "top_label_agreement_cases": 8,
+  "interpreted_label_agreement_cases": 10,
+  "face_count_agreement_cases": 10,
+  "maximum_sentiment_score_drift": 0.010078966617584229,
+  "human_evaluation": "preliminary evaluation complete: 7 scored, 3 ambiguous excluded; see evaluation.json",
+  "default_precision": "fp32",
+  "os_file_cache": "warm between independent processes"
+}

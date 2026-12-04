@@ -1,0 +1,145 @@
+{
+  "fp32": {
+    "n": 7,
+    "accuracy": 0.42857142857142855,
+    "interpretation_coverage": 0.42857142857142855,
+    "macro_f1": 0.375,
+    "per_class": {
+      "positive": {
+        "support": 0,
+        "f1": null
+      },
+      "neutral": {
+        "support": 5,
+        "f1": 0.75
+      },
+      "negative": {
+        "support": 2,
+        "f1": 0.0
+      }
+    },
+    "confusion": {
+      "positive": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 0
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 3,
+        "negative": 0,
+        "uncertain": 2
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 2
+      }
+    },
+    "face_count_mae": 0.42857142857142855,
+    "face_count_cases": 7,
+    "theme_cases": 7,
+    "themes": {
+      "celebration": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "destruction": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "conflict": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "protest": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "calm": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      }
+    },
+    "preliminary_only": true
+  },
+  "int8": {
+    "n": 7,
+    "accuracy": 0.42857142857142855,
+    "interpretation_coverage": 0.42857142857142855,
+    "macro_f1": 0.375,
+    "per_class": {
+      "positive": {
+        "support": 0,
+        "f1": null
+      },
+      "neutral": {
+        "support": 5,
+        "f1": 0.75
+      },
+      "negative": {
+        "support": 2,
+        "f1": 0.0
+      }
+    },
+    "confusion": {
+      "positive": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 0
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 3,
+        "negative": 0,
+        "uncertain": 2
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 2
+      }
+    },
+    "face_count_mae": 0.42857142857142855,
+    "face_count_cases": 7,
+    "theme_cases": 7,
+    "themes": {
+      "celebration": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "destruction": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "conflict": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "protest": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "calm": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      }
+    },
+    "preliminary_only": true
+  },
+  "ambiguous_excluded": 3
+}

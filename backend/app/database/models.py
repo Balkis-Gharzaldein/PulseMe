@@ -72,6 +72,7 @@ class Article(Base):
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     extracted_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     main_image_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    image_source: Mapped[str | None] = mapped_column(String(40), nullable=True)
     content_source: Mapped[str] = mapped_column(
         String(16), nullable=False, default="rss", server_default="rss"
     )
@@ -167,3 +168,27 @@ class WebEnrichmentCache(Base):
     date_is_estimated: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="0")
     date_original_text: Mapped[str | None] = mapped_column(Text)
     date_observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ArticleImage(Base):
+    """Image references issued by article/search responses, including cache-only live news."""
+    __tablename__ = 'article_images'
+    image_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    article_id: Mapped[int | None] = mapped_column(ForeignKey('articles.id', ondelete='CASCADE'))
+    article_url: Mapped[str] = mapped_column(Text)
+    image_url: Mapped[str] = mapped_column(Text)
+    publisher: Mapped[str] = mapped_column(String(255))
+    image_source: Mapped[str | None] = mapped_column(String(40))
+    image_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    validation: Mapped[dict] = mapped_column(JSON, default=dict)
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class VisionCache(Base):
+    __tablename__ = 'vision_cache'
+    cache_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    image_hash: Mapped[str] = mapped_column(String(64), index=True)
+    model_version: Mapped[str] = mapped_column(String(180))
+    result: Mapped[dict] = mapped_column(JSON)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)

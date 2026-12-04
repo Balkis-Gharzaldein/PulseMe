@@ -13,6 +13,7 @@ ScrapingStatus = Literal["pending", "success", "failed", "skipped"]
 class EnrichmentFields(BaseModel):
     extracted_text: str | None = None
     main_image_url: str | None = None
+    image_source: str | None = None
     content_source: Literal["rss", "web_scraping"] = "rss"
     scraping_status: ScrapingStatus = "pending"
     last_scraping_attempt: datetime | None = None

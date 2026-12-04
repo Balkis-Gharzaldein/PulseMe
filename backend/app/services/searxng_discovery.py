@@ -13,6 +13,7 @@ from app.services.deduplication_service import build_identity
 from app.services.local_services import finish_cleanup, get_local_services, managed_search
 from app.services.resources import get_resources
 from app.utils.dates import utcnow
+from app.utils.image_metadata import search_image
 from app.utils.publication_dates import search_publication
 
 
@@ -85,11 +86,13 @@ class SearxngDiscovery:
                     continue  # Known listing pages are not individual articles.
                 snippet = item.get("content")
                 publication = search_publication(item, observed_at)
+                image, image_source = search_image(item, self.settings.searxng_base_url)
                 raw = CleaningService().clean(RawArticle(
                     title=title, source_name=urlparse(url).hostname.removeprefix("www."),
                     source_url=url, excerpt=snippet if isinstance(snippet, str) else None,
                     published_at=publication.published_at,
                     source_type=SourceType.WEB_SEARCH,
+                    main_image_url=image, image_source=image_source,
                 ))
                 identity = build_identity(raw)
                 articles.append(SearchArticle(

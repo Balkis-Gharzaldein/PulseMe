@@ -38,7 +38,8 @@ class Resources:
         self.profiles = {'sentiment': settings.resource_nlp_peak_mb,
                          'ner': settings.resource_nlp_peak_mb,
                          'qwen': settings.resource_qwen_peak_mb,
-                         'search': settings.resource_search_peak_mb, 'search_running': 128}
+                         'search': settings.resource_search_peak_mb, 'search_running': 128,
+                         'vision': settings.resource_vision_peak_mb, 'image_validation': 192}
 
     def register_profile(self, name, peak_mb):
         """Future workloads require an explicit measured budget; no vision model is loaded."""

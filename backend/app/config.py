@@ -241,6 +241,18 @@ class Settings(BaseSettings):
     resource_search_peak_mb: int = Field(default=1152, ge=128)
     resource_queue_seconds: float = Field(default=30, ge=0, le=60)
     resource_worker_seconds: float = Field(default=90, ge=5, le=120)
+    vision_enabled: bool = True
+    vision_precision: Literal['fp32', 'int8'] = 'fp32'
+    resource_vision_peak_mb: int = Field(default=768, ge=256)
+    vision_worker_seconds: float = Field(default=45, ge=5, le=60)
+    vision_max_bytes: int = Field(default=5000000, ge=10000, le=10000000)
+    vision_max_pixels: int = Field(default=12000000, ge=1000000, le=20000000)
+    vision_threads: int = Field(default=2, ge=1, le=4)
+    vision_cache_hours: int = Field(default=72, ge=1, le=168)
+    vision_url_check_hours: int = Field(default=24, ge=1, le=72)
+    vision_sentiment_margin: float = Field(default=.015, ge=0, le=1)
+    vision_theme_threshold: float = Field(default=.25, ge=0, le=1)
+    vision_theme_margin: float = Field(default=.015, ge=0, le=1)
     local_services_managed: bool = True
     local_service_startup_seconds: float = Field(default=20, ge=1, le=60)
     analysis_min_available_mb: int = Field(default=512, ge=128)

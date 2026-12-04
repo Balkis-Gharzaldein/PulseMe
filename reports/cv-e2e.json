@@ -1,0 +1,65 @@
+{
+  "outcome": "passed",
+  "real_api": true,
+  "api_interception": false,
+  "article_url": "https://www.bbc.com/arabic/watch/cxvg2n7n9qmro",
+  "image_source": "rss_thumbnail",
+  "first": {
+    "status": "analyzed",
+    "reason": null,
+    "image_key": "4278a2de96e7937c1932ffa99c741aadd454ebe1f5bf0b32c9a7a9c02c455bef",
+    "image_hash": "fa5a396821ee73fe4e97eaf034b60f704a72675673d1515c161885cf7544bcb6",
+    "image_source": "rss_thumbnail",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 6517,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.264
+    },
+    "sentiment": null,
+    "similarities": {
+      "positive": 0.20478679239749908,
+      "neutral": 0.21287468075752258,
+      "negative": 0.19595098495483398
+    },
+    "themes": [],
+    "theme_scores": {
+      "celebration": 0.2171584516763687,
+      "destruction": 0.11730003356933594,
+      "conflict": 0.16852274537086487,
+      "protest": 0.2053789645433426,
+      "calm": 0.2062508910894394
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.20846551656723022,
+      "graphic": 0.2049856334924698,
+      "product": 0.19333527982234955,
+      "logo": 0.19448593258857727,
+      "placeholder": 0.20108965039253235
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "metrics": {
+      "total_seconds": 2.9021011000004364,
+      "peak_rss_mib": 444.2421875,
+      "private_mib": 70.08984375
+    },
+    "thresholds_provisional": true
+  },
+  "repeat_status": "cached",
+  "repeat_started_worker": false,
+  "api_memory_before_mib": 92.6640625,
+  "api_memory_after_mib": 101.77734375,
+  "api_runtime_imports": [],
+  "bilingual": true,
+  "mobile_no_overflow": true,
+  "page_errors": []
+}

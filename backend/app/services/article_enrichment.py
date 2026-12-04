@@ -304,6 +304,7 @@ class ArticleEnrichmentService:
             values.update(extracted_text=outcome.text, content_source="web_scraping")
         if outcome.image_url:
             values["main_image_url"] = outcome.image_url
+            values['image_source'] = 'publisher_metadata'
         if outcome.publication:
             if outcome.publication.published_at:
                 values.update(publisher_published_at=outcome.publication.published_at,

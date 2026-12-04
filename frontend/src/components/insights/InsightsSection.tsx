@@ -9,6 +9,7 @@ import { formatMessage } from "@/lib/i18n/dictionary";
 import { formatDate, formatNumber } from "@/lib/format";
 import { buildInsights } from "@/lib/insights/aggregate";
 import { NlpInsights } from "./NlpInsights";
+import { VisualInsights } from "./VisualInsights";
 
 function sourceLabel(type: string, messages: ReturnType<typeof useI18n>["messages"]): string {
   return type === "web_search" ? messages.sourceWebSearch : type === "rss" ? messages.sourceRss : messages.sourceWebsite;
@@ -41,6 +42,7 @@ export function InsightsSection({ articles }: { articles: FreshArticle[] }) {
         ) : (
           <>
             <NlpInsights articles={articles} />
+            <VisualInsights articles={articles} />
             <p className="mt-5 text-[0.78rem] font-semibold text-slate-400">{formatMessage(messages.insightsScope, { n: formatNumber(data.total, locale) })}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

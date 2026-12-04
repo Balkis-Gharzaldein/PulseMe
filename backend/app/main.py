@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.api.deps import SessionDep
-from app.api.routes import analysis, articles, ingestion, search
+from app.api.routes import analysis, articles, ingestion, search, vision
 from app.config import Settings, get_settings
 from app.database.connection import (
     configure_database,
@@ -21,6 +21,7 @@ from app.database.connection import (
 from app.scheduler.jobs import build_scheduler
 from app.services.analysis_service import AnalysisWorker
 from app.services.local_services import get_local_services
+from app.services.vision_service import VisionService
 from app.utils.logging import configure_logging, get_logger
 
 logger = get_logger("pulseme.main")
@@ -88,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = app_settings
     app.state.analysis_worker = AnalysisWorker(app_settings)
+    app.state.vision_service = VisionService(app_settings)
     app.dependency_overrides[get_settings] = lambda: app_settings
 
     app.add_middleware(
@@ -102,6 +104,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(articles.router, prefix=app_settings.api_prefix)
     app.include_router(search.router, prefix=app_settings.api_prefix)
     app.include_router(analysis.router, prefix=app_settings.api_prefix)
+    app.include_router(vision.router, prefix=app_settings.api_prefix)
 
     @app.get("/health", tags=["health"], summary="Health check")
     async def health(session: SessionDep) -> dict[str, str]:

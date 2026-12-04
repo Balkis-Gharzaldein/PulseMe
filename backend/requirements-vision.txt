@@ -1,0 +1,6 @@
+# Optional CPU-only CV runtime, isolated from the lightweight API process.
+# Tested CPU release; workers preload current Windows CRT rather than Anaconda's old CRT.
+onnxruntime==1.23.2
+# OpenCV 5 removed CascadeClassifier; Haar counting requires the 4.x API.
+opencv-python-headless==4.13.0.92
+Pillow==13.0.0

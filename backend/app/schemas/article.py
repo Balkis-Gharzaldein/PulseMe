@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.analysis import AnalysisResult
 from app.schemas.enrichment import EnrichmentFields
+from app.schemas.vision import VisionResult
 from app.utils.dates import ensure_utc
 
 
@@ -39,6 +40,8 @@ class RawArticle(BaseModel):
     search_keyword: str | None = None
     source_type: SourceType
     content_type: ContentType = ContentType.METADATA
+    main_image_url: str | None = None
+    image_source: str | None = None
 
     @field_validator("published_at")
     @classmethod
@@ -71,6 +74,7 @@ class ArticleCreate(EnrichmentFields):
 
 
 class ArticleOut(EnrichmentFields):
+    visual: VisionResult | None = None
     analysis: AnalysisResult | None = None
     model_config = ConfigDict(from_attributes=True)
 

@@ -9,7 +9,7 @@ type Label = typeof SENTIMENT_LABELS[number];
 export type SentimentCounts = Record<Label, number>;
 export const SENTIMENT_COLORS = { positive: "#0d9488", neutral: "#64748b", negative: "#e11d48" };
 
-export function SentimentDonut({ counts }: { counts: SentimentCounts }) {
+export function SentimentDonut({ counts, title }: { counts: SentimentCounts; title?: string }) {
   const { messages: m, locale } = useI18n();
   const titleId = useId();
   const names = { positive: m.nlpPositive, neutral: m.nlpNeutral, negative: m.nlpNegative };
@@ -17,10 +17,10 @@ export function SentimentDonut({ counts }: { counts: SentimentCounts }) {
   const circumference = 2 * Math.PI * 54;
   let offset = 0;
   return <figure className="rounded-2xl border border-[color:var(--line)] p-4" data-testid="sentiment-donut">
-    <figcaption className="text-sm font-bold">{m.nlpDistribution}</figcaption>
+    <figcaption className="text-sm font-bold">{title || m.nlpDistribution}</figcaption>
     <div className="mt-3 flex flex-wrap items-center justify-center gap-5">
       <svg viewBox="0 0 160 160" className="h-40 w-40 shrink-0" role="img" aria-labelledby={titleId} style={{ direction: "ltr" }}>
-        <title id={titleId}>{m.nlpDistribution}: {formatNumber(total, locale)}</title>
+        <title id={titleId}>{title || m.nlpDistribution}: {formatNumber(total, locale)}</title>
         <circle cx="80" cy="80" r="54" fill="none" stroke="#e8eef5" strokeWidth="18" />
         {SENTIMENT_LABELS.map(label => {
           const length = total ? counts[label] / total * circumference : 0;

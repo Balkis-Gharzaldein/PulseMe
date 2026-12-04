@@ -40,6 +40,104 @@ The isolated browser fixture check covers publisher controls, request binding,
 warning/error/outcome language switching, and the hero badge without model loads:
 [`reports/search-filters-ui.json`](reports/search-filters-ui.json).
 
+## On-demand Computer Vision
+
+PulseMe now captures RSS images and available SearXNG thumbnails, validates image
+bytes, and offers **Analyze image / تحليل الصورة** in article cards. CLIP ViT-B/32
+provides preliminary visual-tone/theme similarity scores; OpenCV Haar counts
+detected frontal faces. This is not facial-expression recognition or a measurement
+of people's actual emotions. Models are CPU-only, lazy-loaded in disposable
+workers, and share the existing heavy-work slot with NLP/Qwen/search.
+
+**This laptop is already set up.** Start the backend/frontend normally, run a
+search, then click **Analyze image** on one image-bearing article. Do not rebuild
+prompt embeddings or rerun quantization for ordinary use. Text analysis remains
+independent and works when an image is missing or CV is deferred.
+
+The multimodal insights card shows unique-image visual sentiment, themes, face
+counts, publisher coverage and categorical text/image comparison. Counts distinguish
+available URLs, decoded images, completed analyses and uncertain interpretations.
+Raw CLIP similarity scores are not calibrated probabilities and are not averaged
+with NLP probabilities. Logo/placeholder detection and thresholds are preliminary.
+
+### Setup on another machine / after a clean checkout
+
+From the project root:
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r backend\requirements-vision.txt
+# Resumable, pinned/checksummed downloads; repeat only while incomplete.
+& .\.venv\Scripts\python.exe backend\scripts\download_vision_models.py --budget 40
+& .\.venv\Scripts\python.exe backend\scripts\build_vision_prompts.py
+```
+
+Setup does not run automatically at API startup. Runtime models never download
+implicitly. Default precision is **FP32**; the faster/lower-RAM INT8 candidate is
+opt-in pending manual quality review. If required, generate the CPU-compatible
+INT8 graph offline (the supplied fully quantized graph has an unsupported CPU
+convolution operation on the tested runtime):
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r backend\requirements-vision-setup.txt
+& .\.venv\Scripts\python.exe backend\scripts\quantize_vision.py
+# Optional .env setting after reviewing quality: VISION_PRECISION=int8
+```
+
+Generation is a setup operation, not an application startup command. It needs
+more free RAM than inference. Windows workers handle this laptop's old bundled
+Anaconda VC runtime by preloading its existing current System32 runtime locally;
+no global PATH or system files are replaced.
+
+### Image acquisition, validation and API
+
+- Normal RSS ingestion retains media images/enclosures/thumbnails, and canonical
+  duplicates can gain missing image metadata without replacing article text/hash
+  or existing images. `refresh_rss_images.py` performs a bounded existing-archive
+  metadata refresh from current feeds only. It is not a page crawl/backfill.
+- The existing publisher allowlist/robots/access restrictions remain in force.
+  Failed text extraction does not erase feed/search image metadata.
+- Image requests require server-issued `visual.image_key` references. Downloads
+  check and pin public IPs, revalidate redirects, and cap bytes/pixels. Worker
+  decoding verifies formats and orientation; invalid, low-resolution, low-detail
+  and suspected unsuitable cases are distinguished. Raw production images are
+  not retained. Model results are cached by image content hash and processing
+  versions; duplicates reuse results rather than loading another model.
+- `GET /api/v1/vision/status` reports readiness and parent/worker state.
+- `POST /api/v1/vision/validate` and `/api/v1/vision/analyze` accept
+  `{ "image_key": "<issued 64-character key>" }`.
+
+The default admission threshold is **768 + 512 = 1,280 MiB available RAM**. A real
+archived-image browser/API test passed, including a zero-worker repeat cache hit.
+A live search returned 9 thumbnail candidates from 10 articles, but the subsequent
+CV attempt was **memory-deferred after WSL**. This combined flow is not claimed to
+pass under the current desktop workload. Free memory and retry an existing image
+card; do not assume installed 8 GB means 8 GB available. Temporary test servers
+were stopped after verification.
+
+### Preliminary ten-image evaluation
+
+Open `reports/cv-evaluation/index.html`, inspect the images, and fill
+`reports/cv-evaluation/labels.csv`. Do not copy model predictions into human labels.
+Use `none` for an annotated absence of themes; leave a theme/face field blank only
+when not labelling that task. Blank optional fields are excluded from its metrics.
+Only these ten reproducible evaluation originals (1.36 MB) are retained; ordinary
+production images remain memory-only. Predictions for FP32/INT8 are saved separately.
+
+```powershell
+& .\.venv\Scripts\python.exe backend\scripts\evaluate_cv.py
+```
+
+The script reports missing labels instead of inventing accuracy. Once annotated,
+it computes preliminary sentiment/abstention, theme and optional face-count metrics.
+Ten images are not a generalization or calibration study. FP32/INT8 raw top-label
+agreement was 8/10; processed interpretations agreed 10/10, including uncertain
+cases. That agreement is not measured correctness.
+
+Measured worker peaks: **474 MiB FP32 / 234 MiB INT8**; mean worker times
+**1.98s / 1.58s**, respectively (ten samples, warm OS file cache between processes).
+Runtime, test results, compatibility fixes and limitations:
+[`reports/computer-vision.md`](reports/computer-vision.md).
+
 ## Arabic NLP: local sentiment and named entities
 
 ### Final processing and analytics refinement
@@ -70,7 +168,7 @@ numbers below describe the original resident-model implementation.
 Both CAMeL-Lab models are public Apache-2.0 downloads, run on CPU, and require no
 account, card, inference subscription, or paid API. PyTorch CPU and Transformers
 are optional dependencies: search and existing saved analysis remain usable if
-model setup is unavailable. No computer vision is included.
+model setup is unavailable. Computer Vision is a separate optional on-demand pipeline above.
 
 ### Setup (Windows PowerShell, project root)
 

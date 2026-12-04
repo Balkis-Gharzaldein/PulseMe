@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 ENRICHMENT_COLUMNS = {
+    'image_source': 'VARCHAR(40)',
     'analysis_status': "VARCHAR(20) NOT NULL DEFAULT 'pending'",
     'analysis_retry_after': 'DATETIME',
     'analysis_error': 'TEXT', 'analysis_attempted_at': 'DATETIME', 'analysis_key': 'VARCHAR(64)',

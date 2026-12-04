@@ -45,6 +45,7 @@ export function PulseMeApp() {
   const [tourOpen, setTourOpen] = useState(false);
   const [debugEnabled, setDebugEnabled] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
+  const [visionBusyKey, setVisionBusyKey] = useState<string | null>(null);
   const [analysisNotice, setAnalysisNotice] = useState<LocalizedNotice | null>(null);
   const [modelStatus, setModelStatus] = useState("loading");
   const [modelReason, setModelReason] = useState<string | null>(null);
@@ -165,6 +166,20 @@ export function PulseMeApp() {
   };
 
   const related = suggestRelated(intent, keywords);
+  const analyzeImage = async (key: string) => {
+    if (visionBusyKey || analyzing) return;
+    const epoch = searchEpoch.current;
+    setVisionBusyKey(key);
+    try {
+      const result = await api.analyzeImage(key);
+      if (epoch === searchEpoch.current) setArticles(current => current.map(article =>
+        article.visual?.image_key === key ? { ...article, visual: result } : article));
+    } catch (error) {
+      if (epoch === searchEpoch.current) setArticles(current => current.map(article =>
+        article.visual?.image_key === key ? { ...article, visual: { ...article.visual,
+          status: "failed", reason: error instanceof ApiError && error.timedOut ? "vision_timeout" : "image_network_error" } } : article));
+    } finally { setVisionBusyKey(null); }
+  };
   const analyzeLive = async () => {
     if (analyzing) return;
     const epoch = searchEpoch.current;
@@ -211,10 +226,10 @@ export function PulseMeApp() {
         <CollectionSection phase={phase} sourceCount={selected.length} canSearch={Boolean(intent.trim() || keywords.length) && selected.length > 0} errorMessage={errorKey ? messages[errorKey] : null} onSearch={runSearch} />
         {articles.length > 0 ? <div className="mx-auto max-w-6xl px-5 py-4">
           <p className="text-xs text-slate-500" role="status">{modelReason === "memory_pressure" ? messages.resourceMemory : modelStatus === "idle" ? messages.nlpIdle : modelStatus === "ready" ? messages.nlpReady : modelStatus === "loading" ? messages.nlpLoading : messages.nlpUnavailable}</p>
-          {articles.some(a => a.origin === "live") ? <button className="btn-primary mt-3" disabled={analyzing || phase === "loading"} onClick={analyzeLive}>{analyzing ? messages.nlpAnalyzing : messages.nlpAnalyze}</button> : null}
+          {articles.some(a => a.origin === "live") ? <button className="btn-primary mt-3" disabled={analyzing || Boolean(visionBusyKey) || phase === "loading"} onClick={analyzeLive}>{analyzing ? messages.nlpAnalyzing : messages.nlpAnalyze}</button> : null}
           {analysisNotice ? <p className="mt-2 text-sm" role="status">{formatMessage(messages[analysisNotice.key], analysisNotice.values ?? {})}</p> : null}
         </div> : null}
-        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} emptyTitle={summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure")) ? messages.memorySearchTitle : undefined} relatedQueries={summary?.queries_used.filter((q) => q !== summary.original_topic) ?? []} />
+        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} emptyTitle={summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure")) ? messages.memorySearchTitle : undefined} relatedQueries={summary?.queries_used.filter((q) => q !== summary.original_topic) ?? []} visionBusyKey={visionBusyKey} visionDisabled={Boolean(visionBusyKey) || analyzing || phase === "loading"} onAnalyzeImage={analyzeImage} />
         <InsightsSection articles={articles} />
         <RoadmapSection />
       </main>

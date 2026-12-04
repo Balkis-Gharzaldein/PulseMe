@@ -5,6 +5,7 @@ import { ChevronDown, Clock3, ExternalLink, Sparkles } from "lucide-react";
 import type { FreshArticle } from "@/lib/api/types";
 import { analyzeArticle } from "@/lib/analysis/article";
 import { ArticleNlp } from "@/components/insights/NlpInsights";
+import { VisualCard } from "./VisualCard";
 import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { formatDate } from "@/lib/format";
 import { publisherColor, publisherInitial } from "@/lib/sources";
@@ -29,7 +30,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function ArticleCard({ article, index }: { article: FreshArticle; index: number }) {
+export function ArticleCard({ article, index, visionBusyKey, visionDisabled = false, onAnalyzeImage }: { article: FreshArticle; index: number; visionBusyKey?: string | null; visionDisabled?: boolean; onAnalyzeImage?: (key: string) => void }) {
   const { locale, messages } = useI18n();
   const [open, setOpen] = useState(false);
   const analysis = useMemo(() => analyzeArticle(article), [article]);
@@ -122,6 +123,7 @@ export function ArticleCard({ article, index }: { article: FreshArticle; index: 
             </button>
           </div>
         </div>
+        <VisualCard article={article} busy={Boolean(visionBusyKey && visionBusyKey === article.visual?.image_key)} disabled={visionDisabled} onAnalyze={onAnalyzeImage} />
       </div>
 
       {open ? (

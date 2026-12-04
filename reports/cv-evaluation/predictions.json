@@ -1,0 +1,1062 @@
+[
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8237,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.399
+    },
+    "similarities": {
+      "positive": 0.1744142770767212,
+      "neutral": 0.20037342607975006,
+      "negative": 0.16519540548324585
+    },
+    "theme_scores": {
+      "celebration": 0.1833028346300125,
+      "destruction": 0.1235387995839119,
+      "conflict": 0.1790943741798401,
+      "protest": 0.14638270437717438,
+      "calm": 0.17319688200950623
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21426410973072052,
+      "graphic": 0.2015976756811142,
+      "product": 0.1867523491382599,
+      "logo": 0.1617150753736496,
+      "placeholder": 0.1974150687456131
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.68047910000314,
+      "inference_seconds": 0.06776209999225102,
+      "face_seconds": 0.5309883000008995
+    },
+    "metrics": {
+      "total_seconds": 2.337330900001689,
+      "peak_rss_mib": 444.35546875,
+      "private_mib": 70.33984375
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "01",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "eb3c7e19e8cc93d9400dbe4d871b015fca2c52f82be4df72f5da165eef1a0cb4"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 134,
+      "format": "JPEG",
+      "bytes": 5370,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.357
+    },
+    "similarities": {
+      "positive": 0.19986996054649353,
+      "neutral": 0.2289080023765564,
+      "negative": 0.2257046103477478
+    },
+    "theme_scores": {
+      "celebration": 0.18578556180000305,
+      "destruction": 0.18924565613269806,
+      "conflict": 0.22753603756427765,
+      "protest": 0.17257434129714966,
+      "calm": 0.17489492893218994
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.22129832208156586,
+      "graphic": 0.14641496539115906,
+      "product": 0.15432552993297577,
+      "logo": 0.14516939222812653,
+      "placeholder": 0.18740232288837433
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6997285999968881,
+      "inference_seconds": 0.07215199999336619,
+      "face_seconds": 0.51514680001128
+    },
+    "metrics": {
+      "total_seconds": 1.8533219999953872,
+      "peak_rss_mib": 444.01171875,
+      "private_mib": 70.62109375
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "02",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "2937b9243495b0a1afea8cc510dd860e0ae24704b7fa022b4fc9710bef13c481"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8307,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.409
+    },
+    "similarities": {
+      "positive": 0.22181320190429688,
+      "neutral": 0.2137690633535385,
+      "negative": 0.20710700750350952
+    },
+    "theme_scores": {
+      "celebration": 0.207624152302742,
+      "destruction": 0.1610589176416397,
+      "conflict": 0.197553813457489,
+      "protest": 0.21106213331222534,
+      "calm": 0.14224015176296234
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.2067452222108841,
+      "graphic": 0.13543890416622162,
+      "product": 0.14065930247306824,
+      "logo": 0.13228869438171387,
+      "placeholder": 0.20117108523845673
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.7107751000003191,
+      "inference_seconds": 0.06745699999737553,
+      "face_seconds": 0.5129262000118615
+    },
+    "metrics": {
+      "total_seconds": 1.8490157000051113,
+      "peak_rss_mib": 444.28515625,
+      "private_mib": 70.45703125
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "03",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "3ca0b52a5dea4297ece63f8ed1bef59d589e8ea6097e448703ce8a10277c06ed"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 5640,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 6.317
+    },
+    "similarities": {
+      "positive": 0.20552389323711395,
+      "neutral": 0.20311996340751648,
+      "negative": 0.19558563828468323
+    },
+    "theme_scores": {
+      "celebration": 0.17811547219753265,
+      "destruction": 0.1382516622543335,
+      "conflict": 0.17291617393493652,
+      "protest": 0.15078115463256836,
+      "calm": 0.15790773928165436
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.18269366025924683,
+      "graphic": 0.20394888520240784,
+      "product": 0.16903074085712433,
+      "logo": 0.20193535089492798,
+      "placeholder": 0.21536268293857574
+    },
+    "suitable": null,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6952686000004178,
+      "inference_seconds": 0.06492889999935869,
+      "face_seconds": 0.5411610000010114
+    },
+    "metrics": {
+      "total_seconds": 1.870278899994446,
+      "peak_rss_mib": 444.4609375,
+      "private_mib": 70.71875
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "04",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "5e38a154d1a5b30cff0c7d7816a795fdd445d0d0622fe693a314be30a3b6f8b9"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 56793,
+      "flags": [],
+      "entropy": 7.548
+    },
+    "similarities": {
+      "positive": 0.186497300863266,
+      "neutral": 0.21894660592079163,
+      "negative": 0.20159892737865448
+    },
+    "theme_scores": {
+      "celebration": 0.16875289380550385,
+      "destruction": 0.16033393144607544,
+      "conflict": 0.20427760481834412,
+      "protest": 0.12762264907360077,
+      "calm": 0.15292546153068542
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21175909042358398,
+      "graphic": 0.17155839502811432,
+      "product": 0.14169663190841675,
+      "logo": 0.15202222764492035,
+      "placeholder": 0.17671918869018555
+    },
+    "suitable": true,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.7010024000046542,
+      "inference_seconds": 0.07479699999385048,
+      "face_seconds": 0.6454513000062434
+    },
+    "metrics": {
+      "total_seconds": 1.9637953000055859,
+      "peak_rss_mib": 462.75390625,
+      "private_mib": 71.14453125
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "05",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "8741ba67c2cf758250cc2ffc373c4e459fefeb87a97e1452508658e80719356b"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 70826,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "similarities": {
+      "positive": 0.19755840301513672,
+      "neutral": 0.21782025694847107,
+      "negative": 0.21890027821063995
+    },
+    "theme_scores": {
+      "celebration": 0.18076014518737793,
+      "destruction": 0.20219498872756958,
+      "conflict": 0.21943283081054688,
+      "protest": 0.15841904282569885,
+      "calm": 0.15929031372070312
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.2112474888563156,
+      "graphic": 0.1621813178062439,
+      "product": 0.14211146533489227,
+      "logo": 0.15825212001800537,
+      "placeholder": 0.20613503456115723
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6873971999884816,
+      "inference_seconds": 0.06732210000336636,
+      "face_seconds": 0.6410277999966638
+    },
+    "metrics": {
+      "total_seconds": 1.9494531000091229,
+      "peak_rss_mib": 462.90625,
+      "private_mib": 71.1171875
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "06",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "5b26f1dc761081dc66154e011d3e2a44e4723d72be7744b65b8f05acb5e0f8a1"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "PNG",
+      "bytes": 721302,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "similarities": {
+      "positive": 0.1680150330066681,
+      "neutral": 0.21149718761444092,
+      "negative": 0.19414135813713074
+    },
+    "theme_scores": {
+      "celebration": 0.16182304918766022,
+      "destruction": 0.1460355818271637,
+      "conflict": 0.15537478029727936,
+      "protest": 0.12026040256023407,
+      "calm": 0.11601205170154572
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.2068619579076767,
+      "graphic": 0.17340368032455444,
+      "product": 0.12050287425518036,
+      "logo": 0.1424209624528885,
+      "placeholder": 0.19852446019649506
+    },
+    "suitable": true,
+    "face_count": 5,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6805621999956202,
+      "inference_seconds": 0.06049869999696966,
+      "face_seconds": 0.6754749000101583
+    },
+    "metrics": {
+      "total_seconds": 1.9909318999998504,
+      "peak_rss_mib": 463.8359375,
+      "private_mib": 72.3828125
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "07",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "7c9fb2bb45442ec95559ea62933d845c8ae73d9684e61c61c5333a5b57d0f883"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 103573,
+      "flags": [],
+      "entropy": 6.948
+    },
+    "similarities": {
+      "positive": 0.23395267128944397,
+      "neutral": 0.22484055161476135,
+      "negative": 0.2159394472837448
+    },
+    "theme_scores": {
+      "celebration": 0.23132774233818054,
+      "destruction": 0.18895407021045685,
+      "conflict": 0.23305948078632355,
+      "protest": 0.262918621301651,
+      "calm": 0.16723588109016418
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.2328822761774063,
+      "graphic": 0.15507297217845917,
+      "product": 0.17906585335731506,
+      "logo": 0.12352439016103745,
+      "placeholder": 0.20934060215950012
+    },
+    "suitable": true,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.7129832000064198,
+      "inference_seconds": 0.06495999998878688,
+      "face_seconds": 0.6630574000009801
+    },
+    "metrics": {
+      "total_seconds": 1.9875737999973353,
+      "peak_rss_mib": 463.01953125,
+      "private_mib": 71.0546875
+    },
+    "sentiment": null,
+    "themes": [
+      "protest"
+    ],
+    "thresholds_provisional": true,
+    "id": "08",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "97484a33610208675d8a7fd231035b973211b7b86c463e3eff83540326d2c678"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1200,
+      "height": 675,
+      "format": "WEBP",
+      "bytes": 64282,
+      "flags": [],
+      "entropy": 6.328
+    },
+    "similarities": {
+      "positive": 0.19724701344966888,
+      "neutral": 0.20105017721652985,
+      "negative": 0.20110301673412323
+    },
+    "theme_scores": {
+      "celebration": 0.20762288570404053,
+      "destruction": 0.1453416645526886,
+      "conflict": 0.18023402988910675,
+      "protest": 0.14304833114147186,
+      "calm": 0.16808156669139862
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.20651724934577942,
+      "graphic": 0.15822909772396088,
+      "product": 0.15676425397396088,
+      "logo": 0.15833278000354767,
+      "placeholder": 0.19488456845283508
+    },
+    "suitable": true,
+    "face_count": 2,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6995510999986436,
+      "inference_seconds": 0.069575999994413,
+      "face_seconds": 0.6465671000041766
+    },
+    "metrics": {
+      "total_seconds": 1.8847506000020076,
+      "peak_rss_mib": 465.2421875,
+      "private_mib": 73.27734375
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "09",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "d6649607e96570edede0cf85978bcff8f3efdc8307b53466ea02158a32c680f5"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1620,
+      "height": 1080,
+      "format": "WEBP",
+      "bytes": 320216,
+      "flags": [],
+      "entropy": 7.182
+    },
+    "similarities": {
+      "positive": 0.17838387191295624,
+      "neutral": 0.20987454056739807,
+      "negative": 0.18347911536693573
+    },
+    "theme_scores": {
+      "celebration": 0.18516741693019867,
+      "destruction": 0.13046173751354218,
+      "conflict": 0.1536225527524948,
+      "protest": 0.14857521653175354,
+      "calm": 0.21070531010627747
+    },
+    "image_type": "product",
+    "image_type_scores": {
+      "photo": 0.20405763387680054,
+      "graphic": 0.2007358968257904,
+      "product": 0.25226789712905884,
+      "logo": 0.19496190547943115,
+      "placeholder": 0.21204730868339539
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.6889835000038147,
+      "inference_seconds": 0.07447150000371039,
+      "face_seconds": 0.7170517999911681
+    },
+    "metrics": {
+      "total_seconds": 2.1602327000000514,
+      "peak_rss_mib": 473.52734375,
+      "private_mib": 73.640625
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "10",
+    "precision": "fp32",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "fe17c01114f7c149ee682546baa1944bcf4993cf6821be3158465c6d8fc1a4ae"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8237,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.399
+    },
+    "similarities": {
+      "positive": 0.18449324369430542,
+      "neutral": 0.20646926760673523,
+      "negative": 0.17401939630508423
+    },
+    "theme_scores": {
+      "celebration": 0.193032369017601,
+      "destruction": 0.12644922733306885,
+      "conflict": 0.18064044415950775,
+      "protest": 0.15125340223312378,
+      "calm": 0.17872394621372223
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21933169662952423,
+      "graphic": 0.20954042673110962,
+      "product": 0.1976238489151001,
+      "logo": 0.16594146192073822,
+      "placeholder": 0.20445866882801056
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.33175340000889264,
+      "inference_seconds": 0.03490999998757616,
+      "face_seconds": 0.5128260000055889
+    },
+    "metrics": {
+      "total_seconds": 1.4301888999907533,
+      "peak_rss_mib": 202.94140625,
+      "private_mib": 72.25390625
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "01",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "eb3c7e19e8cc93d9400dbe4d871b015fca2c52f82be4df72f5da165eef1a0cb4"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 134,
+      "format": "JPEG",
+      "bytes": 5370,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.357
+    },
+    "similarities": {
+      "positive": 0.20011769235134125,
+      "neutral": 0.22536560893058777,
+      "negative": 0.2245422601699829
+    },
+    "theme_scores": {
+      "celebration": 0.18682684004306793,
+      "destruction": 0.19071480631828308,
+      "conflict": 0.2260836809873581,
+      "protest": 0.17334313690662384,
+      "calm": 0.17592988908290863
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21879561245441437,
+      "graphic": 0.14930155873298645,
+      "product": 0.1519528478384018,
+      "logo": 0.14481325447559357,
+      "placeholder": 0.1840224266052246
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3345874999940861,
+      "inference_seconds": 0.028767299998435192,
+      "face_seconds": 0.5084044999966864
+    },
+    "metrics": {
+      "total_seconds": 1.4137724999891361,
+      "peak_rss_mib": 202.984375,
+      "private_mib": 73.5
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "02",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "2937b9243495b0a1afea8cc510dd860e0ae24704b7fa022b4fc9710bef13c481"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8307,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.409
+    },
+    "similarities": {
+      "positive": 0.22324791550636292,
+      "neutral": 0.2152053415775299,
+      "negative": 0.2109898328781128
+    },
+    "theme_scores": {
+      "celebration": 0.2129780799150467,
+      "destruction": 0.15917205810546875,
+      "conflict": 0.19297978281974792,
+      "protest": 0.20842468738555908,
+      "calm": 0.14846788346767426
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.20786237716674805,
+      "graphic": 0.1421094536781311,
+      "product": 0.14651958644390106,
+      "logo": 0.14250117540359497,
+      "placeholder": 0.20702125132083893
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3171968999959063,
+      "inference_seconds": 0.0264517000032356,
+      "face_seconds": 0.5270161999942502
+    },
+    "metrics": {
+      "total_seconds": 1.3982923000003211,
+      "peak_rss_mib": 202.8515625,
+      "private_mib": 73.046875
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "03",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "3ca0b52a5dea4297ece63f8ed1bef59d589e8ea6097e448703ce8a10277c06ed"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 5640,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 6.317
+    },
+    "similarities": {
+      "positive": 0.20841246843338013,
+      "neutral": 0.20459958910942078,
+      "negative": 0.1982211172580719
+    },
+    "theme_scores": {
+      "celebration": 0.18173082172870636,
+      "destruction": 0.14145207405090332,
+      "conflict": 0.17523987591266632,
+      "protest": 0.15591804683208466,
+      "calm": 0.1598891019821167
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.18274803459644318,
+      "graphic": 0.210432767868042,
+      "product": 0.1739356815814972,
+      "logo": 0.20338591933250427,
+      "placeholder": 0.2170310765504837
+    },
+    "suitable": null,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3184270000056131,
+      "inference_seconds": 0.024752800003625453,
+      "face_seconds": 0.528842200001236
+    },
+    "metrics": {
+      "total_seconds": 1.4119178999972064,
+      "peak_rss_mib": 202.56640625,
+      "private_mib": 72.53125
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "04",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "5e38a154d1a5b30cff0c7d7816a795fdd445d0d0622fe693a314be30a3b6f8b9"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 56793,
+      "flags": [],
+      "entropy": 7.548
+    },
+    "similarities": {
+      "positive": 0.19161251187324524,
+      "neutral": 0.21935027837753296,
+      "negative": 0.20360396802425385
+    },
+    "theme_scores": {
+      "celebration": 0.1761936992406845,
+      "destruction": 0.16441088914871216,
+      "conflict": 0.20492221415042877,
+      "protest": 0.13289874792099,
+      "calm": 0.15422075986862183
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21296174824237823,
+      "graphic": 0.17546285688877106,
+      "product": 0.14487038552761078,
+      "logo": 0.15029042959213257,
+      "placeholder": 0.17771999537944794
+    },
+    "suitable": true,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.32826350000686944,
+      "inference_seconds": 0.042443300000741147,
+      "face_seconds": 0.6111487000016496
+    },
+    "metrics": {
+      "total_seconds": 1.505448099997011,
+      "peak_rss_mib": 222.89453125,
+      "private_mib": 72.17578125
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "05",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "8741ba67c2cf758250cc2ffc373c4e459fefeb87a97e1452508658e80719356b"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 70826,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "similarities": {
+      "positive": 0.1962890774011612,
+      "neutral": 0.21821686625480652,
+      "negative": 0.21744506061077118
+    },
+    "theme_scores": {
+      "celebration": 0.17880214750766754,
+      "destruction": 0.19966568052768707,
+      "conflict": 0.2188889980316162,
+      "protest": 0.1571894735097885,
+      "calm": 0.16065073013305664
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.21399754285812378,
+      "graphic": 0.16020943224430084,
+      "product": 0.1434783786535263,
+      "logo": 0.16403813660144806,
+      "placeholder": 0.20576077699661255
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3185401999944588,
+      "inference_seconds": 0.03402849999838509,
+      "face_seconds": 0.6496800000022631
+    },
+    "metrics": {
+      "total_seconds": 1.5495902999973623,
+      "peak_rss_mib": 222.34375,
+      "private_mib": 73.98046875
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "06",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "5b26f1dc761081dc66154e011d3e2a44e4723d72be7744b65b8f05acb5e0f8a1"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "PNG",
+      "bytes": 721302,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "similarities": {
+      "positive": 0.16542291641235352,
+      "neutral": 0.21268782019615173,
+      "negative": 0.19602535665035248
+    },
+    "theme_scores": {
+      "celebration": 0.1563766598701477,
+      "destruction": 0.15355895459651947,
+      "conflict": 0.15492351353168488,
+      "protest": 0.119753897190094,
+      "calm": 0.11940664798021317
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.20686256885528564,
+      "graphic": 0.17959292232990265,
+      "product": 0.1292666345834732,
+      "logo": 0.14985598623752594,
+      "placeholder": 0.2028595507144928
+    },
+    "suitable": true,
+    "face_count": 5,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.32898130000103265,
+      "inference_seconds": 0.0321713000012096,
+      "face_seconds": 0.6798708999995142
+    },
+    "metrics": {
+      "total_seconds": 1.608727300001192,
+      "peak_rss_mib": 223.33984375,
+      "private_mib": 73.1484375
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "07",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "7c9fb2bb45442ec95559ea62933d845c8ae73d9684e61c61c5333a5b57d0f883"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 103573,
+      "flags": [],
+      "entropy": 6.948
+    },
+    "similarities": {
+      "positive": 0.23378872871398926,
+      "neutral": 0.22551561892032623,
+      "negative": 0.21673248708248138
+    },
+    "theme_scores": {
+      "celebration": 0.23316678404808044,
+      "destruction": 0.18632647395133972,
+      "conflict": 0.22963349521160126,
+      "protest": 0.2648980915546417,
+      "calm": 0.16868433356285095
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.23530066013336182,
+      "graphic": 0.15432226657867432,
+      "product": 0.18256698548793793,
+      "logo": 0.12248016148805618,
+      "placeholder": 0.20966199040412903
+    },
+    "suitable": true,
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3214862000022549,
+      "inference_seconds": 0.04194599999755155,
+      "face_seconds": 0.6561939999955939
+    },
+    "metrics": {
+      "total_seconds": 1.559698800003389,
+      "peak_rss_mib": 222.91796875,
+      "private_mib": 73.23828125
+    },
+    "sentiment": null,
+    "themes": [
+      "protest"
+    ],
+    "thresholds_provisional": true,
+    "id": "08",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "97484a33610208675d8a7fd231035b973211b7b86c463e3eff83540326d2c678"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1200,
+      "height": 675,
+      "format": "WEBP",
+      "bytes": 64282,
+      "flags": [],
+      "entropy": 6.328
+    },
+    "similarities": {
+      "positive": 0.2029615044593811,
+      "neutral": 0.20201940834522247,
+      "negative": 0.20295314490795135
+    },
+    "theme_scores": {
+      "celebration": 0.21381446719169617,
+      "destruction": 0.14693087339401245,
+      "conflict": 0.1816423088312149,
+      "protest": 0.1475672423839569,
+      "calm": 0.16944806277751923
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.2099001705646515,
+      "graphic": 0.16134369373321533,
+      "product": 0.16054561734199524,
+      "logo": 0.155628964304924,
+      "placeholder": 0.19661708176136017
+    },
+    "suitable": true,
+    "face_count": 2,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.34159000001091044,
+      "inference_seconds": 0.03384699999878649,
+      "face_seconds": 0.6352640999975847
+    },
+    "metrics": {
+      "total_seconds": 1.6486259999946924,
+      "peak_rss_mib": 225.171875,
+      "private_mib": 75.4296875
+    },
+    "sentiment": null,
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "09",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "d6649607e96570edede0cf85978bcff8f3efdc8307b53466ea02158a32c680f5"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1620,
+      "height": 1080,
+      "format": "WEBP",
+      "bytes": 320216,
+      "flags": [],
+      "entropy": 7.182
+    },
+    "similarities": {
+      "positive": 0.18250995874404907,
+      "neutral": 0.21556560695171356,
+      "negative": 0.1887446790933609
+    },
+    "theme_scores": {
+      "celebration": 0.1895846426486969,
+      "destruction": 0.13486982882022858,
+      "conflict": 0.15634499490261078,
+      "protest": 0.15135234594345093,
+      "calm": 0.21357989311218262
+    },
+    "image_type": "product",
+    "image_type_scores": {
+      "photo": 0.2082853615283966,
+      "graphic": 0.20559297502040863,
+      "product": 0.25879162549972534,
+      "logo": 0.19581884145736694,
+      "placeholder": 0.2153363972902298
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 0.3137630999990506,
+      "inference_seconds": 0.03984459998901002,
+      "face_seconds": 0.7156335000036051
+    },
+    "metrics": {
+      "total_seconds": 2.267554999998538,
+      "peak_rss_mib": 233.8515625,
+      "private_mib": 75.8984375
+    },
+    "sentiment": "neutral",
+    "themes": [],
+    "thresholds_provisional": true,
+    "id": "10",
+    "precision": "int8",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:int8:news-affect-v1:clip224-haar800-mm8-v2",
+    "image_sha256": "fe17c01114f7c149ee682546baa1944bcf4993cf6821be3158465c6d8fc1a4ae"
+  }
+]

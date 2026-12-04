@@ -1,0 +1,190 @@
+[
+  {
+    "id": "01",
+    "publisher": "BBC Arabic",
+    "article_url": "https://www.bbc.com/arabic/articles/cw0530ny5zneo",
+    "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6720/live/68e1be20-ef21-11f1-99a1-253766e7ad8b.jpg",
+    "sha256": "eb3c7e19e8cc93d9400dbe4d871b015fca2c52f82be4df72f5da165eef1a0cb4",
+    "local_file": "images/01.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8237,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.399
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "02",
+    "publisher": "BBC Arabic",
+    "article_url": "https://www.bbc.com/arabic/articles/cqwy4g1kzd4no",
+    "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0be6/live/fbfaa3c0-ef08-11f1-99a1-253766e7ad8b.jpg",
+    "sha256": "2937b9243495b0a1afea8cc510dd860e0ae24704b7fa022b4fc9710bef13c481",
+    "local_file": "images/02.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 134,
+      "format": "JPEG",
+      "bytes": 5370,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.357
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "03",
+    "publisher": "BBC Arabic",
+    "article_url": "https://www.bbc.com/arabic/watch/c623jr0m0r28o",
+    "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9e2e/live/fca91b20-ef27-11f1-9997-39ed46de714d.jpg",
+    "sha256": "3ca0b52a5dea4297ece63f8ed1bef59d589e8ea6097e448703ce8a10277c06ed",
+    "local_file": "images/03.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 8307,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.409
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "04",
+    "publisher": "BBC Arabic",
+    "article_url": "https://www.bbc.com/arabic/watch/cwdd1gy72jrlo",
+    "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f5ca/live/88206a90-ef1a-11f1-a094-5fdc692f3e33.jpg",
+    "sha256": "5e38a154d1a5b30cff0c7d7816a795fdd445d0d0622fe693a314be30a3b6f8b9",
+    "local_file": "images/04.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 5640,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 6.317
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "05",
+    "publisher": "France 24 Arabic",
+    "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261203-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%84%D9%88%D8%A8%D8%A7%D9%86-%D8%AA%D8%A4%D9%8A%D8%AF-%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1-%D9%88%D8%AA%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D9%88%D8%AF%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D9%81-%D8%A8%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9",
+    "image_url": "https://s.france24.com/media/display/5b3d070c-ef44-11f1-855b-7347ce762d59/w:1024/p:16x9/AR-20261203-183925-184440-CS.jpg",
+    "sha256": "8741ba67c2cf758250cc2ffc373c4e459fefeb87a97e1452508658e80719356b",
+    "local_file": "images/05.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 56793,
+      "flags": [],
+      "entropy": 7.548
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "06",
+    "publisher": "France 24 Arabic",
+    "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D9%88%D9%86/20261203-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%88%D9%86-%D9%8A%D8%B4%D8%AF%D8%AF%D9%88%D9%86-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D9%82-%D8%B9%D9%84%D9%89-%D8%AA%D8%B9%D8%B2",
+    "image_url": "https://s.france24.com/media/display/e4764448-ef35-11f1-b7c4-abf6b28f8633/w:1024/p:16x9/taez1-1-1.jpg",
+    "sha256": "5b26f1dc761081dc66154e011d3e2a44e4723d72be7744b65b8f05acb5e0f8a1",
+    "local_file": "images/06.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 70826,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "07",
+    "publisher": "France 24 Arabic",
+    "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D9%81%D9%8A-%D9%81%D9%84%D9%83-%D8%A7%D9%84%D9%85%D9%85%D9%86%D9%88%D8%B9/20261203-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%87%D9%84-%D9%8A%D8%B3%D8%AA%D8%BA%D9%84-%D8%A3%D8%B7%D9%81%D8%A7%D9%84%D9%86%D8%A7-%D8%A8%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D8%AF%D9%8A%D9%86",
+    "image_url": "https://s.france24.com/media/display/6ec14966-ef3d-11f1-a125-3d6b480227b1/w:1024/p:16x9/capture-4214b2a0-1.png",
+    "sha256": "7c9fb2bb45442ec95559ea62933d845c8ae73d9684e61c61c5333a5b57d0f883",
+    "local_file": "images/07.png",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "PNG",
+      "bytes": 721302,
+      "flags": [],
+      "entropy": 7.488
+    },
+    "content_type": "image/png"
+  },
+  {
+    "id": "08",
+    "publisher": "France 24 Arabic",
+    "article_url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261203-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A3%D9%86%D8%B5%D8%A7%D8%B1-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%88%D8%B9%D9%88%D9%86-%D9%8A%D9%86%D8%AA%D9%82%D8%AF-%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%83%D8%A7%D8%AA",
+    "image_url": "https://s.france24.com/media/display/e03af7a2-ef3a-11f1-bf0c-39135063a4e7/w:1024/p:16x9/2026-12-02T200114Z-1587240638-RC2VZOAG6MQC-RTRMADP-3-LEBANON-SECURITY-CABINET-HEZBOLLAH.jpg",
+    "sha256": "97484a33610208675d8a7fd231035b973211b7b86c463e3eff83540326d2c678",
+    "local_file": "images/08.jpg",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 103573,
+      "flags": [],
+      "entropy": 6.948
+    },
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "09",
+    "publisher": "Tech-WD",
+    "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a7%d9%84%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%b1-%d9%88%d8%a7%d8%b1%d9%86-%d8%a8%d8%a7%d9%81%d9%8a",
+    "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/warren-buffet.webp",
+    "sha256": "d6649607e96570edede0cf85978bcff8f3efdc8307b53466ea02158a32c680f5",
+    "local_file": "images/09.webp",
+    "validation": {
+      "status": "valid",
+      "width": 1200,
+      "height": 675,
+      "format": "WEBP",
+      "bytes": 64282,
+      "flags": [],
+      "entropy": 6.328
+    },
+    "content_type": "image/webp"
+  },
+  {
+    "id": "10",
+    "publisher": "ArabHardware",
+    "article_url": "https://arabhardware.net/post-55297",
+    "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b117ea15a707.copy-of-dsc02431.jpgmain6b117ea16bf44.webp",
+    "sha256": "fe17c01114f7c149ee682546baa1944bcf4993cf6821be3158465c6d8fc1a4ae",
+    "local_file": "images/10.webp",
+    "validation": {
+      "status": "valid",
+      "width": 1620,
+      "height": 1080,
+      "format": "WEBP",
+      "bytes": 320216,
+      "flags": [],
+      "entropy": 7.182
+    },
+    "content_type": "image/webp"
+  }
+]

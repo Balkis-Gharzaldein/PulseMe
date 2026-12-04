@@ -1,0 +1,11 @@
+﻿id,human_sentiment,human_themes,human_face_count,ambiguous,notes
+01,neutral,none,0,no,
+02,negative,destruction,0,no,
+03,negative,protest,2,no,
+04,neutral,none,0,no,
+05,neutral,none,1,no,
+06,negative,none,0,yes,
+07,neutral,none,4,yes,
+08,neutral,none,,yes,
+09,neutral,none,2,no,
+10,neutral,none,0,no,

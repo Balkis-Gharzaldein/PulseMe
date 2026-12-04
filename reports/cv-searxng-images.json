@@ -1,0 +1,88 @@
+{
+  "query": "الذكاء الاصطناعي",
+  "substituted_image_search": false,
+  "outcome": "completed",
+  "results": 10,
+  "images_available": 9,
+  "unresponsive_engines": [],
+  "samples": [
+    {
+      "article_url": "https://www.msn.com/ar-eg/technology/cybersecurity/%D8%AD%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9-%D9%85%D8%B9%D9%82%D8%AF%D8%A9-%D9%8A%D8%AB%D9%8A%D8%B1-%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D9%85%D9%86-%D8%AA%D9%82%D9%88%D9%8A%D8%B6-%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D8%B4%D9%81%D9%8A%D8%B1/ar-AA2iO3NC",
+      "image_url": "https://www.bing.com//th?id=ONUT.LVHVb-99fBXWPtMar-bnQA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.LVHVb-99fBXWPtMar-bnQA&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.albayan.ae/culture-art/miscellaneous/1569406",
+      "image_url": "https://www.bing.com//th?id=ONUT.Kb0cfJMryemllr-t0LSwqQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.Kb0cfJMryemllr-t0LSwqQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.albayan.ae/financial-times/1569419",
+      "image_url": "https://www.bing.com//th?id=ONUT.5xhYY3ctdNLZ7OFTDahH2g&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.5xhYY3ctdNLZ7OFTDahH2g&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://aawsat.com/%D8%B9%D9%84%D9%88%D9%85/5348523-%D9%87%D9%84-%D8%B3%D9%8A%D9%86%D8%AC%D8%AD-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D9%88%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%D8%9F",
+      "image_url": "https://www.bing.com//th?id=ONUT.pWYnLffF9Jtsgy5GaCfQow&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.pWYnLffF9Jtsgy5GaCfQow&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.eremnews.com/economy/zzjmgpu",
+      "image_url": "https://www.bing.com//th?id=ONUT.M9A6LJMsHT3fDKXMnahIkQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.M9A6LJMsHT3fDKXMnahIkQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.banker.news/164426",
+      "image_url": "https://www.bing.com//th?id=ONUT.M-E4Skr5OWZrW_lzvSvoCA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.M-E4Skr5OWZrW_lzvSvoCA&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.msn.com/ar-ae/news/other/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D9%86-%D9%8A%D8%B3%D8%AA%D8%AD%D9%82-%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D8%B9%D8%AF-%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D8%A7%D9%84%D8%A2%D9%84%D8%A9-%D9%81%D9%8A-%D8%AD%D9%84-%D8%A3%D8%AD%D8%AF-%D8%A3%D8%B9%D8%B8%D9%85-%D8%A3%D9%84%D8%BA%D8%A7%D8%B2-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/ar-AA2iGCVS",
+      "image_url": "https://www.bing.com//th?id=ONUT.LDSnC3X-iA5UlSv26WKEpA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.LDSnC3X-iA5UlSv26WKEpA&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://sabq.org/article/OvqDMdh",
+      "image_url": "https://www.bing.com//th?id=ONUT.cryOMDGDBKjYqHEW4ZnHIQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ONUT.cryOMDGDBKjYqHEW4ZnHIQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.msn.com/ar-eg/news/other/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D9%85%D9%86-%D8%A3%D9%83%D8%A8%D8%B1-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A3%D9%85%D9%86%D9%87%D8%A7-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/ar-AA2iNGa4",
+      "image_url": "https://www.bing.com//th?id=ORMS.af860c0a2fb5e0bc168194130d431986&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "source": "search_thumbnail",
+      "image_fields": {
+        "thumbnail": "https://www.bing.com//th?id=ORMS.af860c0a2fb5e0bc168194130d431986&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+      }
+    },
+    {
+      "article_url": "https://www.msn.com/ar-sa/news/other/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%85%D9%84%D8%A7%D9%85%D8%AD-%D8%A7%D9%84%D9%82%D9%88%D8%A9-%D9%88%D8%A7%D9%84%D9%86%D9%81%D9%88%D8%B0-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF/ar-AA2iP1Ch",
+      "image_url": null,
+      "source": null,
+      "image_fields": {}
+    }
+  ]
+}

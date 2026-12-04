@@ -67,6 +67,14 @@ class ArticleRepository:
     async def get_by_id(self, article_id: int) -> Article | None:
         return await self.session.get(Article, article_id)
 
+    async def fill_missing_image(self, canonical_url, image_url, image_source):
+        if image_url:
+            await self.session.execute(update(Article).where(
+                Article.canonical_url == canonical_url,
+                or_(Article.main_image_url.is_(None), Article.main_image_url == ''),
+            ).values(main_image_url=image_url, image_source=image_source))
+            await self.session.commit()
+
     async def publication_evidence(self, urls: list[str]) -> dict[str, dict]:
         if not urls:
             return {}

@@ -1,0 +1,77 @@
+{
+  "before_articles": 1170,
+  "after_articles": 1170,
+  "before_images": 98,
+  "after_images": 135,
+  "original_article_and_nlp_fields_preserved": true,
+  "previous_images_preserved": true,
+  "original_sha256": "bbddf83b2773efcf2875addb8fa6ece06a230323429c2ff032789d9cc6d67a25",
+  "feeds": [
+    {
+      "feed": "France 24 Arabic",
+      "entries": 24,
+      "image_candidates": 22
+    },
+    {
+      "feed": "BBC Arabic",
+      "entries": 23,
+      "image_candidates": 23
+    },
+    {
+      "feed": "DW Arabic",
+      "entries": 52,
+      "image_candidates": 0
+    },
+    {
+      "feed": "Al Jazeera Arabic",
+      "entries": 25,
+      "image_candidates": 0
+    },
+    {
+      "feed": "DW Arabic Science",
+      "entries": 16,
+      "image_candidates": 0
+    },
+    {
+      "feed": "BBC Arabic SciTech",
+      "entries": 23,
+      "image_candidates": 23
+    },
+    {
+      "feed": "Tech-WD",
+      "entries": 15,
+      "image_candidates": 15
+    },
+    {
+      "feed": "ArabHardware",
+      "entries": 10,
+      "image_candidates": 10
+    }
+  ],
+  "publishers": {
+    "BBC Arabic": {
+      "total": 101,
+      "with_image": 22
+    },
+    "DW Arabic": {
+      "total": 177,
+      "with_image": 0
+    },
+    "France 24 Arabic": {
+      "total": 245,
+      "with_image": 8
+    },
+    "Al Jazeera Arabic": {
+      "total": 485,
+      "with_image": 0
+    },
+    "Tech-WD": {
+      "total": 102,
+      "with_image": 98
+    },
+    "ArabHardware": {
+      "total": 60,
+      "with_image": 7
+    }
+  }
+}

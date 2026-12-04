@@ -289,6 +289,8 @@ class CollectionService:
 
             duplicate = await self.deduplication.check(identity)
             if duplicate.is_duplicate:
+                await self.repository.fill_missing_image(
+                    identity.canonical_url, cleaned.main_image_url, cleaned.image_source)
                 source_result.duplicates += 1
                 collected.append(fresh)
                 logger.debug(
@@ -316,6 +318,7 @@ class CollectionService:
                 search_keyword=cleaned.search_keyword,
                 source_type=cleaned.source_type,
                 content_hash=identity.content_hash,
+                main_image_url=cleaned.main_image_url, image_source=cleaned.image_source,
                 content_source="web_scraping" if cleaned.source_type == "website" else "rss",
             )
             try:
@@ -333,6 +336,8 @@ class CollectionService:
                 continue
 
             if stored is None:
+                await self.repository.fill_missing_image(
+                    identity.canonical_url, cleaned.main_image_url, cleaned.image_source)
                 source_result.duplicates += 1
                 collected.append(fresh)
                 self.deduplication.register(identity)
@@ -381,6 +386,7 @@ class CollectionService:
             search_keyword=cleaned.search_keyword,
             source_type=cleaned.source_type,
             content_hash=identity.content_hash,
+            main_image_url=cleaned.main_image_url, image_source=cleaned.image_source,
             content_source="web_scraping" if cleaned.source_type == "website" else "rss",
         )
 

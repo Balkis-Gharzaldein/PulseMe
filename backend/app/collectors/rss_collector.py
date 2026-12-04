@@ -19,6 +19,7 @@ from app.config import Settings
 from app.schemas.article import ContentType, RawArticle, SourceType
 from app.utils.dates import is_within_range, parse_datetime
 from app.utils.http import HttpClient
+from app.utils.image_metadata import rss_image
 from app.utils.language import detect_language, normalize_language
 from app.utils.text import first_matching_keyword
 
@@ -181,6 +182,7 @@ class RssCollector(BaseCollector):
         else:
             content_type = ContentType.METADATA
 
+        image, image_source = rss_image(entry, url)
         return RawArticle(
             title=title,
             source_name=feed_name or feed_title,
@@ -193,6 +195,7 @@ class RssCollector(BaseCollector):
             search_keyword=matched,
             source_type=self.source_type,
             content_type=content_type,
+            main_image_url=image, image_source=image_source,
         )
 
 
