@@ -42,8 +42,58 @@ warning/error/outcome language switching, and the hero badge without model loads
 
 ## On-demand Computer Vision
 
+### Desktop article workspace (approved redesign)
+
+Click **View analysis / عرض التحليل** on a search result to open the focused
+article workspace. The article/image and dedicated image-insights panel follow the
+approved two-card reference. Arabic/English mirrors the layout and translates the
+interface and grounded explanations; original article content is preserved.
+**Back to results** retains search/filter/scroll state. Opening the workspace,
+changing language/tabs or expanding **Technical details** does not run a model.
+Use its explicit image-analysis button to compute or retrieve results.
+
+Scene/theme cues are connected to actual headline/excerpt topics, without claiming
+unseen objects, occupations or numbers of people. Detected faces are not people
+counts. All technical metrics come from recorded outputs; missing legacy fields
+are shown as unrecorded. Technical details start closed and contain model/runtime,
+raw scores/rankings, thresholds, suitability, detector settings, dimensions/source,
+preprocessing and separate inference/cache request timings.
+
+The candidate prompts/preprocessing/detector policy were frozen before the new
+holdout. The user supplied 15 annotations and explicitly approved an **unbalanced
+11-image evaluation** after four ambiguity exclusions (3 Positive / 6 Neutral /
+2 Negative). No labels were changed to meet the original 5/5/5 target. The frozen
+FP32 policy returned two correct Neutral decisions and nine abstentions: **18.2%
+overall correct decisions / coverage**, macro-F1 **0.1667**. This is a preliminary
+quality limitation, not an accuracy/generalization claim.
+
+The original CSV was busy, so approved formatting corrections are in
+`reports/workspace-evaluation/labels-corrected.csv`, with the submitted original
+preserved. Results and comparison with the previous seven-image evaluation:
+[`reports/workspace-evaluation/results.md`](reports/workspace-evaluation/results.md).
+
+```powershell
+& .\.venv\Scripts\python.exe backend\scripts\evaluate_workspace_holdout.py --budget 45
+```
+
+The command above retains the original strict balanced protocol. To reproduce the
+user-approved unbalanced evaluation using saved predictions (no repeated inference):
+
+```powershell
+& .\.venv\Scripts\python.exe backend\scripts\evaluate_workspace_holdout.py --allow-unbalanced --labels-file labels-corrected.csv --budget 45
+```
+
+Both modes refuse changed frozen code, invalid/missing labels or duplicate IDs,
+then checkpoint single-image FP32 predictions; only explicit unbalanced mode
+excludes ambiguous cases and relaxes class quotas. Optional blank theme/face fields
+are unassessed; use `none` to annotate an absence of themes. This new set does not
+overwrite the old ten-image evaluation. Desktop is the priority; mobile/tablet
+optimization is not claimed for this stage.
+
+UI/quality details and screenshots: [`reports/article-workspace.md`](reports/article-workspace.md).
+
 PulseMe now captures RSS images and available SearXNG thumbnails, validates image
-bytes, and offers **Analyze image / تحليل الصورة** in article cards. CLIP ViT-B/32
+bytes, and offers **Analyze image / تحليل الصورة** in the article workspace. CLIP ViT-B/32
 provides preliminary visual-tone/theme similarity scores; OpenCV Haar counts
 detected frontal faces. This is not facial-expression recognition or a measurement
 of people's actual emotions. Models are CPU-only, lazy-loaded in disposable

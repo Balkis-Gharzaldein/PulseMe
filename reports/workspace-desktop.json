@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "real_api": true,
+  "api_interception": false,
+  "original_article_language_preserved": true,
+  "rtl_ltr_mirrored": true,
+  "technical_closed_initially": true,
+  "technical_persists_on_language_change": true,
+  "tabs_no_inference": true,
+  "back_preserves_filters": true,
+  "inference_requests": 1,
+  "desktop_widths": [
+    1536,
+    1280
+  ],
+  "narrative_en": "Visual cues suggest a disaster or damaged area. This may help illustrate the disasters context mentioned in the story, without verifying its details.",
+  "result": {
+    "status": "analyzed",
+    "reason": null,
+    "image_key": "3ee6c456d89a58812579d596d4589e4a84e08276b29457ab0b6a7b5b2b3f241c",
+    "image_hash": "2937b9243495b0a1afea8cc510dd860e0ae24704b7fa022b4fc9710bef13c481",
+    "image_source": "rss_thumbnail",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 134,
+      "format": "JPEG",
+      "bytes": 5370,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.357
+    },
+    "sentiment": "negative",
+    "similarities": {
+      "positive": 0.19945649802684784,
+      "neutral": 0.21837761998176575,
+      "negative": 0.2536051869392395
+    },
+    "themes": [
+      "disaster"
+    ],
+    "theme_scores": {
+      "celebration": 0.18408948183059692,
+      "destruction": 0.21396490931510925,
+      "conflict": 0.22753603756427765,
+      "protest": 0.17134837806224823,
+      "calm": 0.17489492893218994,
+      "disaster": 0.2918127179145813,
+      "health_medicine": 0.19186876714229584,
+      "professional_work": 0.20040398836135864,
+      "agriculture": 0.21322062611579895,
+      "education_research": 0.17731839418411255,
+      "sports": 0.20464974641799927
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.22129832208156586,
+      "graphic": 0.14641496539115906,
+      "product": 0.15432552993297577,
+      "logo": 0.14516939222812653,
+      "placeholder": 0.18740232288837433
+    },
+    "suitable": true,
+    "face_count": 0,
+    "face_status": "success",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive",
+    "metrics": {
+      "total_seconds": 3.364093000011053,
+      "peak_rss_mib": 457.0390625,
+      "private_mib": 71.69140625,
+      "request_seconds": 11.37668479999411,
+      "served_from_cache": false
+    },
+    "thresholds_provisional": true,
+    "scene": "scene_disaster",
+    "scene_scores": {
+      "scene_laboratory": 0.16852211952209473,
+      "scene_healthcare": 0.19134248793125153,
+      "scene_workplace": 0.19235487282276154,
+      "scene_gathering": 0.17301726341247559,
+      "scene_nature": 0.20263716578483582,
+      "scene_disaster": 0.259242981672287,
+      "scene_urban": 0.15261399745941162,
+      "scene_sports": 0.18786408007144928,
+      "scene_agriculture": 0.1919655054807663,
+      "scene_transport": 0.1672426015138626
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        240,
+        134
+      ],
+      "resized_size": [
+        401,
+        224
+      ],
+      "source_region": [
+        0.21934523809523812,
+        0,
+        0.7776785714285714,
+        1
+      ],
+      "retained_fraction": 0.5583333333333333,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        357
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 0,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": []
+    },
+    "timings": {
+      "load_seconds": 1.2662116000137758,
+      "preprocessing_seconds": 0.002524199982872233,
+      "inference_seconds": 0.06316980000701733,
+      "face_seconds": 0.9161340999999084
+    },
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "sentiment_ranking": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "analyzed_at": "2026-12-04T13:45:09.529414+00:00"
+  },
+  "page_errors": []
+}

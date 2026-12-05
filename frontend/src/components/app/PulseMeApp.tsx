@@ -19,10 +19,17 @@ import { ExplorerSection } from "@/components/explorer/ExplorerSection";
 import { InsightsSection } from "@/components/insights/InsightsSection";
 import { RoadmapSection } from "@/components/roadmap/RoadmapSection";
 import { DebugPanel } from "@/components/debug/DebugPanel";
+import { ArticleWorkspace } from "@/components/explorer/ArticleWorkspace";
 
 type Phase = "idle" | "loading" | "ready" | "error";
 type MessageKey = { [K in keyof Messages]: Messages[K] extends string ? K : never }[keyof Messages];
 type LocalizedNotice = { key: MessageKey; values?: Record<string, string | number> };
+
+const textInput = (a: FreshArticle) => ({
+  key: `${a.canonical_url}|${a.content_hash}`, title: a.title.slice(0, 1000),
+  content: a.content?.slice(0, 4000), excerpt: a.excerpt?.slice(0, 4000),
+  extracted_text: a.extracted_text?.slice(0, 4000), language: a.language,
+});
 
 export function PulseMeApp() {
   const { messages } = useI18n();
@@ -51,6 +58,39 @@ export function PulseMeApp() {
   const [modelReason, setModelReason] = useState<string | null>(null);
   const searchEpoch = useRef(0);
   const initializedSources = useRef(false);
+  const [workspaceKey, setWorkspaceKey] = useState<string | null>(null);
+  const resultsScroll = useRef(0);
+  const analysisRevision = useRef(0);
+  const heavyRequest = useRef(false);
+  const [textReading, setTextReading] = useState(false);
+  const [textReadFailed, setTextReadFailed] = useState(false);
+  const workspaceArticle = articles.find(article => article.canonical_url === workspaceKey);
+
+  const openWorkspace = (article: FreshArticle) => {
+    resultsScroll.current = window.scrollY;
+    setWorkspaceKey(article.canonical_url);
+    setTourOpen(false);
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    const epoch = searchEpoch.current, revision = ++analysisRevision.current;
+    setTextReading(true);
+    setTextReadFailed(false);
+    const read = article.id != null && article.origin !== "live"
+      ? api.readArticleAnalysis(article.id) : api.readLiveAnalysis(textInput(article));
+    void read.then(analysis => {
+      if (epoch === searchEpoch.current && revision === analysisRevision.current)
+        setArticles(current => current.map(a => a.canonical_url === article.canonical_url ? { ...a, analysis } : a));
+    }).catch(() => {
+      if (epoch === searchEpoch.current && revision === analysisRevision.current) setTextReadFailed(true);
+    }).finally(() => { if (revision === analysisRevision.current) setTextReading(false); });
+  };
+  const backToResults = () => {
+    setWorkspaceKey(null);
+    window.requestAnimationFrame(() => window.scrollTo({ top: resultsScroll.current, behavior: "instant" }));
+  };
+  const navigate = (section: string) => {
+    setWorkspaceKey(null);
+    window.requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ block: "start" }));
+  };
 
   const loadSources = useCallback(async () => {
     setSourcesLoading(true);
@@ -99,6 +139,7 @@ export function PulseMeApp() {
   }, []);
 
   useEffect(() => {
+    if (workspaceKey) return;
     let used = false;
     const onScroll = () => {
       if (used || window.scrollY < 8 || window.scrollY > window.innerHeight * 1.25) return;
@@ -109,7 +150,7 @@ export function PulseMeApp() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [workspaceKey]);
 
   const toggleSource = (source: SourceType) => {
     setSelected((current) => current.includes(source) ? current.filter((value) => value !== source) : SOURCE_TYPE_ORDER.filter((value) => [...current, source].includes(value)));
@@ -124,6 +165,7 @@ export function PulseMeApp() {
 
   const runSearch = async () => {
     if (phase === "loading") return;
+    setWorkspaceKey(null);
     const finalKeywords = (keywordsDirty ? keywords : extractKeywords(intent)).map((value) => value.trim()).filter(Boolean).slice(0, 10);
     if (!finalKeywords.length) { setErrorKey("needQuery"); setPhase("error"); document.getElementById("search")?.scrollIntoView({ behavior: "smooth" }); return; }
     if (!selected.length) { setErrorKey("needSources"); setPhase("error"); document.getElementById("sources")?.scrollIntoView({ behavior: "smooth" }); return; }
@@ -167,7 +209,8 @@ export function PulseMeApp() {
 
   const related = suggestRelated(intent, keywords);
   const analyzeImage = async (key: string) => {
-    if (visionBusyKey || analyzing) return;
+    if (heavyRequest.current) return;
+    heavyRequest.current = true;
     const epoch = searchEpoch.current;
     setVisionBusyKey(key);
     try {
@@ -178,10 +221,39 @@ export function PulseMeApp() {
       if (epoch === searchEpoch.current) setArticles(current => current.map(article =>
         article.visual?.image_key === key ? { ...article, visual: { ...article.visual,
           status: "failed", reason: error instanceof ApiError && error.timedOut ? "vision_timeout" : "image_network_error" } } : article));
-    } finally { setVisionBusyKey(null); }
+    } finally { setVisionBusyKey(null); heavyRequest.current = false; }
+  };
+  const analyzeSelectedText = async () => {
+    if (!workspaceArticle || heavyRequest.current || textReading) return;
+    heavyRequest.current = true;
+    const article = workspaceArticle, epoch = searchEpoch.current;
+    ++analysisRevision.current;
+    setAnalyzing(true);
+    setTextReadFailed(false);
+    try {
+      const analysis = article.id != null && article.origin !== "live"
+        ? await api.analyzeArticle(article.id)
+        : (await api.analyze([textInput(article)])).results[0];
+      if (epoch !== searchEpoch.current) return;
+      ++analysisRevision.current;
+      setTextReading(false);
+      if (epoch === searchEpoch.current) setArticles(current => current.map(a =>
+        a.canonical_url === article.canonical_url && a.content_hash === article.content_hash ? { ...a, analysis } : a));
+    } catch (error) {
+      if (epoch !== searchEpoch.current) return;
+      ++analysisRevision.current;
+      setTextReading(false);
+      if (epoch === searchEpoch.current) setArticles(current => current.map(a =>
+        a.canonical_url === article.canonical_url ? { ...a, analysis: {
+          status: "failed", reason: error instanceof ApiError && error.timedOut ? "analysis_timeout" : "network_error", entities: [],
+        } } : a));
+    } finally { setAnalyzing(false); heavyRequest.current = false; }
   };
   const analyzeLive = async () => {
-    if (analyzing) return;
+    if (heavyRequest.current) return;
+    heavyRequest.current = true;
+    ++analysisRevision.current;
+    setTextReading(false);
     const epoch = searchEpoch.current;
     const live = articles.filter(a => a.origin === "live").sort((a, b) => (b.relevance_score ?? 0) - (a.relevance_score ?? 0)).slice(0, 10);
     setAnalyzing(true);
@@ -193,6 +265,8 @@ export function PulseMeApp() {
         extracted_text: a.extracted_text?.slice(0, 4000), language: a.language,
       })));
       if (epoch !== searchEpoch.current) return;
+      ++analysisRevision.current;
+      setTextReading(false);
       const byKey = new Map(response.results.map(r => [r.key, r]));
       setArticles(current => current.map(a => ({ ...a, analysis: byKey.get(`${a.canonical_url}|${a.content_hash}`) ?? a.analysis })));
       const analyzed = response.results.filter(r => r.status === "analyzed" || r.status === "partial").length;
@@ -200,7 +274,7 @@ export function PulseMeApp() {
       setAnalysisNotice({ key: "nlpOutcome", values: { analyzed, cached, other: response.results.length - analyzed - cached } });
     } catch {
       if (epoch === searchEpoch.current) setAnalysisNotice({ key: "nlpUnavailable" });
-    } finally { setAnalyzing(false); }
+    } finally { setAnalyzing(false); heavyRequest.current = false; }
   };
 
   // Derive text from structured state so an existing notice follows locale changes.
@@ -218,8 +292,10 @@ export function PulseMeApp() {
 
   return (
     <>
-      <TopNav />
+      <TopNav workspace={Boolean(workspaceArticle)} onNavigate={navigate} />
       <main>
+        {workspaceArticle ? <ArticleWorkspace key={workspaceArticle.canonical_url} article={workspaceArticle} onBack={backToResults} onAnalyze={analyzeImage} onAnalyzeText={analyzeSelectedText} textBusy={analyzing} textReading={textReading} textReadFailed={textReadFailed} busy={Boolean(visionBusyKey) && visionBusyKey === workspaceArticle.visual?.image_key} disabled={Boolean(visionBusyKey) || analyzing || phase === "loading"} /> : null}
+        <div hidden={Boolean(workspaceArticle)}>
         <Hero />
         <SearchSection intent={intent} onIntentChange={(value) => { setIntent(value); setKeywordsDirty(false); }} keywords={keywords} related={related} matchMode={matchMode} onMatchModeChange={setMatchMode} expandQuery={expandQuery} onExpandQueryChange={setExpandQuery} lastWeek={lastWeek} onLastWeekChange={setLastWeek} onAddKeyword={addKeyword} onRemoveKeyword={(value) => { setKeywordsDirty(true); setKeywords((current) => current.filter((item) => item !== value)); }} onSuggest={() => { setKeywordsDirty(false); setKeywords(extractKeywords(intent)); }} onSubmit={runSearch} />
         <SourcesSection sources={sources} selected={selected} loading={sourcesLoading} error={sourcesError} onToggle={toggleSource} onSelectAll={() => setSelected(sources.filter((source) => source.enabled && source.configured).map((source) => source.source_type))} onClear={() => setSelected([])} onRetry={loadSources} />
@@ -229,9 +305,10 @@ export function PulseMeApp() {
           {articles.some(a => a.origin === "live") ? <button className="btn-primary mt-3" disabled={analyzing || Boolean(visionBusyKey) || phase === "loading"} onClick={analyzeLive}>{analyzing ? messages.nlpAnalyzing : messages.nlpAnalyze}</button> : null}
           {analysisNotice ? <p className="mt-2 text-sm" role="status">{formatMessage(messages[analysisNotice.key], analysisNotice.values ?? {})}</p> : null}
         </div> : null}
-        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} emptyTitle={summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure")) ? messages.memorySearchTitle : undefined} relatedQueries={summary?.queries_used.filter((q) => q !== summary.original_topic) ?? []} visionBusyKey={visionBusyKey} visionDisabled={Boolean(visionBusyKey) || analyzing || phase === "loading"} onAnalyzeImage={analyzeImage} />
+        <ExplorerSection phase={phase} articles={articles} query={lastQuery} keywords={lastKeywords} notice={notice} emptyTitle={summary?.source_results.some(s => s.source_type === "web_search" && s.errors.includes("memory_pressure")) ? messages.memorySearchTitle : undefined} relatedQueries={summary?.queries_used.filter((q) => q !== summary.original_topic) ?? []} visionBusyKey={visionBusyKey} visionDisabled={Boolean(visionBusyKey) || analyzing || phase === "loading"} onAnalyzeImage={analyzeImage} onOpenAnalysis={openWorkspace} />
         <InsightsSection articles={articles} />
         <RoadmapSection />
+        </div>
       </main>
       <Footer />
       <GuidedTour open={tourOpen} onClose={() => setTourOpen(false)} />

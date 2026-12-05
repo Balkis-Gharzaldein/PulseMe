@@ -1,7 +1,7 @@
 import type { FreshArticle } from "@/lib/api/types";
 import { sentimentReady, SENTIMENT_LABELS } from "./nlp";
 
-export const VISUAL_THEMES = ["celebration", "destruction", "conflict", "protest", "calm"] as const;
+export const VISUAL_THEMES = ["celebration", "destruction", "conflict", "protest", "calm", "disaster", "health_medicine", "professional_work", "agriculture", "education_research", "sports"] as const;
 export function visualReady(article: FreshArticle) {
   return ["analyzed", "cached"].includes(article.visual?.status ?? "");
 }

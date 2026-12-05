@@ -1,0 +1,139 @@
+{
+  "model_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+  "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive",
+  "prompt_version": "news-context-v2",
+  "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+  "prompts": {
+    "positive": [
+      "A news photograph of a joyful celebration or a sporting victory.",
+      "A hopeful photograph showing relief, recovery or people enjoying a happy event.",
+      "A photograph of a cheerful community gathering or a successful achievement.",
+      "A positive news image showing happiness and optimism."
+    ],
+    "neutral": [
+      "An informational news photograph without a strong emotional tone.",
+      "A routine photograph of work, research or a professional meeting.",
+      "A neutral portrait, interview or press photograph.",
+      "An ordinary factual image of daily activity or an object."
+    ],
+    "negative": [
+      "A distressing news photograph of destruction, loss or suffering.",
+      "A dangerous wildfire, flood or disaster threatening people and their surroundings.",
+      "A news photograph of angry, distressed demonstrators or violent unrest.",
+      "An upsetting image of grief, hardship, fear or damaged homes."
+    ],
+    "celebration": [
+      "A news photograph of a celebration, cheering or a victory.",
+      "People visibly celebrating a joyful public event."
+    ],
+    "destruction": [
+      "A photograph of ruined buildings, burned land or damaged homes.",
+      "Rubble and visible destruction after a disaster or conflict."
+    ],
+    "conflict": [
+      "A news photograph of armed conflict or fighting."
+    ],
+    "protest": [
+      "A photograph of demonstrators carrying signs at a public protest.",
+      "A close-up news photograph of angry protesters in a demonstration."
+    ],
+    "calm": [
+      "A photograph of a peaceful, quiet and calm scene."
+    ],
+    "photo": [
+      "A real news photograph of people, places or events."
+    ],
+    "graphic": [
+      "A digital illustration, infographic or computer screenshot."
+    ],
+    "product": [
+      "A product photograph or advertisement showing a device."
+    ],
+    "logo": [
+      "A company logo, brand mark or simple icon on a plain background."
+    ],
+    "placeholder": [
+      "A blank missing-image placeholder or website default image."
+    ],
+    "disaster": [
+      "A news photograph of a wildfire, flooding or a natural disaster.",
+      "Fire and smoke spreading across a landscape."
+    ],
+    "health_medicine": [
+      "A photograph in a medical, healthcare or laboratory setting.",
+      "Medical workers or researchers in a clinical work environment."
+    ],
+    "professional_work": [
+      "A photograph of people at work in a professional setting.",
+      "A workplace team in a laboratory, office or industrial facility."
+    ],
+    "agriculture": [
+      "A photograph of farming, crops, livestock or agricultural activity.",
+      "An agricultural or food-production environment."
+    ],
+    "education_research": [
+      "A photograph of teaching, scientific research or laboratory work.",
+      "People studying or working on an educational research activity."
+    ],
+    "sports": [
+      "A news photograph of sport, an athletic competition or a team victory."
+    ],
+    "scene_laboratory": [
+      "A photograph inside a scientific laboratory with research equipment.",
+      "A laboratory work environment with a team of researchers."
+    ],
+    "scene_healthcare": [
+      "A photograph inside a hospital or medical clinic.",
+      "A clinical healthcare work environment."
+    ],
+    "scene_workplace": [
+      "An office, professional meeting or work environment.",
+      "A team pictured in its workplace."
+    ],
+    "scene_gathering": [
+      "A crowd at a public gathering, demonstration or ceremony.",
+      "People gathered at a public event."
+    ],
+    "scene_nature": [
+      "A natural landscape or quiet outdoor environment."
+    ],
+    "scene_disaster": [
+      "An outdoor disaster scene with fire, flooding or damaged buildings."
+    ],
+    "scene_urban": [
+      "A street, town or city scene."
+    ],
+    "scene_sports": [
+      "A sports competition or sporting venue."
+    ],
+    "scene_agriculture": [
+      "A farm, cultivated field or agricultural facility."
+    ],
+    "scene_transport": [
+      "A transport scene involving roads, vehicles or travel."
+    ]
+  },
+  "parameters": {
+    "vision_precision": "fp32",
+    "vision_preprocessing": "center_crop",
+    "vision_face_strategy": "adaptive",
+    "vision_sentiment_margin": 0.015,
+    "vision_theme_threshold": 0.23,
+    "vision_theme_margin": 0.01,
+    "vision_scene_threshold": 0.23,
+    "vision_scene_margin": 0.015
+  },
+  "code_sha256": {
+    "backend/app/services/vision_spec.py": "e29d64abc7fbef3c00c77c91dafb51f2afa5bfd71c79632b1516b70bbe00af4b",
+    "backend/app/services/vision_engine.py": "a646ed91648d9101ccd1b0eb75f98f476ba6c7965aafa2550e214439b9788fd5",
+    "backend/app/services/vision_service.py": "be619f2f4d574b281117983288d99289cc839c0207ffeedbb147cc3cb8e9f059"
+  },
+  "frozen_at": "2026-12-04T13:26:07.974826+00:00",
+  "evaluation_images": 15,
+  "required_human_balance": {
+    "positive": 5,
+    "neutral": 5,
+    "negative": 5
+  },
+  "holdout_scored": false
+}

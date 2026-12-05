@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 import sys
+import time
 from datetime import timedelta
 from pathlib import Path
 
@@ -17,7 +18,14 @@ from app.schemas.vision import VisionResult
 from app.services.image_fetch import ImageFetchError, fetch_image
 from app.services.managed_nlp import stop_tree
 from app.services.resources import ResourceDeferred, get_resources
-from app.services.vision_spec import MODEL_DIR, SENTIMENTS, THEMES, model_version, vision_path
+from app.services.vision_spec import (
+    SCENES,
+    SENTIMENTS,
+    THEMES,
+    prompt_path,
+    version_for,
+    vision_path,
+)
 from app.utils.dates import ensure_utc, utcnow
 
 BACKEND = Path(__file__).resolve().parents[2]
@@ -32,14 +40,31 @@ def project_result(raw, settings):
     scores = result.get('similarities', {})
     if scores:
         ordered = sorted(SENTIMENTS, key=lambda label: scores[label], reverse=True)
+        result['sentiment_ranking'] = ordered
         result['sentiment'] = (ordered[0] if scores[ordered[0]]-scores[ordered[1]] >=
                                settings.vision_sentiment_margin else None)
         theme_scores = result.get('theme_scores', {})
+        baseline = result.get('image_type_scores', {}).get('photo', scores['neutral'])
         result['themes'] = [theme for theme in THEMES if theme_scores.get(theme, -1) >=
-            settings.vision_theme_threshold and theme_scores[theme]-scores['neutral'] >=
+            settings.vision_theme_threshold and theme_scores[theme]-baseline >=
             settings.vision_theme_margin]
+        scene_scores = result.get('scene_scores', {})
+        ranked_scenes = sorted((key for key in SCENES if key in scene_scores),
+                               key=scene_scores.__getitem__, reverse=True)
+        result['scene'] = None
+        if len(ranked_scenes) > 1:
+            first, second = ranked_scenes[:2]
+            if (scene_scores[first] >= settings.vision_scene_threshold
+                    and scene_scores[first]-scene_scores[second] >= settings.vision_scene_margin
+                    and result.get('image_type') == 'photo'):
+                result['scene'] = first
         if result.get('suitable') is not True:
             result['sentiment'], result['themes'] = None, []
+            result['scene'] = None
+    result['decision_policy'] = dict(sentiment_margin=settings.vision_sentiment_margin,
+        theme_threshold=settings.vision_theme_threshold, theme_margin=settings.vision_theme_margin,
+        theme_baseline='generic_photo', scene_threshold=settings.vision_scene_threshold,
+        scene_margin=settings.vision_scene_margin)
     result['thresholds_provisional'] = True
     return result
 
@@ -64,7 +89,7 @@ def reference_view(ref, settings, cache=None):
 
 
 async def attach_visual(session, articles, settings):
-    version = model_version(settings.vision_precision)
+    version = version_for(settings)
     output = []
     for article in articles:
         if not article.main_image_url:
@@ -81,8 +106,13 @@ async def attach_visual(session, articles, settings):
             session.add(ref)
         cache = (await session.get(VisionCache, fingerprint(ref.image_hash, version))
                  if ref.image_hash else None)
-        output.append(article.model_copy(update={'visual': VisionResult(
-            **reference_view(ref, settings, cache))}))
+        view = reference_view(ref, settings, cache)
+        if not cache and ref.image_hash and ref.validation.get('status') == 'valid':
+            previous = await session.scalar(select(VisionCache.cache_key).where(
+                VisionCache.image_hash == ref.image_hash).limit(1))
+            if previous:
+                view.update(status='stale', reason='vision_processing_updated')
+        output.append(article.model_copy(update={'visual': VisionResult(**view)}))
     await session.commit()
     return output
 
@@ -96,15 +126,18 @@ class VisionService:
         for dependency in ('PIL', 'onnxruntime', 'cv2'):
             if importlib.util.find_spec(dependency) is None:
                 return False, 'vision_dependencies_missing'
-        if not vision_path(self.settings.vision_precision).is_file() or not (
-                MODEL_DIR/'prompts.json').is_file():
+        if not vision_path(self.settings.vision_precision).is_file() or not prompt_path().is_file():
             return False, 'vision_models_missing'
         return True, None
 
     async def process(self, session, key, *, validate_only=False):
+        started = time.perf_counter()
         try:
             async with asyncio.timeout(55):
-                return await self._process(session, key, validate_only)
+                result = await self._process(session, key, validate_only)
+                return dict(result, metrics=dict(result.get('metrics', {}),
+                    request_seconds=time.perf_counter()-started,
+                    served_from_cache=result['status'] == 'cached'))
         except TimeoutError:
             return dict(status='deferred', image_key=key, reason='vision_timeout')
 
@@ -112,7 +145,7 @@ class VisionService:
         ref = await session.get(ArticleImage, key)
         if not ref:
             return dict(status='missing', image_key=key, reason='image_reference_missing')
-        version = model_version(self.settings.vision_precision)
+        version = version_for(self.settings)
         cache = (await session.get(VisionCache, fingerprint(ref.image_hash, version))
                  if ref.image_hash else None)
         fresh = ref.checked_at and ensure_utc(ref.checked_at) > utcnow()-timedelta(
@@ -160,7 +193,9 @@ class VisionService:
                         raw['status'] = 'cached'
                 else:
                     await session.commit()
-                    raw = await self.run_child(data, resources, validate_only)
+                raw = await self.run_child(data, resources, validate_only)
+                if raw.get('status') == 'analyzed' and 'analyzed_at' not in raw:
+                    raw = dict(raw, analyzed_at=utcnow().isoformat())
                 ref.image_hash = image_hash
                 ref.validation = dict(raw.get('validation', {}), content_type=mime,
                                       reason=None if raw.get('validation', {}).get(
@@ -209,6 +244,8 @@ class VisionService:
                 reserve_mb=self.settings.resource_reserve_mb,
                 max_pixels=self.settings.vision_max_pixels,
                 precision=self.settings.vision_precision, threads=self.settings.vision_threads,
+                preprocessing=self.settings.vision_preprocessing,
+                face_strategy=self.settings.vision_face_strategy,
                 validate_only=validate_only)
             body = json.dumps(request).encode()
             stdout, stderr = await asyncio.wait_for(process.communicate(body),

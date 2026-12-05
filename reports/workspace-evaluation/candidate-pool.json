@@ -1,0 +1,577 @@
+{
+  "celebration_candidates": [
+    {
+      "article_url": "https://www.youlyou.com/102960",
+      "image_url": "https://www.bing.com//th?id=ONUT.8UERPaSALj5mllRoF8iQyA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.youlyou.com",
+      "provenance": "search_thumbnail"
+    },
+    {
+      "article_url": "https://www.almesasports.com/1280840/%d9%85%d8%b5%d8%b7%d9%81%d9%89-%d8%b4%d9%88%d8%a8%d9%8a%d8%b1-%d9%8a%d8%b3%d8%aa%d8%b9%d9%8a%d8%af-%d8%b0%d9%83%d8%b1%d9%8a%d8%a7%d8%aa%d9%87-%d8%a8%d8%b4%d8%a3%d9%86-%d8%a7%d9%84%d8%a7%d9%86%d8%aa/",
+      "image_url": "https://www.bing.com//th?id=ONUT.ZmKCbnbdWT4AqLUOX8qz-g&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.almesasports.com",
+      "provenance": "search_thumbnail"
+    },
+    {
+      "article_url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA-%D9%85%D8%AB%D9%8A%D8%B1%D8%A9-%D8%B4%D8%A7%D9%83%D9%8A%D8%B1%D9%8A-%D9%88%D8%AA%D8%B4%D8%A7%D9%83%D8%A7-%D9%8A%D8%B4%D8%B9%D9%84%D8%A7%D9%86-%D8%A7%D8%AC%D9%88%D8%A7%D8%A1-%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84-2018/1160329",
+      "image_url": "https://www.bing.com//th?id=ONUT.1XK_LbkV-I7V7keY0Q9bWQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.kooora.com",
+      "provenance": "search_thumbnail"
+    },
+    {
+      "article_url": "https://www.masrawy.com/sports/sports-arab-international/details/2026/11/22/3082804/%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D9%85%D8%B5%D8%B1-%D9%8A%D9%87%D8%B2%D9%85-%D9%82%D8%B7%D8%B1-%D8%A8%D8%AB%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%81%D9%8A-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D9%86%D8%A7%D8%B4%D8%A6%D9%8A%D9%86",
+      "image_url": "https://www.bing.com//th?id=ONUT.bGol8Twg7q64LRqWDk5brA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.masrawy.com",
+      "provenance": "search_thumbnail"
+    },
+    {
+      "article_url": "https://www.el-ahly.com/Media/MediaFileFSVeds?MFID=137751&MAID=9610&FID=137746",
+      "image_url": "https://www.bing.com//th?id=ONUT.ivbK9VEdIXGLCGo_mWjV5w&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.el-ahly.com",
+      "provenance": "search_thumbnail"
+    }
+  ],
+  "routine_candidates": [
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cw23jr55lgjro?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/4bec/live/da509430-efe1-11f1-99a1-253766e7ad8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "اعتصامات لمؤيدي حزب الله في لبنان مع تصاعد المواجهة بين الحزب والحكومة"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/ckpqrypelpr9o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3386/live/8df87b60-efbf-11f1-a094-5fdc692f3e33.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "إيران تؤكد أن مضيق هرمز مغلق حتى استيفاء 7 شروط"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cwj05n38nqq0o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9f82/live/18b24860-efcc-11f1-99b6-a35a62fa4264.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "رقم قياسي جديد لعدد المليارديرات في العالم"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cjn50693z1ngo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/04fd/live/9be48a20-efd3-11f1-9d75-35c170d1740c.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "\"على ماكرون الترحيب بتدخل ترامب ضده في الانتخابات الفرنسية\" - مقال في الإندبندنت"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/c3y0x99xq8z2o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1595/live/1072a370-ef95-11f1-aaff-df8dfec6ed8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "الملك تشارلز وإدريس إلبا يجتمعان في فيلم وثائقي عن العمل الخيري"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/c30rk4qp954lo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a14e/live/f9984160-ef16-11f1-ac3d-8f9cc99cd63e.png",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "دمشق تنعى أربعة ضباط سوريين في السعودية والحوثيون يقولون إنهم قُتلوا بضربة صاروخية"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cn4xzl1x1x8o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9320/live/70870f50-b1d3-11ef-aff0-072ce821b6ab.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "عيد البربارة: من هي القديسة التي \"هربت مع بنات الحارة\"؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cx30g1vl8e04o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/412f/live/58e4c990-ef35-11f1-a793-e34931e6e386.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "الصين تسعى إلى تنظيم العلاقات بين البشر والروبوتات"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/c60qj47nv1ndo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/14fa/live/671f4810-eee9-11f1-99a1-253766e7ad8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "النرويج تطيح برئيس لجنة جائزة نوبل للسلام في خطوة نادرة"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/cwdd1gy72jrlo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f5ca/live/88206a90-ef1a-11f1-a094-5fdc692f3e33.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "وارن بافيت ترك مليارات الدولارات، فمن المستفيد من ثروته؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/c623jr0m0r28o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9e2e/live/fca91b20-ef27-11f1-9997-39ed46de714d.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "البطالة في تونس: النساء يدفعن الثمن الأكبر"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/cklyexg439lqo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b760/live/0bb2f910-ed93-11f1-a094-5fdc692f3e33.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "ما هي حكاية دولة الإمارات وكيف تأسست؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/c893rxx122k7o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7690/live/bf2b1420-ed64-11f1-99a1-253766e7ad8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "هل يشارك اليمين المتطرف في حكم إسبانيا؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/ckjre1812vzro?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d439/live/1583acf0-e9a6-11f1-99b6-a35a62fa4264.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "كيف أصبحت تركيا من أبرز مصنعي المسيرات في العالم؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/credqv7w67l5o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/93aa/live/4983b1f0-ea8a-11f1-a094-5fdc692f3e33.png",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "النحاس في بلا قيود: السعودية آمنة تماما."
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/cxvg2n7n9qmro?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/dc32/live/c9861090-e75c-11f1-99a1-253766e7ad8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "الذكاء الاصطناعي في مختبرات الإنجاب: أداة جديدة لرصد أندر الخلايا المنوية"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/watch/c6x280exy7vno?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ff62/live/db6c5510-e407-11f1-a094-5fdc692f3e33.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "هل تغيّرت نظرة الشباب إلى التملّك؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/media-49522519?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/15DE1/production/_111696598_arabic_16_9_updated.png",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "شاهد البث المباشر لتلفزيون بي بي سي"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cqm25ll1zy57o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/acfc/live/b5e3ece0-ecc2-11f1-b324-798a232d0975.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "كيف تغير وضع السوريين في تركيا، وما الذي قد يحدث بعد ذلك؟"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cj3vg3dxz6r2o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/56c4/live/551558a0-e96f-11f1-99a1-253766e7ad8b.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "بي بي سي تتحدث إلى سعوديين: \"لن أسمح لهم بأن يشعروني بعدم الأمان في بلدي\""
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cmp3veyr1y34o?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e97f/live/b1b8e340-e9c1-11f1-8d2a-f5d2aabc11cb.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "الحكومة العراقية تعلن الاتفاق مع إقليم كردستان على تسوية ثلاث قضايا خلافية وبقاء قضية عالقة"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/ck20571yeq3ro?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/238f/live/8a1bd310-eb01-11f1-9b6d-d3d14c8d94bf.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "\"رأيت الناس تحترق أمامي\".. شهادات عن \"جحيم الوراق\""
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261204-%D9%85%D9%84%D9%83-%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D8%A7-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%B9-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7-%D8%AD%D8%B6%D9%88%D8%B1-%D8%AF%D9%88%D9%84%D9%8A-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%86%D9%8A%D9%81%D9%8A%D9%84",
+      "image_url": "https://s.france24.com/media/display/7aeb1296-efef-11f1-b003-7347ce762d59/w:1024/p:16x9/AP26229386566311.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "ملك بلجيكا يزور لبنان وسط \"مساع أوروبية لضمان استمرار حضور دولي في جنوب البلاد\""
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D9%81%D9%8A-%D8%B9%D9%85%D9%82-%D8%A7%D9%84%D8%AD%D8%AF%D8%AB/20261204-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-60-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-%D9%86%D9%81%D8%B7%D9%8A%D8%A9-%D9%88%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF-%D9%85%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%8A%D9%87%D8%AF%D8%AF-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82",
+      "image_url": "https://s.france24.com/media/display/abc4332a-efef-11f1-baa6-39135063a4e7/w:1024/p:16x9/capture-72fa6fb4.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "العراق.. 60 مليار دولار خسائر نفطية وإغلاق الحدود مع إيران يهدد الأسواق"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%B5%D8%AF%D8%B1-%D8%AF%D8%B9%D9%85-%D9%84%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D9%88%D8%AA%D9%85%D9%87%D9%8A%D8%AF-%D9%84%D8%B9%D9%88%D8%AF%D8%A9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%B4%D9%87%D8%AF-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82",
+      "image_url": "https://s.france24.com/media/display/822f1742-efe4-11f1-87c0-6f4f4903fd92/w:1024/p:16x9/AR-20261204-130511-130910-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "رسائل الصدر: دعم للحكومة وتمهيد لعودة مرتقبة إلى المشهد السياسي في العراق"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%87%D8%B1%D9%8A%D8%A8-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D8%AC%D8%B3%D8%B3-%D8%AC%D9%84%D8%B3%D8%A9-%D8%B3%D8%A7%D8%AE%D9%86%D8%A9-%D9%84%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A-%D9%84%D9%80-%D8%A5%D9%86%D9%81%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%AE",
+      "image_url": "https://s.france24.com/media/display/9d2c89c4-efd7-11f1-a639-bb901a9e300d/w:1024/p:16x9/AR-20261204-080818-081001-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "من التهريب إلى التجسس.. جلسة ساخنة للرئيس التنفيذي لـ\"إنفيديا\" أمام مجلس الشيوخ"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%B1%D9%8A%D8%A8%D9%88%D8%B1%D8%AA%D8%A7%D8%AC/20261204-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D9%84%D9%8A%D8%A8%D9%8A%D8%A7%D8%AA-%D9%8A%D8%AA%D8%AD%D8%AF%D9%8A%D9%86-%D9%86%D9%82%D8%B5-%D8%A7%D9%84%D8%A5%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A7%D8%AA-%D9%88%D9%8A%D8%AD%D9%82%D9%82%D9%86-%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%A7%D8%AA-%D8%B1%D8%BA%D9%85-%D8%BA%D9%8A%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D8%B9%D9%85",
+      "image_url": "https://s.france24.com/media/display/87edbd66-efe2-11f1-be5a-7347ce762d59/w:1024/p:16x9/capture-ac7935b9.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "رياضيات ليبيات يتحدين نقص الإمكانيات ويحققن إنجازات رغم غياب الدعم"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261204-%D9%85%D9%86-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A5%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%81%D8%B1%D8%A7%D9%86%D8%B3-24-%D8%AA%D8%AA%D8%B9%D9%82%D8%A8-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%AA%D9%84%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D9%81%D8%BA%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%AF%D8%B9%D9%88%D9%85%D9%8A%D9%86-%D9%85%D9%86-%D8%B7%D9%87%D8%B1%D8%A7%D9%86",
+      "image_url": "https://s.france24.com/media/display/84498144-dea4-11f1-ad4b-3f371022a770/w:1024/p:16x9/fat-main-photo.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "من سوريا إلى إيران... فرانس24 تتعقب المقاتلين الأفغان المدعومين من طهران"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%87%D9%84-%D8%A8%D8%A7%D8%AA%D8%AA-%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81%D9%8A%D8%A9-%D9%85%D9%87%D8%AF%D8%AF%D8%A9-%D8%A8%D9%82%D8%AF%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
+      "image_url": "https://s.france24.com/media/display/619a1a14-efcf-11f1-a2c2-7347ce762d59/w:1024/p:16x9/AR-20261204-081051-081825-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "هل باتت الأنظمة المصرفية مهددة بقدرات الذكاء الاصطناعي الجديدة؟"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%85%D9%82%D8%AA%D8%AF%D9%89-%D8%A7%D9%84%D8%B5%D8%AF%D8%B1-%D9%8A%D8%AD%D8%B4%D8%AF-%D8%A3%D9%86%D8%B5%D8%A7%D8%B1%D9%87-%D9%81%D9%8A-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%AF%D8%B9%D9%85%D8%A7-%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%B5%D9%84%D8%A7%D8%AD-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82",
+      "image_url": "https://s.france24.com/media/display/dc67dd90-efd8-11f1-8a88-39135063a4e7/w:1024/p:16x9/AR-20261204-110830-111205-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "مقتدى الصدر يحشد أنصاره في بغداد دعما لإجراءات الإصلاح في العراق"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%B1%D9%8A%D8%A8%D9%88%D8%B1%D8%AA%D8%A7%D8%AC/20261204-%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A%D8%A7-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9-%D8%AA%D9%83%D8%B3%D8%B1-%D8%A7%D9%84%D8%B5%D9%85%D8%AA-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9",
+      "image_url": "https://s.france24.com/media/display/f68df140-efde-11f1-83f3-3d6b480227b1/w:1024/p:16x9/capture-f6e7b31e.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "إثيوبيا.. فوط صحية قابلة لإعادة الاستخدام لمواجهة الغلاء وكسر تابوهات الحيض"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%BA%D8%B6%D8%A8-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%A8%D9%8A%D9%86-%D8%AD%D9%82-%D8%A7%D9%84%D8%AA%D8%B8%D8%A7%D9%87%D8%B1-%D9%88%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D8%A7%D9%84%D8%A7%D9%86%D8%B2%D9%84%D8%A7%D9%82-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D9%88%D8%AA%D8%B1-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%83%D8%A7%D9%83",
+      "image_url": "https://s.france24.com/media/display/7d414aea-efd8-11f1-9e09-bb901a9e300d/w:1024/p:16x9/AR-20261204-110703-110828-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "\"يوم الغضب\" في لبنان.. بين حق التظاهر ومخاوف الانزلاق إلى التوتر والاحتكاك"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%B3%D9%81%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B1%D8%A8-%D8%A8%D9%83%D9%8A%D9%8A%D9%81-%D9%81%D9%8A-%D9%85%D8%B1%D9%85%D9%89-%D9%85%D9%88%D8%B3%D9%83%D9%88-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D8%AA%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A9",
+      "image_url": "https://s.france24.com/media/display/6eddbe98-efd8-11f1-8b0c-39135063a4e7/w:1024/p:16x9/AR-20261204-121241-121415-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "سفارات الغرب بكييف في مرمى موسكو.. رسائل بوتين تتجاوز الجبهة الأوكرانية"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%B5%D8%AF%D9%89-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%82/20261204-%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%AA%D8%B6%D8%BA%D8%B7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%84%D9%84%D8%A7%D9%86%D8%B3%D8%AD%D8%A7%D8%A8-%D9%85%D9%86-%D8%A3%D9%88%D8%A8%D9%83-%D9%86%D8%AD%D9%88-%D9%86%D8%B8%D8%A7%D9%85-%D9%86%D9%81%D8%B7%D9%8A-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D8%AC%D8%AF%D9%8A%D8%AF",
+      "image_url": "https://s.france24.com/media/display/3c174c9e-ef4d-11f1-b794-abf6b28f8633/w:1024/p:16x9/AR-20261203-182006-182840-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "تقارير: واشنطن تضغط على العراق للانسحاب من أوبك.. نحو نظام نفطي عالمي جديد؟"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%85%D8%AC%D8%AA%D9%85%D8%B9/20261204-20-%D8%B9%D8%A7%D9%85%D8%A7%D9%8B-%D8%B9%D9%84%D9%89-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D9%81%D8%B1%D8%A7%D9%86%D8%B3-24-%D9%85%D9%87%D8%A7%D8%AC%D8%B1-%D9%86%D9%8A%D9%88%D8%B2-%D9%85%D9%86%D8%B5%D8%A9-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9-%D8%B4%D8%A4%D9%88%D9%86-%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B5%D8%AF%D9%8A-%D9%84%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B6%D9%84%D9%84%D8%A9",
+      "image_url": "https://s.france24.com/media/display/3705a14c-eda4-11f1-905a-f9cf020caef6/w:1024/p:16x9/InfoMigrants-20-ans.png",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "20 عاما على تأسيس فرانس24: مهاجر نيوز.. منصة متخصصة في شؤون الهجرة والتصدي للأخبار المضللة"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA/20261204-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D9%8A-%D9%84%D9%84%D9%8A%D9%88%D9%86%D8%B3%D9%83%D9%88-%D9%81%D9%86-%D8%A7%D9%84%D8%B2%D9%84%D9%8A%D8%AC-%D9%85%D9%88%D8%B6%D9%88%D8%B9-%D8%AE%D9%84%D8%A7%D9%81-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1",
+      "image_url": "https://s.france24.com/media/display/2fc624d8-efca-11f1-aa3f-7347ce762d59/w:1024/p:16x9/WB310661-O-01-20261204.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "التراث غير المادي لليونسكو: \"فن الزليج.. موضوع خلاف جديد بين المغرب والجزائر\""
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/20261204-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D8%B3%D8%AA%D8%AF%D8%B9%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7-%D9%86%D8%B4%D8%B1-%D9%86%D8%B5-%D9%85%D8%B2%D9%8A%D9%81-%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9-%D8%A8%D9%88%D8%B1%D9%86%D8%A7%D9%85-%D9%85%D8%A7%D9%83%D8%B1%D9%88%D9%86",
+      "image_url": "https://s.france24.com/media/display/40d71fac-efbb-11f1-b3ff-6f4f4903fd92/w:1024/p:16x9/AP26054356286570.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "فرنسا تستدعي القائم بالأعمال الروسي احتجاجا على نشر \"نص مزيف\" لمكالمة بين ماكرون وبورنام"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%88%D9%8A%D8%A8/20261204-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D9%86%D8%A7%D8%B1-%D9%8A%D8%AF%D8%AE%D9%84-%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D8%A3%D8%BA%D9%86%D8%A7%D9%85",
+      "image_url": "https://s.france24.com/media/display/5b18eade-efcb-11f1-8a49-39135063a4e7/w:1024/p:16x9/capture-c6eaa0f0.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "العراق.. السونار يدخل أسواق الأغنام!"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a7%d8%ae%d8%aa%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%a8%d8%a7%d8%b1%d8%b2%d8%a9-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d9%86%d8%b3%d8%ae%d8%a9-%d8%a7%d9%84%d8%b5%d9%8a%d9%86%d9%8a%d8%a9-%d9%88%d8%a7%d9%84/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/Oppo-Find-X10-Pro-Max.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "اختلافات بارزة بين النسخة الصينية والأوروبية من Oppo Find X10 Pro Max"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d8%ad%d9%88%d8%a7%d8%b3%d9%8a%d8%a8-acer-swift-lite-14-%d8%a8%d9%88%d8%b2%d9%86-990-%d8%ac%d8%b1%d8%a7%d9%85-%d9%88%d8%a8%d8%b3%d8%b9%d8%b1-%d9%8a%d8%a8%d8%af%d8%a3/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/Swift-Lite-14.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "إطلاق حواسيب Acer Swift Lite 14 بوزن 990 جرام وبسعر يبدأ من 621 دولار"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%ac%d9%88%d8%ac%d9%84-%d8%aa%d8%a8%d8%af%d8%a3-%d8%b7%d8%b1%d8%ad-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-android-17-qpr3-beta-5-%d9%84%d9%87%d9%88%d8%a7%d8%aa%d9%81-pixel-%d9%85%d8%b9-%d8%a5%d8%b5%d9%84/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/android-17.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "جوجل تبدأ طرح تحديث Android 17 QPR3 Beta 5 لهواتف Pixel مع إصلاحات متنوعة"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%b3%d8%a7%d9%85%d8%b3%d9%88%d9%86%d8%ac-%d8%aa%d8%b7%d9%84%d9%82-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-one-ui-9-5-beta-2-%d9%84%d8%b3%d9%84%d8%b3%d9%84%d8%a9-galaxy-s26-%d9%85%d8%b9-%d8%a5%d8%b5%d9%84/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/11/one-ui-95-2.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "سامسونج تطلق تحديث One UI 9.5 Beta 2 لسلسلة Galaxy S26 مع إصلاحات شاملة"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d9%87%d9%88%d8%a7%d9%88%d9%8a-%d9%86%d9%88%d9%81%d8%a7-17-%d8%b3%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d9%83%d8%a7%d9%85%d9%8a%d8%b1%d8%a7-%d8%a7%d9%84%d9%85/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/huawei-nova-17.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "هواوي نوفا 17 ستواصل تقنيات الكاميرا المزدوجة متعددة الأطياف مع مستشعر 200MP جديد"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d9%87%d9%88%d8%a7%d9%88%d9%8a-%d8%aa%d9%8f%d8%b4%d9%88%d9%82-%d9%84%d9%87%d8%a7%d8%aa%d9%81-pura-x-max-%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d9%8b%d8%a7-%d9%85%d8%b9-%d9%83%d8%a7%d9%85%d9%8a%d8%b1%d8%a7/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/huawei-pura-x-max.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "هواوي تُشوق لهاتف Pura X Max عالميًا مع كاميرا تليفوتو 10x وتقنيات تصوير متقدمة"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/deepseek-%d8%aa%d8%aa%d9%8a%d8%ad-%d8%aa%d8%b4%d8%ba%d9%8a%d9%84-%d9%86%d9%85%d8%a7%d8%b0%d8%ac%d9%87%d8%a7-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-%d8%b9%d9%84%d9%89-%d8%b4%d8%b1%d8%a7%d8%a6%d8%ad-huawe/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/deepseek.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "DeepSeek تتيح تشغيل نماذجها الذكية على شرائح Huawei Ascend عبر كود مفتوح المصدر"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%b3%d8%a7%d9%85%d8%b3%d9%88%d9%86%d8%ac-%d8%aa%d8%a8%d8%af%d8%a3-%d8%a8%d8%b7%d8%b1%d8%ad-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-one-ui-9-0-%d9%84%d9%87%d9%88%d8%a7%d8%aa%d9%81-galaxy-m34-%d9%88f34/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/galaxy-m34.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "سامسونج تبدأ بطرح تحديث One UI 9.0 لهواتف Galaxy M34 وF34"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/iphone-duo-%d9%8a%d9%82%d9%84%d8%b5-%d8%a7%d9%84%d9%81%d8%a7%d8%b1%d9%82-%d8%a8%d9%82%d9%88%d8%a9-%d9%88%d9%8a%d9%84%d8%aa%d8%ad%d9%82-%d8%a8%d9%80-galaxy-z-fold-8-%d9%81%d9%8a-%d8%b3%d8%a8%d8%a7/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/iphone-duo.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "iPhone Duo يقلص الفارق بقوة ويلتحق بـ Galaxy Z Fold 8 في سباق المبيعات"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-honor-power-3-%d9%8a%d9%82%d8%aa%d8%b1%d8%a8-%d9%85%d9%86-%d8%a7%d9%84%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d9%85%d8%b9-%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a9-%d8%b9%d9%85/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/Honow-Power-3.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "تسريب: Honor Power 3 يقترب من الإطلاق مع بطارية عملاقة بسعة 14000mAh"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a7%d9%84%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%b1-%d9%88%d8%a7%d8%b1%d9%86-%d8%a8%d8%a7%d9%81%d9%8a/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/warren-buffet.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "الملياردير الأمريكي الشهير وارن بافيت يرحل عن عمر 96 عاماً بعد مسيرة استثنائية في عالم الاستثمار"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/01/%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d8%a7%d8%b9%d8%aa%d9%85%d8%a7%d8%af-%d8%aa%d9%83%d8%b4%d9%81-%d8%b3%d8%b1%d8%b9%d8%a9-%d8%a7%d9%84%d8%b4%d8%ad%d9%86-%d9%81%d9%8a-%d9%87%d8%a7%d8%aa%d9%81-samsung-galax/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/galaxy-a18.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "شهادة اعتماد تكشف سرعة الشحن في هاتف Samsung Galaxy A18 5G القادم"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/01/%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%af%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d8%ba%d9%8a%d8%b1%d8%a9-%d8%aa%d8%b9%d9%88%d8%af-%d9%84%d9%87%d9%88%d8%a7%d8%aa%d9%81-honor-%d9%85%d8%b9/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/variable-aperture.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "تقنية العدسة المتغيرة تعود لهواتف Honor مع إطلاق Magic V7 وسلسلة Magic10"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/01/%d9%87%d8%a7%d8%aa%d9%81-vivo-x500-e-%d9%8a%d8%b8%d9%87%d8%b1-%d8%a8%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5%d9%81%d8%a7%d8%aa-%d8%a7%d9%84%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d8%b5/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/vivo-x500-e.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "هاتف Vivo X500 E يظهر بالمواصفات الكاملة والتصميم والتفاصيل"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/01/%d9%85%d9%88%d8%a7%d8%b5%d9%81%d8%a7%d8%aa-%d9%88%d8%b3%d8%b9%d8%b1-iqoo-16s-%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d9%85%d8%b1%d8%aa%d9%82%d8%a8-%d9%81%d9%8a-%d8%a7%d9%84%d9%87%d9%86%d8%af-%d8%a8%d8%a7/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/iqoo-16s.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "مواصفات وسعر iQOO 16s: إطلاق مرتقب في الهند بالتزامن مع iQOO 16"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/nubia-s3-specs-price-launch",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b11c794d6fd2.171fa99d-0e3f-4b19-a0f5-d4577b4a38b9.pngmain6b11c794e4015.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "إطلاق هاتف nubia S3 الاقتصادي بمزايا لمتابعة الأطفال وتنبيهات للاحتيال"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/gemini-offline-chats-skills-bubbles",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b11c121e4e59.nfki5uvco2vhppsaitcswa.jpgmain6b11c1220663a.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "تطبيق Gemini قد يعرض المحادثات دون إنترنت والردود في فقاعات عائمة"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/tech-giants-postquantum-encryption-transition",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b11bc2a9de01.06d860f4-c428-4d29-b72c-28861f6a6622.pngmain6b11bc2aab279.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "وكالات أمنية وشركات تقنية تدعو لاعتماد تشفير مقاوم للحوسبة الكمية"
+    },
+    {
+      "article_url": "https://arabhardware.net/reviews/geekom-a5-2027-review",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b117ea15a707.copy-of-dsc02431.jpgmain6b117ea16bf44.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "\"Mini PC\" بمواصفات واعدة.. مراجعة GEEKOM A5 2027"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/amazon-ergo-open-weight-coding-model",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b11347155896.6024e9e0-b40f-43be-a000-7403827100c4.jpgmain6b1134715dd50.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "Amazon Ergo نموذج مفتوح الأوزان للبرمجة بسعر يبدأ من دولار واحد"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/gpt-6-2-astra-zero-energy-cyber-test",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b112ab8a41d9.c21e9da5-e165-47bc-9bc1-540b99b80992.pngmain6b112ab8b3655.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "نموذج GPT-6.2 Astra يخترق شبكة محاكاة محصنة في اختبار أمني"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/amazon-ec2-p7-nvidia-rubin-availability",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b11269cf0053.nvidia-p7-rubin-thumbnail72f1ad88956729911e09029a10cf7e4ddcbd46c1.jpegmain6b11269d44564.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "خوادم Amazon EC2 P7 بمعالجات NVIDIA Rubin متاحة الآن"
+    },
+    {
+      "article_url": "https://arabhardware.net/articles/how-to-choose-the-right-storage",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b10cebf49e3f.dsc0801jpg.jpgmain6b10cebf55d94.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "كيف تختار وحدة التخزين المناسبة للألعاب والتصوير والاستخدام اليومي؟"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/vivo-v80fe-camera-battery-launch",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b1050b79cac6.051cbf0c-1575-48df-9561-1e4696f46ec9.jpgmain6b1050b7ad5cf.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "إطلاق هاتف vivo V80 FE بكاميرات ZEISS وبطارية 7000 مللي أمبير"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/dawn-of-war-iv-commander-early-access",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b1042e408c93.warhammer-40-000-dawn-of-war-iv-pc-steam-wallpaper-2.jpgmain6b1042e421420.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "Dawn of War IV متاحة مبكرًا.. والنسخة القياسية في 3 ديسمبر"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/android-17-december-update-rollout",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b103de8da492.header-a17-dec-26-v8width-2200format-main6b103de8f3317.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "تحديث Android 17 لشهر ديسمبر يبدأ الوصول لبعض الأجهزة بهذه المزايا"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/subnautica-2-tar-trek-update",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b1029651271c.su1.jpgmain6b10296520b1a.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "لعبة Subnautica 2 تحصل على أول تحديث محتوى رئيسي بعنوان Tar Trek"
+    },
+    {
+      "article_url": "https://arabhardware.net/reviews/rayman-legends-retold-review",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b0e83a751429.r1.jpgmain6b0e83a765ae2.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "مراجعة لعبة Rayman Legends Retold| رايمان يعود من جديد"
+    },
+    {
+      "article_url": "https://arabhardware.net/articles/sonic-racing-crossworlds-arabic-localization",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b0ff78321e91.s.jpgmain6b0ff783321aa.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "لعبة Sonic Racing: CrossWorlds تحصل على تعريب مميز | إليك تجربتنا"
+    },
+    {
+      "article_url": "https://arabhardware.net/news/vivo-x500e-specifications-design-revealed",
+      "image_url": "https://arabhardware.net/storage/uploads/2026-12/6b0efe1e64dcf.e3a43044-7b04-417d-8764-65393fcecf01.pngmain6b0efe1e8d51e.webp",
+      "publisher": "ArabHardware",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "ظهور هاتف vivo X500 E رسميًا ببطارية 7200 مللي أمبير وكاميرا تقريب"
+    }
+  ],
+  "disaster_candidates": [
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cwe85nxlmymko?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c064/live/07ce3840-eda8-11f1-8bcf-db2bf2d90500.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "الخط الأصفر في غزة: هل تحول خط الانسحاب المؤقت إلى حاجز طويل الأمد داخل القطاع؟"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D9%83%D8%B1%D9%87%D9%88%D9%86-%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%D9%86%D8%A7-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A",
+      "image_url": "https://s.france24.com/media/display/992fdeee-efea-11f1-8add-bb901a9e300d/w:1024/p:16x9/miniature-Trappes.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "فرنسا: \"لماذا تكرهون اختلافنا؟\"... تكريم وطني لضحايا هجوم تراب العنصري"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/20261204-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%85%D8%B5%D8%B1%D8%B9-%D8%AE%D9%85%D8%B3%D8%A9-%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86-%D9%81%D9%8A-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A8%D9%85%D8%B1%D9%83%D8%B2-%D9%84%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9",
+      "image_url": "https://s.france24.com/media/display/fb0070c4-efeb-11f1-8aef-3d6b480227b1/w:1024/p:16x9/2026-12-04T115350Z-1334765774-RC2Z0PAZDX0C-RTRMADP-3-RUSSIA-NUCLEAR.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "روسيا: مصرع خمسة موظفين في حريق بمركز للأبحاث النووية"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D9%82%D9%8A%D9%85-%D9%85%D8%B1%D8%A7%D8%B3%D9%85-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D8%B9%D9%88%D8%AF%D8%A9-%D8%B9%D9%84%D9%89-%D9%88%D9%82%D8%A7%D8%A6%D8%B9-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85",
+      "image_url": "https://s.france24.com/media/display/aafa2c68-efce-11f1-927b-bb901a9e300d/w:1024/p:16x9/AR-20261204-100156-100325-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "فرنسا تقيم مراسم تكريم وطني لضحايا هجوم تراب العنصري.. عودة على وقائع الهجوم"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%A3%D9%87%D8%A7%D9%84%D9%8A-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%8A%D8%B1%D9%81%D8%B6%D9%88%D9%86-%D8%AD%D8%B6%D9%88%D8%B1-%D9%85%D9%85%D8%AB%D9%84%D9%8A%D9%86-%D8%B9%D9%86-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%B1%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D9%83%D8%B1%D9%8A%D9%85",
+      "image_url": "https://s.france24.com/media/display/102fdc18-efcf-11f1-93c4-3d6b480227b1/w:1024/p:16x9/AR-20261204-110201-110613-CS-01.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "أهالي ضحايا هجوم تراب العنصري يرفضون حضور ممثلين عن حزب التجمع الوطني مراسم التكريم"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%B1%D8%A6%D9%8A%D8%B3-%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%8A%D9%82%D9%84%D8%AF-%D9%88%D8%B3%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%84%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%84%D8%B6%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-%D8%AA%D8%B1%D8%A7%D8%A8",
+      "image_url": "https://s.france24.com/media/display/3224595c-efcf-11f1-9c6b-3d6b480227b1/w:1024/p:16x9/AR-20261204-104115-104924-CS-01.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "رئيس وزراء فرنسا يقلد وسام الذهب للشباب والرياضة لضحية الهجوم العنصري في تراب"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%84%D9%88%D9%83%D9%88%D8%B1%D9%86%D9%88-%D9%81%D9%8A-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%AD%D8%A8%D9%91-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%8A%D9%81%D8%B1%D8%B6-%D8%B9%D9%84%D9%8A%D9%86%D8%A7-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%A9",
+      "image_url": "https://s.france24.com/media/display/5f03178c-efd0-11f1-b50c-7347ce762d59/w:1024/p:16x9/AR-20261204-102705-104116-CS-01.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "لوكورنو في تكريم ضحايا هجوم تراب: حبّ فرنسا يفرض علينا مواجهة العنصرية القاتلة\""
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%83%D9%84%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D8%AF%D8%A9-%D8%B6%D8%AD%D9%8A%D8%A9-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6-%D9%85%D9%84%D9%83-%D9%84%D9%84%D8%AC%D9%85%D9%8A%D8%B9-%D9%88%D8%A3%D9%86-%D8%AA%D9%83%D9%88%D9%86-%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A7-%D9%84%D8%A7-%D9%8A%D8%B9%D9%86%D9%8A-%D8%A3%D9%86-%D8%AA%D9%83%D9%88%D9%86-%D8%A3%D8%A8%D9%8A%D8%B6-%D8%A7%D9%84%D9%84%D9%88%D9%86",
+      "image_url": "https://s.france24.com/media/display/e72d11be-efce-11f1-bab8-6f4f4903fd92/w:1024/p:16x9/AR-20261204-101451-102623-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "كلمة والدة ضحية هجوم تراب: الأرض ملك للجميع وأن تكون فرنسيا لا يعني أن تكون أبيض البشرة"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%85%D9%86-%D9%85%D8%B1%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%81-%D8%A8%D9%85%D8%AC%D9%85%D9%91%D8%B9-%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84%D9%8A%D8%AF-%D8%A8%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3",
+      "image_url": "https://s.france24.com/media/display/878b039c-efce-11f1-b325-6f4f4903fd92/w:1024/p:16x9/AR-20261204-100752-101434-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "من مراسم التكريم الوطني لضحايا هجوم تراب العنصري في ساحة الشرف بمجمّع \"الأنفاليد\" بباريس"
+    }
+  ]
+}

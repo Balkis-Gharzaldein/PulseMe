@@ -9,7 +9,13 @@ import pytest
 from sqlalchemy import func, select
 
 from app.database.connection import get_session
-from app.database.models import AnalysisCache, Article, ArticleEntity, ArticleSentiment
+from app.database.models import (
+    AnalysisCache,
+    Article,
+    ArticleAnalysis,
+    ArticleEntity,
+    ArticleSentiment,
+)
 from app.database.repository import ArticleRepository
 from app.main import create_app
 from app.schemas.analysis import AnalysisItem
@@ -221,3 +227,97 @@ async def test_skipped_archive_stays_skipped_after_attachment(session, session_f
     result, = await attach_analysis(session, [ArticleOut.model_validate(article)], w.engine.version)
     assert result.analysis.status == 'skipped'
     assert result.analysis.reason == 'insufficient_text'
+
+
+@pytest.mark.asyncio
+async def test_selected_archive_read_analyze_reuse_and_snapshot(session, settings):
+    from app.services.analysis_service import analyze_article, read_article_analysis
+
+    article = await ArticleRepository(session).add(make_article(content=TEXT))
+    w = worker(settings)
+    pending = await read_article_analysis(session, article, w.engine.version)
+    assert pending['status'] == 'pending' and w.engine.calls == 0
+    first = await analyze_article(session, article, w)
+    assert first['status'] == 'analyzed' and w.engine.calls == 1
+    saved = await session.get(ArticleAnalysis, article.id)
+    original = dict(saved.result)
+    read = await read_article_analysis(session, article, w.engine.version)
+    assert read['input_snapshot'] == saved.text_snapshot
+    assert read['stored_result'] == original
+    assert read['entities'] == original['entities']
+    # Durable article results remain usable after the short-lived cache has expired.
+    cache = await session.scalar(select(AnalysisCache))
+    cache.expires_at = utcnow() - timedelta(seconds=1)
+    await session.commit()
+    again = await analyze_article(session, article, w)
+    assert again['result_source'] == 'archive' and w.engine.calls == 1
+    assert saved.result == original
+    article.content += ' نص جديد'
+    await session.commit()
+    stale = await read_article_analysis(session, article, w.engine.version)
+    assert stale['status'] == 'stale' and stale['sentiment'] is None
+    assert stale['stored_result'] == original and w.engine.calls == 1
+    refreshed = await analyze_article(session, article, w)
+    assert refreshed['status'] == 'analyzed' and w.engine.calls == 2
+    assert refreshed['input_snapshot'].endswith(' نص جديد')
+
+
+@pytest.mark.asyncio
+async def test_selected_live_read_never_infers_or_inserts(session, settings):
+    from app.services.analysis_service import read_live_analysis
+
+    w = worker(settings)
+    pending = await read_live_analysis(session, item(), w.engine.version)
+    assert pending['status'] == 'pending' and w.engine.calls == 0
+    await w.analyze(session, [item('other-key')])
+    cached = await read_live_analysis(session, item(), w.engine.version)
+    assert cached['status'] == 'cached' and cached['key'] == 'x'
+    assert cached['input_snapshot'].endswith(TEXT.strip())
+    assert w.engine.calls == 1
+    assert await session.scalar(select(func.count()).select_from(Article)) == 0
+
+
+@pytest.mark.asyncio
+async def test_selected_api_read_and_explicit_action(session_factory, session, settings):
+    article = await ArticleRepository(session).add(make_article(content=TEXT))
+    app = create_app(settings)
+    app.state.analysis_worker = worker(settings)
+
+    async def sessions():
+        async with session_factory() as s:
+            yield s
+
+    app.dependency_overrides[get_session] = sessions
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app),
+                                 base_url='http://test') as client:
+        path = f'/api/v1/analysis/article/{article.id}'
+        assert (await client.get(path)).json()['status'] == 'pending'
+        assert (await client.post('/api/v1/analysis/live/read', json=item().model_dump()
+                                  )).json()['status'] == 'pending'
+        assert app.state.analysis_worker.engine.calls == 0
+        assert (await client.post(path)).json()['status'] == 'analyzed'
+        read = (await client.get(path)).json()
+        assert read['status'] == 'success' and read['input_snapshot']
+        assert read['stored_result']['sentiment']['scores']['neutral'] == .8
+        assert (await client.post(path)).json()['result_source'] == 'archive'
+        assert app.state.analysis_worker.engine.calls == 1
+        assert (await client.get('/api/v1/analysis/article/999999')).status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_selected_archive_cache_hit_does_not_warm_unloaded_model(session, settings):
+    from app.services.analysis_service import analyze_article, input_for
+
+    article = await ArticleRepository(session).add(make_article(content=TEXT))
+    w = worker(settings)
+    await w.analyze(session, [input_for(article)])
+    w.engine.status = 'unavailable'
+
+    async def unexpected_warm():
+        pytest.fail('A cache hit must not warm models')
+
+    w.warm = unexpected_warm
+    result = await analyze_article(session, article, w)
+    assert result['status'] == 'cached' and result['result_source'] == 'cache'
+    assert w.engine.calls == 1
+    assert article.analysis_status == 'success'

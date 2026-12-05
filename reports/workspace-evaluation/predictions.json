@@ -1,0 +1,1814 @@
+[
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1200,
+      "height": 675,
+      "format": "WEBP",
+      "bytes": 53466,
+      "flags": [],
+      "entropy": 6.759
+    },
+    "similarities": {
+      "positive": 0.16136464476585388,
+      "neutral": 0.19306829571723938,
+      "negative": 0.16239002346992493
+    },
+    "theme_scores": {
+      "celebration": 0.14769864082336426,
+      "destruction": 0.15985552966594696,
+      "conflict": 0.1540529578924179,
+      "protest": 0.1307172328233719,
+      "calm": 0.17332187294960022,
+      "disaster": 0.1449889987707138,
+      "health_medicine": 0.18210838735103607,
+      "professional_work": 0.2016361951828003,
+      "agriculture": 0.18432928621768951,
+      "education_research": 0.18485231697559357,
+      "sports": 0.15980678796768188
+    },
+    "image_type": "product",
+    "image_type_scores": {
+      "photo": 0.1671537160873413,
+      "graphic": 0.25342971086502075,
+      "product": 0.27086180448532104,
+      "logo": 0.19748690724372864,
+      "placeholder": 0.2236429750919342
+    },
+    "suitable": true,
+    "scene_scores": {
+      "scene_laboratory": 0.1823563575744629,
+      "scene_healthcare": 0.179881751537323,
+      "scene_workplace": 0.21893055737018585,
+      "scene_gathering": 0.15189063549041748,
+      "scene_nature": 0.20209738612174988,
+      "scene_disaster": 0.15923549234867096,
+      "scene_urban": 0.17019282281398773,
+      "scene_sports": 0.17906531691551208,
+      "scene_agriculture": 0.17706240713596344,
+      "scene_transport": 0.16546699404716492
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1200,
+        675
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285712,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 0,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": []
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.2718753000081051,
+      "preprocessing_seconds": 0.010788699990371242,
+      "inference_seconds": 0.07682099999510683,
+      "face_seconds": 0.9117966000048909
+    },
+    "metrics": {
+      "total_seconds": 3.698364899988519,
+      "peak_rss_mib": 472.46484375,
+      "private_mib": 74.92578125
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "negative",
+      "positive"
+    ],
+    "sentiment": "neutral",
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "01",
+    "image_sha256": "8f8f0b5e8732056bef69b3b5747efb516b7da6198c0981713d333df447018d04",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 58660,
+      "flags": [],
+      "entropy": 7.492
+    },
+    "similarities": {
+      "positive": 0.221571147441864,
+      "neutral": 0.1938185691833496,
+      "negative": 0.21141082048416138
+    },
+    "theme_scores": {
+      "celebration": 0.225795179605484,
+      "destruction": 0.16516117751598358,
+      "conflict": 0.20132054388523102,
+      "protest": 0.2704015076160431,
+      "calm": 0.1657220423221588,
+      "disaster": 0.12788015604019165,
+      "health_medicine": 0.1688438504934311,
+      "professional_work": 0.1861853301525116,
+      "agriculture": 0.17975789308547974,
+      "education_research": 0.1832810640335083,
+      "sports": 0.17866814136505127
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.22306059300899506,
+      "graphic": 0.1511722058057785,
+      "product": 0.15777160227298737,
+      "logo": 0.13567931950092316,
+      "placeholder": 0.2132599800825119
+    },
+    "suitable": true,
+    "scene_scores": {
+      "scene_laboratory": 0.15791919827461243,
+      "scene_healthcare": 0.15361176431179047,
+      "scene_workplace": 0.18530818819999695,
+      "scene_gathering": 0.25962579250335693,
+      "scene_nature": 0.1761445254087448,
+      "scene_disaster": 0.17435623705387115,
+      "scene_urban": 0.1924360692501068,
+      "scene_sports": 0.1887250542640686,
+      "scene_agriculture": 0.17550216615200043,
+      "scene_transport": 0.19559353590011597
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1024,
+        576
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285715,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 1,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": [
+        [
+          256,
+          142,
+          26,
+          26
+        ]
+      ]
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.1260333999816794,
+      "preprocessing_seconds": 0.006040400010533631,
+      "inference_seconds": 0.06608009999035858,
+      "face_seconds": 0.7504427999956533
+    },
+    "metrics": {
+      "total_seconds": 2.524001399986446,
+      "peak_rss_mib": 469.671875,
+      "private_mib": 70.24609375
+    },
+    "sentiment_ranking": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "sentiment": null,
+    "themes": [
+      "protest"
+    ],
+    "scene": "scene_gathering",
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "03",
+    "image_sha256": "470d0c8812214fac97adc5690080f3b2d92eda1a26bca38d1e168c812c21f134",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1200,
+      "height": 675,
+      "format": "WEBP",
+      "bytes": 23002,
+      "flags": [],
+      "entropy": 7.586
+    },
+    "similarities": {
+      "positive": 0.1596674919128418,
+      "neutral": 0.1865111142396927,
+      "negative": 0.15238012373447418
+    },
+    "theme_scores": {
+      "celebration": 0.15200018882751465,
+      "destruction": 0.1307932436466217,
+      "conflict": 0.13835148513317108,
+      "protest": 0.1292281597852707,
+      "calm": 0.1627635806798935,
+      "disaster": 0.12635326385498047,
+      "health_medicine": 0.1788780689239502,
+      "professional_work": 0.19057561457157135,
+      "agriculture": 0.16975203156471252,
+      "education_research": 0.14076562225818634,
+      "sports": 0.1458720862865448
+    },
+    "image_type": "product",
+    "image_type_scores": {
+      "photo": 0.169375479221344,
+      "graphic": 0.21970826387405396,
+      "product": 0.2659364640712738,
+      "logo": 0.18469610810279846,
+      "placeholder": 0.21356377005577087
+    },
+    "suitable": true,
+    "scene_scores": {
+      "scene_laboratory": 0.16925041377544403,
+      "scene_healthcare": 0.17059651017189026,
+      "scene_workplace": 0.19528938829898834,
+      "scene_gathering": 0.16673344373703003,
+      "scene_nature": 0.20271043479442596,
+      "scene_disaster": 0.12939652800559998,
+      "scene_urban": 0.17063267529010773,
+      "scene_sports": 0.18067628145217896,
+      "scene_agriculture": 0.1737939715385437,
+      "scene_transport": 0.17723119258880615
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1200,
+        675
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285712,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 0,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": []
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.1151908000174444,
+      "preprocessing_seconds": 0.007616099988808855,
+      "inference_seconds": 0.06530420001945458,
+      "face_seconds": 0.6272681999835186
+    },
+    "metrics": {
+      "total_seconds": 2.4856800000125077,
+      "peak_rss_mib": 472.234375,
+      "private_mib": 72.5546875
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "positive",
+      "negative"
+    ],
+    "sentiment": "neutral",
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "04",
+    "image_sha256": "3b3498f6eef58f74034032179b0df41313b9e71b6fcd1179142588fb09a8c82c",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 234,
+      "height": 132,
+      "format": "JPEG",
+      "bytes": 15238,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.682
+    },
+    "similarities": {
+      "positive": 0.23021650314331055,
+      "neutral": 0.19027194380760193,
+      "negative": 0.19445674121379852
+    },
+    "theme_scores": {
+      "celebration": 0.22587950527668,
+      "destruction": 0.14982151985168457,
+      "conflict": 0.20389366149902344,
+      "protest": 0.1764383614063263,
+      "calm": 0.14890676736831665,
+      "disaster": 0.14381442964076996,
+      "health_medicine": 0.1809297800064087,
+      "professional_work": 0.17508208751678467,
+      "agriculture": 0.1537749469280243,
+      "education_research": 0.1589759737253189,
+      "sports": 0.24239987134933472
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.1755591630935669,
+      "graphic": 0.15017881989479065,
+      "product": 0.16202537715435028,
+      "logo": 0.12424737215042114,
+      "placeholder": 0.1898120492696762
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.14151079952716827,
+      "scene_healthcare": 0.16918058693408966,
+      "scene_workplace": 0.18723802268505096,
+      "scene_gathering": 0.16010034084320068,
+      "scene_nature": 0.15366697311401367,
+      "scene_disaster": 0.14904175698757172,
+      "scene_urban": 0.14996737241744995,
+      "scene_sports": 0.20529547333717346,
+      "scene_agriculture": 0.1607406735420227,
+      "scene_transport": 0.1289445012807846
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        234,
+        132
+      ],
+      "resized_size": [
+        397,
+        224
+      ],
+      "source_region": [
+        0.21657509157509158,
+        0.0,
+        0.7806776556776557,
+        1.0
+      ],
+      "retained_fraction": 0.5641025641025641,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        361
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 2,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [
+        {
+          "x": 0.471875,
+          "y": 0.3296398891966759,
+          "width": 0.1390625,
+          "height": 0.24653739612188366
+        }
+      ],
+      "raw_boxes": [
+        [
+          302,
+          119,
+          89,
+          89
+        ],
+        [
+          532,
+          134,
+          81,
+          81
+        ]
+      ]
+    },
+    "face_count": 1,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.0734523000137415,
+      "preprocessing_seconds": 0.0030189999961294234,
+      "inference_seconds": 0.0749573000066448,
+      "face_seconds": 0.7136959999916144
+    },
+    "metrics": {
+      "total_seconds": 2.417347400012659,
+      "peak_rss_mib": 458.296875,
+      "private_mib": 71.171875
+    },
+    "sentiment_ranking": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "07",
+    "image_sha256": "d4aa87f972b21864c2da5a5d5bbd9d8bbe63f289d48fbc67b8326f820a241546",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 63672,
+      "flags": [],
+      "entropy": 7.241
+    },
+    "similarities": {
+      "positive": 0.17703208327293396,
+      "neutral": 0.2086564004421234,
+      "negative": 0.19179940223693848
+    },
+    "theme_scores": {
+      "celebration": 0.1765880137681961,
+      "destruction": 0.1490418165922165,
+      "conflict": 0.17791563272476196,
+      "protest": 0.17826776206493378,
+      "calm": 0.12246863543987274,
+      "disaster": 0.14791744947433472,
+      "health_medicine": 0.1847042292356491,
+      "professional_work": 0.16698895394802094,
+      "agriculture": 0.15546700358390808,
+      "education_research": 0.17347076535224915,
+      "sports": 0.1671874225139618
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.19609642028808594,
+      "graphic": 0.17084857821464539,
+      "product": 0.1540873646736145,
+      "logo": 0.17621667683124542,
+      "placeholder": 0.21733294427394867
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.16237647831439972,
+      "scene_healthcare": 0.17832288146018982,
+      "scene_workplace": 0.17311325669288635,
+      "scene_gathering": 0.18258386850357056,
+      "scene_nature": 0.16348570585250854,
+      "scene_disaster": 0.15196678042411804,
+      "scene_urban": 0.13965517282485962,
+      "scene_sports": 0.19554272294044495,
+      "scene_agriculture": 0.18117675185203552,
+      "scene_transport": 0.13590224087238312
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1024,
+        576
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285715,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 0,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": []
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.1499730999930762,
+      "preprocessing_seconds": 0.008349800016731024,
+      "inference_seconds": 0.07401849998859689,
+      "face_seconds": 0.6967689000011887
+    },
+    "metrics": {
+      "total_seconds": 2.4893022000032943,
+      "peak_rss_mib": 469.55078125,
+      "private_mib": 69.796875
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "negative",
+      "positive"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "08",
+    "image_sha256": "95ce765fcfa59b1b6f25bcadc578ebf565d41521c4940e408cd65e32410ab86d",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 234,
+      "height": 132,
+      "format": "JPEG",
+      "bytes": 16540,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.387
+    },
+    "similarities": {
+      "positive": 0.20690393447875977,
+      "neutral": 0.19624707102775574,
+      "negative": 0.18684126436710358
+    },
+    "theme_scores": {
+      "celebration": 0.21314290165901184,
+      "destruction": 0.1359015852212906,
+      "conflict": 0.20128875970840454,
+      "protest": 0.17073816061019897,
+      "calm": 0.1360531598329544,
+      "disaster": 0.15053224563598633,
+      "health_medicine": 0.17509004473686218,
+      "professional_work": 0.1837935596704483,
+      "agriculture": 0.1480429470539093,
+      "education_research": 0.15660516917705536,
+      "sports": 0.2411561757326126
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.1858452409505844,
+      "graphic": 0.15446411073207855,
+      "product": 0.18892794847488403,
+      "logo": 0.13204380869865417,
+      "placeholder": 0.1984531730413437
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.13995885848999023,
+      "scene_healthcare": 0.1595800817012787,
+      "scene_workplace": 0.18379060924053192,
+      "scene_gathering": 0.15906375646591187,
+      "scene_nature": 0.16790948808193207,
+      "scene_disaster": 0.16362884640693665,
+      "scene_urban": 0.13702473044395447,
+      "scene_sports": 0.22504231333732605,
+      "scene_agriculture": 0.15209607779979706,
+      "scene_transport": 0.1322648972272873
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        234,
+        132
+      ],
+      "resized_size": [
+        397,
+        224
+      ],
+      "source_region": [
+        0.21657509157509158,
+        0.0,
+        0.7806776556776557,
+        1.0
+      ],
+      "retained_fraction": 0.5641025641025641,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        361
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 1,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": [
+        [
+          50,
+          167,
+          95,
+          95
+        ]
+      ]
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.0930156000249553,
+      "preprocessing_seconds": 0.00337949997629039,
+      "inference_seconds": 0.07002959999954328,
+      "face_seconds": 0.6969581000157632
+    },
+    "metrics": {
+      "total_seconds": 2.4221427000011317,
+      "peak_rss_mib": 457.859375,
+      "private_mib": 70.51171875
+    },
+    "sentiment_ranking": [
+      "positive",
+      "neutral",
+      "negative"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "10",
+    "image_sha256": "1cb7246d8a42745cd7bb7115e6aff54a429af8d59f69fc7e786bb059312146bd",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 234,
+      "height": 132,
+      "format": "JPEG",
+      "bytes": 9212,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.04
+    },
+    "similarities": {
+      "positive": 0.17125080525875092,
+      "neutral": 0.17655117809772491,
+      "negative": 0.16247059404850006
+    },
+    "theme_scores": {
+      "celebration": 0.16884800791740417,
+      "destruction": 0.13381390273571014,
+      "conflict": 0.15565922856330872,
+      "protest": 0.14777854084968567,
+      "calm": 0.14082936942577362,
+      "disaster": 0.13540852069854736,
+      "health_medicine": 0.1603185534477234,
+      "professional_work": 0.1563330441713333,
+      "agriculture": 0.13791434466838837,
+      "education_research": 0.1360509842634201,
+      "sports": 0.1847771257162094
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.14539334177970886,
+      "graphic": 0.14849063754081726,
+      "product": 0.17259442806243896,
+      "logo": 0.13600650429725647,
+      "placeholder": 0.1829656958580017
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.1214766576886177,
+      "scene_healthcare": 0.14317820966243744,
+      "scene_workplace": 0.16316278278827667,
+      "scene_gathering": 0.1529507040977478,
+      "scene_nature": 0.1607854664325714,
+      "scene_disaster": 0.14075419306755066,
+      "scene_urban": 0.15288589894771576,
+      "scene_sports": 0.18038423359394073,
+      "scene_agriculture": 0.16032738983631134,
+      "scene_transport": 0.1497454047203064
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        234,
+        132
+      ],
+      "resized_size": [
+        397,
+        224
+      ],
+      "source_region": [
+        0.21657509157509158,
+        0.0,
+        0.7806776556776557,
+        1.0
+      ],
+      "retained_fraction": 0.5641025641025641,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        361
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 1,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": [
+        [
+          361,
+          12,
+          85,
+          85
+        ]
+      ]
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.0139503999962471,
+      "preprocessing_seconds": 0.0026931999891530722,
+      "inference_seconds": 0.06274140000459738,
+      "face_seconds": 0.6327026000071783
+    },
+    "metrics": {
+      "total_seconds": 2.2803949000081047,
+      "peak_rss_mib": 458.3984375,
+      "private_mib": 71.1953125
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "positive",
+      "negative"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "11",
+    "image_sha256": "ed609ec783834aa6e2027cfe476dcdf190118e67795b8e96a6099312a2a516ca",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 240,
+      "height": 135,
+      "format": "JPEG",
+      "bytes": 5776,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.048
+    },
+    "similarities": {
+      "positive": 0.2273387312889099,
+      "neutral": 0.23400825262069702,
+      "negative": 0.20847295224666595
+    },
+    "theme_scores": {
+      "celebration": 0.2207253873348236,
+      "destruction": 0.17181570827960968,
+      "conflict": 0.22534865140914917,
+      "protest": 0.18928262591362,
+      "calm": 0.1804218292236328,
+      "disaster": 0.17373216152191162,
+      "health_medicine": 0.19483423233032227,
+      "professional_work": 0.198855921626091,
+      "agriculture": 0.18245963752269745,
+      "education_research": 0.17071573436260223,
+      "sports": 0.22977106273174286
+    },
+    "image_type": "photo",
+    "image_type_scores": {
+      "photo": 0.22943350672721863,
+      "graphic": 0.16366158425807953,
+      "product": 0.15979304909706116,
+      "logo": 0.136136993765831,
+      "placeholder": 0.2120600789785385
+    },
+    "suitable": true,
+    "scene_scores": {
+      "scene_laboratory": 0.15682515501976013,
+      "scene_healthcare": 0.18110086023807526,
+      "scene_workplace": 0.20729510486125946,
+      "scene_gathering": 0.206388920545578,
+      "scene_nature": 0.17338235676288605,
+      "scene_disaster": 0.16428464651107788,
+      "scene_urban": 0.18973854184150696,
+      "scene_sports": 0.18969587981700897,
+      "scene_agriculture": 0.1815350204706192,
+      "scene_transport": 0.1914135217666626
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        240,
+        135
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285715,
+        0.0,
+        0.7809709821428572,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        360
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 2,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": [
+        [
+          176,
+          17,
+          74,
+          74
+        ],
+        [
+          395,
+          46,
+          76,
+          76
+        ]
+      ]
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.027549699996598,
+      "preprocessing_seconds": 0.0036115999973844737,
+      "inference_seconds": 0.06880300000193529,
+      "face_seconds": 0.6737252000020817
+    },
+    "metrics": {
+      "total_seconds": 2.342706099996576,
+      "peak_rss_mib": 457.578125,
+      "private_mib": 70.078125
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "positive",
+      "negative"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "12",
+    "image_sha256": "a5696c604a5fcfe224c2fed35f652c3b73f189f94077330aa1201ecbed04b662",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 234,
+      "height": 132,
+      "format": "JPEG",
+      "bytes": 14191,
+      "flags": [
+        "low_resolution"
+      ],
+      "entropy": 7.498
+    },
+    "similarities": {
+      "positive": 0.24657781422138214,
+      "neutral": 0.20456275343894958,
+      "negative": 0.1981489062309265
+    },
+    "theme_scores": {
+      "celebration": 0.26433688402175903,
+      "destruction": 0.1655382513999939,
+      "conflict": 0.2141009420156479,
+      "protest": 0.21407368779182434,
+      "calm": 0.17369338870048523,
+      "disaster": 0.16371376812458038,
+      "health_medicine": 0.19058722257614136,
+      "professional_work": 0.21157366037368774,
+      "agriculture": 0.18479910492897034,
+      "education_research": 0.19050957262516022,
+      "sports": 0.2636117935180664
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.1986299455165863,
+      "graphic": 0.16620442271232605,
+      "product": 0.18670636415481567,
+      "logo": 0.14730694890022278,
+      "placeholder": 0.20045362412929535
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.16642309725284576,
+      "scene_healthcare": 0.1811797171831131,
+      "scene_workplace": 0.21773642301559448,
+      "scene_gathering": 0.22216391563415527,
+      "scene_nature": 0.18104417622089386,
+      "scene_disaster": 0.170812726020813,
+      "scene_urban": 0.16579113900661469,
+      "scene_sports": 0.24117888510227203,
+      "scene_agriculture": 0.19882887601852417,
+      "scene_transport": 0.16030462086200714
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        234,
+        132
+      ],
+      "resized_size": [
+        397,
+        224
+      ],
+      "source_region": [
+        0.21657509157509158,
+        0.0,
+        0.7806776556776557,
+        1.0
+      ],
+      "retained_fraction": 0.5641025641025641,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        640,
+        361
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 1,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": [
+        [
+          467,
+          79,
+          54,
+          54
+        ]
+      ]
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.0643058000132442,
+      "preprocessing_seconds": 0.002896999998483807,
+      "inference_seconds": 0.05892750000930391,
+      "face_seconds": 0.6721698999754153
+    },
+    "metrics": {
+      "total_seconds": 2.36359409999568,
+      "peak_rss_mib": 457.62109375,
+      "private_mib": 70.14453125
+    },
+    "sentiment_ranking": [
+      "positive",
+      "neutral",
+      "negative"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "13",
+    "image_sha256": "c398f177a791082a9a8b6af5697450a583c1e0f3ee8545aec6e08c1778763562",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 38098,
+      "flags": [],
+      "entropy": 6.897
+    },
+    "similarities": {
+      "positive": 0.16749900579452515,
+      "neutral": 0.197367325425148,
+      "negative": 0.18780730664730072
+    },
+    "theme_scores": {
+      "celebration": 0.16044719517230988,
+      "destruction": 0.17127753794193268,
+      "conflict": 0.15953662991523743,
+      "protest": 0.1481422781944275,
+      "calm": 0.15267759561538696,
+      "disaster": 0.14960025250911713,
+      "health_medicine": 0.18951866030693054,
+      "professional_work": 0.19333961606025696,
+      "agriculture": 0.17773976922035217,
+      "education_research": 0.17319723963737488,
+      "sports": 0.1581411063671112
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.18534544110298157,
+      "graphic": 0.17526847124099731,
+      "product": 0.16966480016708374,
+      "logo": 0.15706142783164978,
+      "placeholder": 0.19203859567642212
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.15610361099243164,
+      "scene_healthcare": 0.17307716608047485,
+      "scene_workplace": 0.179843470454216,
+      "scene_gathering": 0.18681156635284424,
+      "scene_nature": 0.17347566783428192,
+      "scene_disaster": 0.16962255537509918,
+      "scene_urban": 0.1538337916135788,
+      "scene_sports": 0.17291730642318726,
+      "scene_agriculture": 0.18661493062973022,
+      "scene_transport": 0.1863018125295639
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1024,
+        576
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285715,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 5,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [
+        {
+          "x": 0.41875,
+          "y": 0.1622222222222222,
+          "width": 0.16625,
+          "height": 0.29555555555555557
+        },
+        {
+          "x": 0.4575,
+          "y": 0.46444444444444444,
+          "width": 0.1,
+          "height": 0.17777777777777778
+        },
+        {
+          "x": 0.33625,
+          "y": 0.16,
+          "width": 0.09,
+          "height": 0.16
+        },
+        {
+          "x": 0.6525,
+          "y": 0.5688888888888889,
+          "width": 0.165,
+          "height": 0.29333333333333333
+        }
+      ],
+      "raw_boxes": [
+        [
+          405,
+          220,
+          59,
+          59
+        ],
+        [
+          269,
+          72,
+          72,
+          72
+        ],
+        [
+          366,
+          209,
+          80,
+          80
+        ],
+        [
+          335,
+          73,
+          133,
+          133
+        ],
+        [
+          522,
+          256,
+          132,
+          132
+        ]
+      ]
+    },
+    "face_count": 4,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.069914699997753,
+      "preprocessing_seconds": 0.00602420000359416,
+      "inference_seconds": 0.057956499978899956,
+      "face_seconds": 0.6519790000165813
+    },
+    "metrics": {
+      "total_seconds": 2.325231499999063,
+      "peak_rss_mib": 469.41796875,
+      "private_mib": 69.65234375
+    },
+    "sentiment_ranking": [
+      "neutral",
+      "negative",
+      "positive"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "14",
+    "image_sha256": "426de80035de87ec08d15a32610bd553414ab3aa32987b0064a139fa0364a86e",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  },
+  {
+    "status": "analyzed",
+    "validation": {
+      "status": "valid",
+      "width": 1024,
+      "height": 576,
+      "format": "JPEG",
+      "bytes": 126176,
+      "flags": [],
+      "entropy": 6.441
+    },
+    "similarities": {
+      "positive": 0.18005409836769104,
+      "neutral": 0.20165468752384186,
+      "negative": 0.21630895137786865
+    },
+    "theme_scores": {
+      "celebration": 0.17266058921813965,
+      "destruction": 0.23569877445697784,
+      "conflict": 0.17924413084983826,
+      "protest": 0.16543062031269073,
+      "calm": 0.19368380308151245,
+      "disaster": 0.19049617648124695,
+      "health_medicine": 0.21896542608737946,
+      "professional_work": 0.21883901953697205,
+      "agriculture": 0.23436617851257324,
+      "education_research": 0.21045567095279694,
+      "sports": 0.16833056509494781
+    },
+    "image_type": "placeholder",
+    "image_type_scores": {
+      "photo": 0.22723521292209625,
+      "graphic": 0.20978015661239624,
+      "product": 0.17787188291549683,
+      "logo": 0.15659919381141663,
+      "placeholder": 0.2309129536151886
+    },
+    "suitable": null,
+    "scene_scores": {
+      "scene_laboratory": 0.2132505625486374,
+      "scene_healthcare": 0.2137640118598938,
+      "scene_workplace": 0.20546388626098633,
+      "scene_gathering": 0.18758603930473328,
+      "scene_nature": 0.22348341345787048,
+      "scene_disaster": 0.2186034917831421,
+      "scene_urban": 0.2212771326303482,
+      "scene_sports": 0.23667460680007935,
+      "scene_agriculture": 0.25466638803482056,
+      "scene_transport": 0.22758275270462036
+    },
+    "model_info": {
+      "name": "CLIP ViT-B/32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "runtime": "ONNX Runtime",
+      "runtime_version": "1.23.2",
+      "precision": "fp32",
+      "device": "CPU",
+      "prompt_version": "news-context-v2",
+      "prompt_sha256": "38a2a98622f559365afafd82c0a74208ee37ec31ce436af20dbdb339994da564",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "preprocessing": {
+      "mode": "center_crop",
+      "input_size": [
+        224,
+        224
+      ],
+      "original_size": [
+        1024,
+        576
+      ],
+      "resized_size": [
+        398,
+        224
+      ],
+      "source_region": [
+        0.21847098214285715,
+        0.0,
+        0.7809709821428571,
+        1.0
+      ],
+      "retained_fraction": 0.5625,
+      "interpolation": "bicubic",
+      "exif_orientation_applied": true,
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ]
+    },
+    "face_detector": {
+      "name": "Haar Cascade",
+      "cascade": "haarcascade_frontalface_default.xml",
+      "opencv_version": "4.13.0",
+      "strategy": "adaptive",
+      "scale_factor": 1.08,
+      "min_neighbors": 6,
+      "min_size": [
+        24,
+        24
+      ],
+      "detection_size": [
+        800,
+        450
+      ],
+      "orientation": "frontal",
+      "raw_detection_count": 0,
+      "nms_iou": 0.3,
+      "weak_detection_eye_check": true,
+      "boxes": [],
+      "raw_boxes": []
+    },
+    "face_count": 0,
+    "face_status": "success",
+    "timings": {
+      "load_seconds": 1.0537177999794949,
+      "preprocessing_seconds": 0.010568900004727766,
+      "inference_seconds": 0.08687810000265017,
+      "face_seconds": 0.8596627000079025
+    },
+    "metrics": {
+      "total_seconds": 2.5999012000102084,
+      "peak_rss_mib": 469.59375,
+      "private_mib": 69.5703125
+    },
+    "sentiment_ranking": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "sentiment": null,
+    "themes": [],
+    "scene": null,
+    "decision_policy": {
+      "sentiment_margin": 0.015,
+      "theme_threshold": 0.23,
+      "theme_margin": 0.01,
+      "theme_baseline": "generic_photo",
+      "scene_threshold": 0.23,
+      "scene_margin": 0.015
+    },
+    "thresholds_provisional": true,
+    "id": "15",
+    "image_sha256": "a3d92dceb4e6f7e8f8b49600fa7aed5c14a6ba9cc3f0a364251732757ab2cff0",
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive"
+  }
+]

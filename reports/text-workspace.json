@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "real_api": true,
+  "api_interception": false,
+  "model_inference": false,
+  "selected_article": 718,
+  "raw_payload_unchanged": true,
+  "all_groups_rendered": 9,
+  "all_four_categories": true,
+  "all_three_probabilities": true,
+  "individual_mentions": true,
+  "recorded_snapshot": true,
+  "technical_closed_initially": true,
+  "rtl_ltr_mirrored": true,
+  "insights_fraction": 0.599997847772983,
+  "desktop_widths": [
+    1536,
+    1280
+  ],
+  "explicit_action_reused_archive": true,
+  "post_requests": 1,
+  "page_errors": []
+}

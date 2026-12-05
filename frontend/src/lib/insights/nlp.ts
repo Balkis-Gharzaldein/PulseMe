@@ -29,8 +29,8 @@ export function analysisCoverage(articles: FreshArticle[]) {
 
 export function topEntities(articles: FreshArticle[]) {
   const byType = Object.fromEntries(ENTITY_TYPES.map(type => [type, new Map<string,
-    EntityGroup & { mentions: number; articleKeys: Set<string> }>()])) as Record<
-      EntityGroup["label"], Map<string, EntityGroup & { mentions: number; articleKeys: Set<string> }>>;
+    Omit<EntityGroup, "mentions"> & { mentions: number; articleKeys: Set<string> }>()])) as Record<
+      EntityGroup["label"], Map<string, Omit<EntityGroup, "mentions"> & { mentions: number; articleKeys: Set<string> }>>;
   const seenArticles = new Set<string>();
   articles.forEach((article, index) => {
     const articleKey = article.canonical_url || String(article.id ?? index);
@@ -49,5 +49,5 @@ export function topEntities(articles: FreshArticle[]) {
     [...byType[type].values()].map(({ articleKeys, ...entity }) => ({ ...entity, articles: articleKeys.size }))
       .sort((a, b) => b.mentions - a.mentions || b.articles - a.articles || a.text.localeCompare(b.text))
       .slice(0, 8),
-  ])) as Record<EntityGroup["label"], (EntityGroup & { mentions: number; articles: number })[]>;
+  ])) as Record<EntityGroup["label"], (Omit<EntityGroup, "mentions"> & { mentions: number; articles: number })[]>;
 }

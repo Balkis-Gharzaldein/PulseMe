@@ -35,7 +35,9 @@ def main():
             from app.services.vision_engine import analyze_image
 
             try:
-                result.update(analyze_image(image, request['precision'], request['threads']))
+                result.update(analyze_image(image, request['precision'], request['threads'],
+                    request.get('preprocessing', 'center_crop'),
+                    request.get('face_strategy', 'adaptive')))
             except Exception as exc:
                 # A model failure does not turn a successfully decoded image into a broken URL.
                 result.update(status='failed', reason='vision_inference_failed',

@@ -30,7 +30,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function ArticleCard({ article, index, visionBusyKey, visionDisabled = false, onAnalyzeImage }: { article: FreshArticle; index: number; visionBusyKey?: string | null; visionDisabled?: boolean; onAnalyzeImage?: (key: string) => void }) {
+export function ArticleCard({ article, index, visionBusyKey, visionDisabled = false, onAnalyzeImage, onOpenAnalysis }: { article: FreshArticle; index: number; visionBusyKey?: string | null; visionDisabled?: boolean; onAnalyzeImage?: (key: string) => void; onOpenAnalysis?: (article: FreshArticle) => void }) {
   const { locale, messages } = useI18n();
   const [open, setOpen] = useState(false);
   const analysis = useMemo(() => analyzeArticle(article), [article]);
@@ -113,7 +113,7 @@ export function ArticleCard({ article, index, visionBusyKey, visionDisabled = fa
             </a>
             <button
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => onOpenAnalysis ? onOpenAnalysis(article) : setOpen((value) => !value)}
               aria-expanded={open}
               className="btn-ghost h-8 px-3 text-[0.74rem]"
             >
@@ -123,7 +123,7 @@ export function ArticleCard({ article, index, visionBusyKey, visionDisabled = fa
             </button>
           </div>
         </div>
-        <VisualCard article={article} busy={Boolean(visionBusyKey && visionBusyKey === article.visual?.image_key)} disabled={visionDisabled} onAnalyze={onAnalyzeImage} />
+        {!onOpenAnalysis ? <VisualCard article={article} busy={Boolean(visionBusyKey && visionBusyKey === article.visual?.image_key)} disabled={visionDisabled} onAnalyze={onAnalyzeImage} /> : null}
       </div>
 
       {open ? (

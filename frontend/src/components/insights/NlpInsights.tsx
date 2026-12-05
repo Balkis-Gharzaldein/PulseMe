@@ -20,7 +20,7 @@ export function ArticleNlp({ article }: { article: FreshArticle }) {
     : a?.reason === "memory_pressure" ? m.nlpMemory : a?.status === "stale" ? m.nlpStale
     : a?.status === "busy" ? m.nlpDeferred : a?.status === "unavailable" ? m.nlpUnavailable : m.nlpPending;
   const scope = a?.text_scope === "title" ? m.nlpScopeTitle : a?.text_scope === "snippet" ? m.nlpScopeSnippet
-    : a?.text_scope === "content_lead" ? m.nlpScopeContent : a?.text_scope === "extracted_lead" ? m.nlpScopeExtracted : m.nlpScopeUnknown;
+    : a?.text_scope === "content_lead" ? m.nlpScopeContent : a?.text_scope === "extracted_lead" ? m.nlpScopeExtracted : a && a.status !== "pending" ? m.nlpScopeUnknown : m.nlpScope;
   const groups = hasNer ? a?.entity_groups ?? [] : [];
   return <div className="mb-5 rounded-2xl border border-[color:var(--line)] bg-white p-4 text-sm leading-6" data-testid="article-nlp">
     <p className="font-bold">{m.nlpTitle}</p>

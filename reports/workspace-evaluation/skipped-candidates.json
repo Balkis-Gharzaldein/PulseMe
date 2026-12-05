@@ -1,0 +1,10 @@
+[
+  {
+    "image_url": "https://s.france24.com/media/display/7aeb1296-efef-11f1-b003-7347ce762d59/w:1024/p:16x9/AP26229386566311.jpg",
+    "reason": "TimeoutError"
+  },
+  {
+    "image_url": "https://s.france24.com/media/display/abc4332a-efef-11f1-baa6-39135063a4e7/w:1024/p:16x9/capture-72fa6fb4.jpg",
+    "reason": "ConnectTimeout"
+  }
+]

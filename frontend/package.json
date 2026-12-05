@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:nlp": "node --test tests/nlp.test.cjs",
-    "test:vision": "node --test tests/vision.test.cjs"
+    "test:vision": "node --test tests/vision.test.cjs",
+    "test:workspace": "node --test tests/workspace.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.78.0",

@@ -3,6 +3,7 @@
 import type { FreshArticle } from "@/lib/api/types";
 import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { formatNumber } from "@/lib/format";
+import { visualLabels, visualStatusKey } from "@/lib/analysis/visual-labels";
 
 export function VisualCard({ article, busy, disabled, onAnalyze }: {
   article: FreshArticle; busy: boolean; disabled: boolean; onAnalyze?: (key: string) => void;
@@ -11,20 +12,9 @@ export function VisualCard({ article, busy, disabled, onAnalyze }: {
   const visual = article.visual;
   const ready = ["cached", "analyzed"].includes(visual?.status ?? "");
   const names = { positive: m.nlpPositive, neutral: m.nlpNeutral, negative: m.nlpNegative };
-  const themes: Record<string, string> = { celebration: m.cvCelebration, destruction: m.cvDestruction, conflict: m.cvConflict, protest: m.cvProtest, calm: m.cvCalm };
+  const { themes } = visualLabels(m);
   const types: Record<string, string> = { photo: m.cvPhoto, graphic: m.cvGraphic, product: m.cvProduct, logo: m.cvLogo, placeholder: m.cvPlaceholder };
-  const reason = visual?.reason ?? "";
-  const message = !article.main_image_url ? m.cvMissing : !visual?.image_key ? m.cvRefresh
-    : reason === "memory_pressure" ? m.resourceMemory
-    : reason.includes("models_missing") || reason.includes("dependencies_missing") || reason === "vision_disabled" ? m.cvSetup
-    : reason === "inference_busy" || reason === "model_release_pending" ? m.cvBusy
-    : reason === "vision_timeout" ? m.cvTimeout
-    : /image_http_(401|403|451)/.test(reason) ? m.cvRestricted
-    : /image_http_(404|410)/.test(reason) ? m.cvBroken
-    : visual?.status === "invalid" ? m.cvInvalid
-    : visual?.status === "failed" || visual?.status === "unavailable" ? m.cvUnavailable
-    : visual?.status === "cached" ? m.cvCached : ready ? m.cvReady
-    : visual?.status === "validated" ? m.cvValidated : m.cvPending;
+  const message = m[visualStatusKey(article)];
   const source = visual?.image_source || article.image_source || "";
   return <div className="mt-4 rounded-2xl border border-[color:var(--line)] bg-slate-50 p-3 text-xs leading-6" data-testid="visual-card">
     <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-bold text-[color:var(--navy)]">{m.cvTitle}</h4>
@@ -44,7 +34,7 @@ export function VisualCard({ article, busy, disabled, onAnalyze }: {
       </details>
       <p className="mt-2 text-slate-500">{m.cvPreliminary}</p>
     </> : null}
-    {article.main_image_url ? <p className="mt-2 text-slate-500">{source.startsWith("rss_") ? m.cvImageFeed : source === "search_thumbnail" ? m.cvImageSearch : source === "publisher_metadata" ? m.cvImagePublisher : m.cvImageUnknown}
+    {article.main_image_url ? <p className="mt-2 text-slate-500">{source.startsWith("rss_") ? m.cvImageFeed : source.startsWith("search_") ? m.cvImageSearch : source === "publisher_metadata" ? m.cvImagePublisher : m.cvImageUnknown}
       {visual?.validation?.width ? <> · <bdi dir="ltr">{visual.validation.width} × {visual.validation.height} {visual.validation.format}</bdi></> : null}
     </p> : null}
   </div>;

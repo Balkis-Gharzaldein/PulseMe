@@ -62,15 +62,31 @@ export interface VisualAnalysis {
   face_status: string;
   model_version?: string | null;
   thresholds_provisional: boolean;
+  scene?: string | null;
+  scene_scores?: Record<string, number>;
+  image_type_scores?: Record<string, number>;
+  model_info?: { name?: string; revision?: string; runtime?: string; runtime_version?: string; precision?: string; device?: string; prompt_version?: string; prompt_sha256?: string };
+  preprocessing?: { mode?: string; input_size?: number[]; original_size?: number[]; resized_size?: number[]; source_region?: number[]; retained_fraction?: number; interpolation?: string; mean?: number[]; std?: number[] };
+  face_detector?: { name?: string; cascade?: string; opencv_version?: string; strategy?: string; scale_factor?: number; min_neighbors?: number; min_size?: number[]; detection_size?: number[]; raw_detection_count?: number; weak_detection_eye_check?: boolean };
+  timings?: Record<string, number>;
+  metrics?: Record<string, number | boolean>;
+  decision_policy?: { sentiment_margin?: number; theme_threshold?: number; theme_margin?: number; theme_baseline?: string; scene_threshold?: number; scene_margin?: number };
+  sentiment_ranking?: string[];
+  analyzed_at?: string | null;
 }
 
 export interface NlpAnalysis {
   key?: string;
+  fingerprint?: string | null;
+  input_snapshot?: string | null;
+  stored_result?: Record<string, unknown> | null;
+  result_source?: "archive" | "cache" | "inference" | null;
   status: string;
   reason?: string | null;
   text_scope?: string | null;
   sentiment?: { label: "positive" | "neutral" | "negative"; confidence: number; scores: Record<string, number> } | null;
   entities: { text: string; label: "PER" | "ORG" | "LOC" | "MISC"; confidence: number; start_char: number; end_char: number }[];
+  word_entities?: NlpAnalysis["entities"] | null;
   entity_groups?: EntityGroup[];
   processing_version?: string | null;
   entity_processing?: { source_spans: number; rejected_spans: number; duplicate_spans: number; valid_mentions: number };
@@ -86,6 +102,7 @@ export interface EntityGroup {
   mention_count: number;
   confidence: number;
   variants: string[];
+  mentions?: NlpAnalysis["entities"];
 }
 
 export interface SourceResult {

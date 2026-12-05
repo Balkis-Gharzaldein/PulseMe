@@ -1,15 +1,54 @@
 """Explicit local analysis; live results are never promoted to archive rows."""
-from fastapi import APIRouter, BackgroundTasks, Query, Request
+import asyncio
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from sqlalchemy import func, select
 
 from app.api.deps import SessionDep
 from app.database.connection import get_session_factory
 from app.database.models import Article
-from app.schemas.analysis import LiveAnalysisRequest, LiveAnalysisResponse
+from app.schemas.analysis import (
+    AnalysisItem,
+    AnalysisResult,
+    LiveAnalysisRequest,
+    LiveAnalysisResponse,
+)
+from app.services.analysis_service import (
+    analyze_article,
+    prepare,
+    read_article_analysis,
+    read_live_analysis,
+)
 from app.services.managed_nlp import ManagedEngine
 from app.services.resources import get_resources
 
 router = APIRouter(prefix='/analysis', tags=['analysis'])
+
+
+@router.get('/article/{article_id}', response_model=AnalysisResult)
+async def read_selected(article_id: int, request: Request, session: SessionDep):
+    article = await session.get(Article, article_id)
+    if article is None:
+        raise HTTPException(status_code=404, detail='Article not found')
+    return await read_article_analysis(
+        session, article, request.app.state.analysis_worker.engine.version)
+
+
+@router.post('/article/{article_id}', response_model=AnalysisResult)
+async def analyze_selected(article_id: int, request: Request, session: SessionDep):
+    article = await session.get(Article, article_id)
+    if article is None:
+        raise HTTPException(status_code=404, detail='Article not found')
+    try:
+        async with asyncio.timeout(110):
+            return await analyze_article(session, article, request.app.state.analysis_worker)
+    except TimeoutError:
+        return dict(key=str(article_id), status='busy', reason='analysis_timeout')
+
+
+@router.post('/live/read', response_model=AnalysisResult)
+async def read_live(body: AnalysisItem, request: Request, session: SessionDep):
+    return await read_live_analysis(session, body, request.app.state.analysis_worker.engine.version)
 
 
 @router.get('/status')
@@ -36,7 +75,11 @@ async def live(body: LiveAnalysisRequest, request: Request, session: SessionDep)
     if worker.settings.analysis_enabled and any(r['status'] == 'unavailable' for r in results):
         await worker.warm()
         results = await worker.analyze(session, body.items)
-    return LiveAnalysisResponse(results=results)
+    snapshots = []
+    for item, result in zip(body.items, results, strict=True):
+        snapshots.append(dict(result, input_snapshot=prepare(item)[0],
+            result_source='cache' if result['status'] == 'cached' else 'inference'))
+    return LiveAnalysisResponse(results=snapshots)
 
 
 @router.post('/archive', status_code=202)

@@ -1,6 +1,6 @@
 """Typed contracts shared by cached, archived and interactive NLP results."""
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -26,6 +26,7 @@ class EntityGroup(BaseModel):
     mention_count: int = Field(ge=1)
     confidence: float = Field(ge=0, le=1)
     variants: list[str] = Field(default_factory=list)
+    mentions: list[Entity] = Field(default_factory=list)
 
 
 class AnalysisResult(BaseModel):
@@ -44,6 +45,9 @@ class AnalysisResult(BaseModel):
     task_errors: dict[str, str] = Field(default_factory=dict)
     model_version: str | None = None
     analyzed_at: datetime | None = None
+    input_snapshot: str | None = None
+    stored_result: dict[str, Any] | None = None
+    result_source: Literal['archive', 'cache', 'inference'] | None = None
 
 
 class AnalysisItem(BaseModel):

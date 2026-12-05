@@ -1,0 +1,16 @@
+id,human_sentiment,human_themes,human_face_count,ambiguous,notes
+01,neutral,none,0,no,product image with no emotional context
+02,negative,none,2,yes,Memorial ceremony related to racism in France
+03,negative,none,,no,"Memorial march, not necessarily a protest."
+04,neutral,none,0,no,product image with no emotional context
+05,negative,none,1,yes,Memorial scene.
+06,neutral,none,0,yes,Large public gathering; unclear emotional tone.
+07,positive,celebration;sports,2,no,
+08,negative,none,0,no,
+09,positive,sports,3,yes,Celebration or frustration is unclear.
+10,neutral,sports,0,no,
+11,neutral,sports,1,no,
+12,positive,professional_work,2,no,Diplomatic meeting.
+13,positive,celebration;sports,0,no,
+14,neutral,professional_work,1,no,
+15,neutral,none,0,no,Satellite image.

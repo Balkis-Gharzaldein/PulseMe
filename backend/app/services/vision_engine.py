@@ -72,15 +72,38 @@ def session_options(threads):
     return options
 
 
-def image_tensor(image):
+def preprocessing_info(image, mode='center_crop'):
+    width, height = image.size
+    ratio = 224/(max(image.size) if mode == 'letterbox' else min(image.size))
+    resized = [max(1, int(side*ratio)) for side in image.size]
+    if mode == 'letterbox':
+        region = [0, 0, 1, 1]
+    else:
+        left, top = (resized[0]-224)//2, (resized[1]-224)//2
+        region = [left/ratio/width, top/ratio/height,
+                  (left+224)/ratio/width, (top+224)/ratio/height]
+    return dict(mode=mode, input_size=[224, 224], original_size=[width, height],
+        resized_size=resized, source_region=region,
+        retained_fraction=(region[2]-region[0])*(region[3]-region[1]),
+        interpolation='bicubic', exif_orientation_applied=True,
+        mean=[.48145466, .4578275, .40821073], std=[.26862954, .26130258, .27577711])
+
+
+def image_tensor(image, mode='center_crop'):
     import numpy as np
     from PIL import Image
 
-    ratio = 224/min(image.size)
-    width, height = (int(side*ratio) for side in image.size)
+    info = preprocessing_info(image, mode)
+    width, height = info['resized_size']
+    if width*height > 4000000:
+        raise ValueError('image_aspect_ratio_unsupported')
     resized = image.resize((width, height), Image.Resampling.BICUBIC)
-    left, top = (width-224)//2, (height-224)//2
-    crop = resized.crop((left, top, left+224, top+224))
+    if mode == 'letterbox':
+        crop = Image.new('RGB', (224, 224), (123, 117, 104))
+        crop.paste(resized, ((224-width)//2, (224-height)//2))
+    else:
+        left, top = (width-224)//2, (height-224)//2
+        crop = resized.crop((left, top, left+224, top+224))
     pixels = np.asarray(crop, dtype=np.float32)/255
     mean = np.array([.48145466, .4578275, .40821073], dtype=np.float32)
     std = np.array([.26862954, .26130258, .27577711], dtype=np.float32)
@@ -90,24 +113,70 @@ def image_tensor(image):
     return result
 
 
-def faces(image):
+def detect_faces(image, strategy='adaptive'):
     import cv2
     import numpy as np
 
     cv2.setNumThreads(1)
     thumbnail = image.copy()
-    thumbnail.thumbnail((800, 800))
+    if strategy == 'adaptive' and max(image.size) < 480:
+        ratio = 640/max(image.size)
+        thumbnail = thumbnail.resize(tuple(int(side*ratio) for side in image.size))
+    else:
+        thumbnail.thumbnail((800, 800))
     gray = cv2.cvtColor(np.asarray(thumbnail), cv2.COLOR_RGB2GRAY)
+    if strategy == 'adaptive' and max(image.size) < 480:
+        gray = cv2.equalizeHist(gray)
     cascade = cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_frontalface_default.xml')
     if cascade.empty():
         raise RuntimeError('haar_cascade_missing')
-    boxes = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5,
-                                     minSize=(24, 24), flags=cv2.CASCADE_SCALE_IMAGE)
+    factor, neighbors = (1.08, 6) if strategy == 'adaptive' else (1.1, 5)
+    boxes, _, weights = cascade.detectMultiScale3(gray, scaleFactor=factor,
+        minNeighbors=neighbors, minSize=(24, 24), flags=cv2.CASCADE_SCALE_IMAGE,
+        outputRejectLevels=True)
+    raw_boxes = list(boxes)
+    accepted = []
+    eye = cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_eye_tree_eyeglasses.xml')
+    for index in sorted(range(len(boxes)), key=lambda i: float(weights[i]), reverse=True):
+        x, y, w, h = (int(value) for value in boxes[index])
+        if strategy == 'adaptive':
+            duplicate = False
+            for ox, oy, ow, oh in accepted:
+                overlap = max(0, min(x+w, ox+ow)-max(x, ox))*max(
+                    0, min(y+h, oy+oh)-max(y, oy))
+                if overlap/(w*h+ow*oh-overlap) > .3:
+                    duplicate = True
+                    break
+            if duplicate:
+                continue
+            source_width = w*image.width/thumbnail.width
+            if source_width < 16:
+                continue
+            if source_width < 40 or float(weights[index]) < 2:
+                roi = gray[y:y+int(h*.65), x:x+w]
+                if eye.empty() or len(eye.detectMultiScale(roi, scaleFactor=1.1,
+                        minNeighbors=3, minSize=(8, 8))) == 0:
+                    continue
+        accepted.append((x, y, w, h))
+    info = dict(name='Haar Cascade', cascade='haarcascade_frontalface_default.xml',
+        opencv_version=cv2.__version__, strategy=strategy, scale_factor=factor,
+        min_neighbors=neighbors, min_size=[24, 24], detection_size=list(thumbnail.size),
+        orientation='frontal', raw_detection_count=len(raw_boxes),
+        nms_iou=.3 if strategy == 'adaptive' else None,
+        weak_detection_eye_check=strategy == 'adaptive',
+        boxes=[dict(x=float(x/thumbnail.width),
+            y=float(y/thumbnail.height), width=float(w/thumbnail.width),
+            height=float(h/thumbnail.height)) for x, y, w, h in accepted],
+        raw_boxes=[list(map(int, box)) for box in raw_boxes])
     thumbnail.close()
-    return len(boxes)
+    return len(accepted), info
 
 
-def analyze_image(image, precision, threads):
+def faces(image, strategy='adaptive'):
+    return detect_faces(image, strategy)[0]
+
+
+def analyze_image(image, precision, threads, preprocessing='center_crop', face_strategy='adaptive'):
     import json
     import time
 
@@ -117,16 +186,20 @@ def analyze_image(image, precision, threads):
 
     from app.services.vision_spec import (
         IMAGE_TYPES,
-        MODEL_DIR,
+        PROMPT_SHA256,
         PROMPT_VERSION,
+        REVISION,
+        SCENES,
         SENTIMENTS,
         THEMES,
+        prompt_path,
         vision_path,
     )
 
     started = time.perf_counter()
-    prompts = json.loads((MODEL_DIR/'prompts.json').read_text(encoding='utf-8'))
-    if prompts['prompt_version'] != PROMPT_VERSION:
+    prompts = json.loads(prompt_path().read_text(encoding='utf-8'))
+    if (prompts['prompt_version'] != PROMPT_VERSION or
+            prompts.get('prompt_sha256') != PROMPT_SHA256):
         raise RuntimeError('prompt_version_mismatch')
     session = ort.InferenceSession(str(vision_path(precision)),
         sess_options=session_options(threads), providers=['CPUExecutionProvider'])
@@ -135,7 +208,9 @@ def analyze_image(image, precision, threads):
                    if item.name == 'image_embeds'), None)
     if output is None:
         raise RuntimeError('projected_clip_output_missing')
-    embedding = session.run([output], {'pixel_values': image_tensor(image)})[0].reshape(-1)
+    pixels = image_tensor(image, preprocessing)
+    prepared = time.perf_counter()
+    embedding = session.run([output], {'pixel_values': pixels})[0].reshape(-1)
     if embedding.shape != (512,) or not np.isfinite(embedding).all():
         raise RuntimeError('invalid_clip_embedding')
     embedding /= np.linalg.norm(embedding)
@@ -148,13 +223,21 @@ def analyze_image(image, precision, threads):
     if kind in {'logo', 'placeholder'}:
         suitable = False if scores[kind]-scores[kinds[1]] >= .03 else None
     try:
-        count, face_status = faces(image), 'success'
+        count, detector = detect_faces(image, face_strategy)
+        face_status = 'success'
     except Exception:
-        count, face_status = None, 'failed'
+        count, face_status, detector = None, 'failed', dict(name='Haar Cascade')
     return dict(status='analyzed', similarities={k: scores[k] for k in SENTIMENTS},
         theme_scores={k: scores[k] for k in THEMES}, image_type=kind,
         image_type_scores={k: scores[k] for k in IMAGE_TYPES}, suitable=suitable,
+        scene_scores={k: scores[k] for k in SCENES},
+        model_info=dict(name='CLIP ViT-B/32', revision=REVISION, runtime='ONNX Runtime',
+            runtime_version=ort.__version__, precision=precision, device='CPU',
+            prompt_version=PROMPT_VERSION, prompt_sha256=PROMPT_SHA256,
+            providers=session.get_providers()),
+        preprocessing=preprocessing_info(image, preprocessing), face_detector=detector,
         face_count=count, face_status=face_status, embedding=embedding.tolist(),
         timings=dict(load_seconds=loaded-started,
-                     inference_seconds=inference_done-loaded,
+                     preprocessing_seconds=prepared-loaded,
+                     inference_seconds=inference_done-prepared,
                      face_seconds=time.perf_counter()-inference_done))

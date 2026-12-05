@@ -1,0 +1,452 @@
+{
+  "freeze_unchanged_verified": true,
+  "model_parameters_unchanged": true,
+  "approved_annotation_corrections_verified": true,
+  "exact_hash_overlap_with_previous": 0,
+  "current": {
+    "n": 11,
+    "accuracy": 0.18181818181818182,
+    "interpretation_coverage": 0.18181818181818182,
+    "macro_f1": 0.16666666666666666,
+    "per_class": {
+      "positive": {
+        "support": 3,
+        "f1": 0.0
+      },
+      "neutral": {
+        "support": 6,
+        "f1": 0.5
+      },
+      "negative": {
+        "support": 2,
+        "f1": 0.0
+      }
+    },
+    "confusion": {
+      "positive": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 3
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 2,
+        "negative": 0,
+        "uncertain": 4
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 2
+      }
+    },
+    "face_count_mae": 0.7,
+    "face_count_cases": 10,
+    "theme_cases": 11,
+    "themes": {
+      "celebration": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 2
+      },
+      "destruction": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "conflict": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "protest": {
+        "precision": 0.0,
+        "recall": null,
+        "support": 0
+      },
+      "calm": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "disaster": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "health_medicine": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "professional_work": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 2
+      },
+      "agriculture": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "education_research": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "sports": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 4
+      }
+    },
+    "preliminary_only": true,
+    "model_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive",
+    "frozen_at": "2026-12-04T13:26:07.974826+00:00",
+    "human_balance": {
+      "neutral": 6,
+      "negative": 2,
+      "positive": 3
+    },
+    "submitted_balance": {
+      "neutral": 7,
+      "negative": 4,
+      "positive": 4
+    },
+    "total_images": 15,
+    "scored_ids": [
+      "01",
+      "03",
+      "04",
+      "07",
+      "08",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "ambiguous_excluded": 4,
+    "excluded_ambiguous_ids": [
+      "02",
+      "05",
+      "06",
+      "09"
+    ],
+    "evaluation_protocol": "preliminary_unbalanced_exclude_ambiguous",
+    "balanced": false,
+    "labels_file": "labels-corrected.csv",
+    "human_labels_sha256": "d33a2d27018c3aa7ab89bfbbbcc1f978fb9aac70b4ffe380912ee2fa7ff9756b",
+    "independent_fresh_holdout": true,
+    "parameters": {
+      "vision_precision": "fp32",
+      "vision_preprocessing": "center_crop",
+      "vision_face_strategy": "adaptive",
+      "vision_sentiment_margin": 0.015,
+      "vision_theme_threshold": 0.23,
+      "vision_theme_margin": 0.01,
+      "vision_scene_threshold": 0.23,
+      "vision_scene_margin": 0.015
+    }
+  },
+  "previous_fp32": {
+    "n": 7,
+    "accuracy": 0.42857142857142855,
+    "interpretation_coverage": 0.42857142857142855,
+    "macro_f1": 0.375,
+    "per_class": {
+      "positive": {
+        "support": 0,
+        "f1": null
+      },
+      "neutral": {
+        "support": 5,
+        "f1": 0.75
+      },
+      "negative": {
+        "support": 2,
+        "f1": 0.0
+      }
+    },
+    "confusion": {
+      "positive": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 0
+      },
+      "neutral": {
+        "positive": 0,
+        "neutral": 3,
+        "negative": 0,
+        "uncertain": 2
+      },
+      "negative": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0,
+        "uncertain": 2
+      }
+    },
+    "face_count_mae": 0.42857142857142855,
+    "face_count_cases": 7,
+    "theme_cases": 7,
+    "themes": {
+      "celebration": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "destruction": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "conflict": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      },
+      "protest": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 1
+      },
+      "calm": {
+        "precision": null,
+        "recall": null,
+        "support": 0
+      }
+    },
+    "preliminary_only": true
+  },
+  "per_image": [
+    {
+      "id": "01",
+      "human_sentiment": "neutral",
+      "decision": "neutral",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.030678272247314453,
+      "image_type": "product",
+      "suitable": true,
+      "human_themes": "none",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "Tech-WD"
+    },
+    {
+      "id": "03",
+      "human_sentiment": "negative",
+      "decision": "uncertain",
+      "raw_closest_category": "positive",
+      "sentiment_margin": 0.010160326957702637,
+      "image_type": "photo",
+      "suitable": true,
+      "human_themes": "none",
+      "themes": [
+        "protest"
+      ],
+      "human_faces": null,
+      "detected_faces": 0,
+      "absolute_face_error": null,
+      "publisher": "France 24 Arabic"
+    },
+    {
+      "id": "04",
+      "human_sentiment": "neutral",
+      "decision": "neutral",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.02684362232685089,
+      "image_type": "product",
+      "suitable": true,
+      "human_themes": "none",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "Tech-WD"
+    },
+    {
+      "id": "07",
+      "human_sentiment": "positive",
+      "decision": "uncertain",
+      "raw_closest_category": "positive",
+      "sentiment_margin": 0.035759761929512024,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "celebration;sports",
+      "themes": [],
+      "human_faces": 2,
+      "detected_faces": 1,
+      "absolute_face_error": 1,
+      "publisher": "www.el-ahly.com"
+    },
+    {
+      "id": "08",
+      "human_sentiment": "negative",
+      "decision": "uncertain",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.016856998205184937,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "none",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "France 24 Arabic"
+    },
+    {
+      "id": "10",
+      "human_sentiment": "neutral",
+      "decision": "uncertain",
+      "raw_closest_category": "positive",
+      "sentiment_margin": 0.010656863451004028,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "sports",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "www.masrawy.com"
+    },
+    {
+      "id": "11",
+      "human_sentiment": "neutral",
+      "decision": "uncertain",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.005300372838973999,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "sports",
+      "themes": [],
+      "human_faces": 1,
+      "detected_faces": 0,
+      "absolute_face_error": 1,
+      "publisher": "www.almesasports.com"
+    },
+    {
+      "id": "12",
+      "human_sentiment": "positive",
+      "decision": "uncertain",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.006669521331787109,
+      "image_type": "photo",
+      "suitable": true,
+      "human_themes": "professional_work",
+      "themes": [],
+      "human_faces": 2,
+      "detected_faces": 0,
+      "absolute_face_error": 2,
+      "publisher": "BBC Arabic"
+    },
+    {
+      "id": "13",
+      "human_sentiment": "positive",
+      "decision": "uncertain",
+      "raw_closest_category": "positive",
+      "sentiment_margin": 0.042015060782432556,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "celebration;sports",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "www.youlyou.com"
+    },
+    {
+      "id": "14",
+      "human_sentiment": "neutral",
+      "decision": "uncertain",
+      "raw_closest_category": "neutral",
+      "sentiment_margin": 0.00956001877784729,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "professional_work",
+      "themes": [],
+      "human_faces": 1,
+      "detected_faces": 4,
+      "absolute_face_error": 3,
+      "publisher": "France 24 Arabic"
+    },
+    {
+      "id": "15",
+      "human_sentiment": "neutral",
+      "decision": "uncertain",
+      "raw_closest_category": "negative",
+      "sentiment_margin": 0.014654263854026794,
+      "image_type": "placeholder",
+      "suitable": null,
+      "human_themes": "none",
+      "themes": [],
+      "human_faces": 0,
+      "detected_faces": 0,
+      "absolute_face_error": 0,
+      "publisher": "France 24 Arabic"
+    }
+  ],
+  "previous_dataset": {
+    "total_images": 10,
+    "scored_images": 7,
+    "ambiguous_excluded": 3,
+    "class_distribution": {
+      "positive": 0,
+      "neutral": 5,
+      "negative": 2
+    },
+    "publishers": {
+      "BBC Arabic": 4,
+      "France 24 Arabic": 1,
+      "Tech-WD": 1,
+      "ArabHardware": 1
+    },
+    "exact_face_counts": 5
+  },
+  "current_dataset": {
+    "total_images": 15,
+    "scored_images": 11,
+    "ambiguous_excluded": 4,
+    "class_distribution": {
+      "neutral": 6,
+      "negative": 2,
+      "positive": 3
+    },
+    "publishers": {
+      "Tech-WD": 2,
+      "France 24 Arabic": 4,
+      "www.el-ahly.com": 1,
+      "www.masrawy.com": 1,
+      "www.almesasports.com": 1,
+      "BBC Arabic": 1,
+      "www.youlyou.com": 1
+    },
+    "exact_face_counts": 6,
+    "known_face_counts": 10
+  },
+  "diagnostics": {
+    "raw_nearest_category_matches": 6,
+    "raw_nearest_category_cases": 11,
+    "suitability_gate_abstentions": [
+      "07",
+      "08",
+      "10",
+      "11",
+      "13",
+      "14",
+      "15"
+    ],
+    "sentiment_margin_only_abstentions": [
+      "03",
+      "12"
+    ],
+    "scenes_human_scored": false,
+    "caveat": "Different images, class distributions, themes and processing versions; this is not a controlled before/after quality comparison."
+  }
+}

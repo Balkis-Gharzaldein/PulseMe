@@ -16,6 +16,7 @@ from app.database.models import (
     ArticleSentiment,
 )
 from app.schemas.analysis import AnalysisItem, AnalysisResult
+from app.schemas.article import ArticleOut
 from app.services.arabic_nlp import MODEL_DIR, Engine, key_for
 from app.services.entity_processing import normalize_entity, present_analysis
 from app.services.managed_nlp import ManagedEngine
@@ -52,6 +53,58 @@ def input_for(article):
                         excerpt=(article.excerpt or '')[:4000],
                         extracted_text=(article.extracted_text or '')[:4000],
                         language=article.language)
+
+
+def eligibility_reason(item, text):
+    lang = item.language.lower().split('-')[0]
+    if lang not in {'ar', 'ara', 'arabic', 'unknown'} or not re.search('[\u0621-\u064a]', text):
+        return 'unsupported_language'
+    if len(text.strip()) < 80:
+        return 'insufficient_text'
+    return None
+
+
+async def read_live_analysis(session, item, version):
+    """Read current cache and exact prepared input; never acquire an inference slot."""
+    text, scope = prepare(item)
+    key = key_for(text, version)
+    body = dict(key=item.key, fingerprint=key, model_version=version, text_scope=scope,
+                input_snapshot=text, status='pending')
+    reason = eligibility_reason(item, text)
+    if reason:
+        body.update(status='skipped', reason=reason)
+    else:
+        row = await session.get(AnalysisCache, key)
+        if row and ensure_utc(row.expires_at) > utcnow():
+            body.update(row.result, status='cached', result_source='cache')
+    return present_analysis(body, text)
+
+
+async def read_article_analysis(session, article, version):
+    attached, = await attach_analysis(session, [ArticleOut.model_validate(article)], version,
+                                      include_snapshot=True)
+    return attached.analysis.model_dump(mode='json')
+
+
+async def analyze_article(session, article, worker):
+    """On demand for one stored row; reuse permanent valid results before any model work."""
+    item = input_for(article)
+    text, scope = prepare(item)
+    current = await read_article_analysis(session, article, worker.engine.version)
+    complete = current['status'] in {'success', 'analyzed', 'cached'}
+    unchanged_skip = (current['status'] == 'skipped' and
+                      current.get('reason') == eligibility_reason(item, text))
+    if (complete and not current.get('task_errors')) or unchanged_skip:
+        return dict(current, key=str(article.id), result_source='archive')
+    cached = await read_live_analysis(session, item, worker.engine.version)
+    if (cached['status'] == 'pending' and worker.settings.analysis_enabled
+            and worker.engine.status not in {'ready', 'idle'}):
+        await worker.warm()
+    result, = await worker.analyze(session, [item])
+    key = key_for(text, worker.engine.version)
+    await worker._save_archive_result(session, article, text, key, result, {})
+    return dict(result, input_snapshot=text, text_scope=scope,
+                result_source='cache' if result['status'] == 'cached' else 'inference')
 
 
 class AnalysisWorker:
@@ -165,12 +218,9 @@ class AnalysisWorker:
             result = dict(text_scope=scope, key=item.key, fingerprint=key,
                           model_version=self.engine.version)
             results.append(result)
-            lang = item.language.lower().split('-')[0]
-            if lang not in {'ar', 'ara', 'arabic', 'unknown'} or not re.search(
-                    '[\u0621-\u064a]', text):
-                result.update(status='skipped', reason='unsupported_language')
-            elif len(text.strip()) < 80:
-                result.update(status='skipped', reason='insufficient_text')
+            reason = eligibility_reason(item, text)
+            if reason:
+                result.update(status='skipped', reason=reason)
             elif cached := await session.get(AnalysisCache, key):
                 result.update(**cached.result, status='cached')
             else:
@@ -298,7 +348,8 @@ class AnalysisWorker:
         if status in {'analyzed', 'cached'}:
             status = 'success'
         if status in {'success', 'partial', 'skipped'}:
-            saved = AnalysisResult(**dict(result, status=status)).model_dump(mode='json')
+            saved = AnalysisResult(**dict(result, status=status)).model_dump(mode='json',
+                exclude={'input_snapshot', 'stored_result', 'result_source'})
             await session.merge(ArticleAnalysis(article_id=article_id, result=saved,
                                                 text_snapshot=text))
         article.analysis_key, article.analysis_status = key, status
@@ -312,7 +363,7 @@ class AnalysisWorker:
         counts[status] = counts.get(status, 0)+1
 
 
-async def attach_analysis(session, articles, version=None):
+async def attach_analysis(session, articles, version=None, *, include_snapshot=False):
     ids = [a.id for a in articles if a.id is not None]
     saved = {r.article_id: r for r in await session.scalars(
         select(ArticleAnalysis).where(ArticleAnalysis.article_id.in_(ids)))} if ids else {}
@@ -335,6 +386,9 @@ async def attach_analysis(session, articles, version=None):
                                                              version)):
                     analysis.update(status='failed', reason=original.analysis_error)
             analysis = present_analysis(analysis, row.text_snapshot)
+            if include_snapshot:
+                analysis.update(input_snapshot=row.text_snapshot, stored_result=dict(row.result),
+                                result_source='archive')
         elif article.id is not None:
             original = originals.get(article.id)
             # Failed attempts have no ArticleAnalysis payload; do not relabel them pending.

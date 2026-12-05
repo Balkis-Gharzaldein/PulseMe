@@ -8,12 +8,13 @@ import { useI18n } from "@/lib/i18n/LocaleProvider";
 import { formatMessage } from "@/lib/i18n/dictionary";
 import { formatNumber } from "@/lib/format";
 import { SentimentDonut } from "./SentimentCharts";
+import { visualLabels } from "@/lib/analysis/visual-labels";
 
 export function VisualInsights({ articles }: { articles: FreshArticle[] }) {
   const { messages: m, locale } = useI18n();
   const data = useMemo(() => visualInsights(articles), [articles]);
   const names = { positive: m.nlpPositive, neutral: m.nlpNeutral, negative: m.nlpNegative };
-  const themes = { celebration: m.cvCelebration, destruction: m.cvDestruction, conflict: m.cvConflict, protest: m.cvProtest, calm: m.cvCalm };
+  const { themes } = visualLabels(m);
   const number = (n: number) => formatNumber(n, locale);
   return <div className="card mt-4 p-5" data-testid="visual-insights">
     <h3 className="font-extrabold text-[color:var(--navy)]">{m.cvTitle}</h3>

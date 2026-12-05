@@ -93,10 +93,12 @@ def present_analysis(result, text):
             key = (entity['label'], normalize_entity(entity['text']))
             if key not in groups:
                 groups[key] = dict(label=key[0], normalized_text=key[1], text=entity['text'],
-                                   mention_count=0, confidence=0, variants=[])
+                                   mention_count=0, confidence=0, variants=[], mentions=[])
             group = groups[key]
             group['mention_count'] += 1
             group['confidence'] += entity['confidence']
+            group['mentions'].append({field: entity[field] for field in (
+                'label', 'text', 'confidence', 'start_char', 'end_char')})
             if entity['text'] not in group['variants']:
                 group['variants'].append(entity['text'])
     for group in groups.values():

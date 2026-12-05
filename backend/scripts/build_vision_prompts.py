@@ -10,7 +10,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.config import Settings  # noqa: E402
 from app.services.resources import get_resources  # noqa: E402
-from app.services.vision_spec import MODEL_DIR, PROMPT_VERSION, PROMPTS, REVISION  # noqa: E402
+from app.services.vision_spec import (  # noqa: E402
+    MODEL_DIR,
+    PROMPT_SHA256,
+    PROMPT_VERSION,
+    PROMPTS,
+    REVISION,
+    prompt_path,
+)
 
 
 async def main():
@@ -71,12 +78,13 @@ async def main():
             mean = np.mean(embeddings, axis=0)
             vectors[name] = (mean/np.linalg.norm(mean)).tolist()
         memory = psutil.Process().memory_info()
-        result = dict(prompt_version=PROMPT_VERSION, revision=REVISION, vectors=vectors,
+        result = dict(prompt_version=PROMPT_VERSION, prompt_sha256=PROMPT_SHA256,
+                      revision=REVISION, vectors=vectors,
                       prompts=PROMPTS, metrics=dict(seconds=time.monotonic()-started,
                       peak_rss_mib=getattr(memory, 'peak_wset', memory.rss)/1048576))
-        pending = MODEL_DIR/'prompts.pending.json'
+        pending = prompt_path().with_suffix('.pending.json')
         pending.write_text(json.dumps(result), encoding='utf-8')
-        pending.replace(MODEL_DIR/'prompts.json')
+        pending.replace(prompt_path())
         print(json.dumps(result['metrics']))
 
 

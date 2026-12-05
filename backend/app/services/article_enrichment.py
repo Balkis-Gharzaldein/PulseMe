@@ -245,6 +245,7 @@ class ArticleEnrichmentService:
         publication = publisher_publication(soup)
         image = None
         if not tokens & {"noimageindex", "noimageai"}:
+            images = []
             for selector, attr in [
                 ('meta[property="og:image"]', "content"),
                 ('meta[property="og:image:secure_url"]', "content"),
@@ -255,10 +256,31 @@ class ArticleEnrichmentService:
                 for tag in soup.select(selector):
                     candidate = urljoin(url, str(tag.get(attr, "")).strip())
                     if tag.get(attr) and safe_http_url(candidate):
-                        image = candidate
-                        break
-                if image:
-                    break
+                        try:
+                            area = int(tag.get('width', 0))*int(tag.get('height', 0))
+                        except (ValueError, TypeError):
+                            area = 0
+                        if not area and selector.startswith('meta'):
+                            width = soup.select_one('meta[property="og:image:width"]')
+                            height = soup.select_one('meta[property="og:image:height"]')
+                            try:
+                                area = int(width['content'])*int(height['content'])
+                            except (TypeError, KeyError, ValueError):
+                                area = 0
+                        images.append((area or (1200*675 if selector.startswith(
+                            ('meta', 'link')) else 640*360), candidate))
+                    for part in str(tag.get('srcset', '')).split(','):
+                        value = part.strip().rsplit(' ', 1)
+                        if len(value) == 2 and value[1].endswith('w'):
+                            try:
+                                width = int(value[1][:-1])
+                            except ValueError:
+                                continue
+                            source = urljoin(url, value[0])
+                            if safe_http_url(source):
+                                images.append((width*width*9/16, source))
+            if images:
+                image = max(images, key=lambda row: row[0])[1]
         try:
             extracted = trafilatura.extract(
                 html, url=url, output_format="txt", include_comments=False,

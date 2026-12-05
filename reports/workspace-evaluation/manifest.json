@@ -1,0 +1,340 @@
+{
+  "freeze_version": "6b7c523703ae26e39be4b03774966f8571c7f523:fp32:news-context-v2-38a2a98622f5:clip-context-haar-nms-v4:center_crop:adaptive",
+  "freeze_at": "2026-12-04T13:26:07.974826+00:00",
+  "required_balance": {
+    "positive": 5,
+    "neutral": 5,
+    "negative": 5
+  },
+  "human_balance_verified": false,
+  "scored": true,
+  "scored_images": 11,
+  "scored_ids": ["01", "03", "04", "07", "08", "10", "11", "12", "13", "14", "15"],
+  "excluded_ambiguous_ids": ["02", "05", "06", "09"],
+  "evaluation_protocol": "preliminary_unbalanced_exclude_ambiguous",
+  "actual_scored_balance": {"positive": 3, "neutral": 6, "negative": 2},
+  "images": [
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d8%ad%d9%88%d8%a7%d8%b3%d9%8a%d8%a8-acer-swift-lite-14-%d8%a8%d9%88%d8%b2%d9%86-990-%d8%ac%d8%b1%d8%a7%d9%85-%d9%88%d8%a8%d8%b3%d8%b9%d8%b1-%d9%8a%d8%a8%d8%af%d8%a3/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/Swift-Lite-14.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "إطلاق حواسيب Acer Swift Lite 14 بوزن 990 جرام وبسعر يبدأ من 621 دولار",
+      "sha256": "8f8f0b5e8732056bef69b3b5747efb516b7da6198c0981713d333df447018d04",
+      "file": "images/candidate-10.img",
+      "validation": {
+        "status": "valid",
+        "width": 1200,
+        "height": 675,
+        "format": "WEBP",
+        "bytes": 53466,
+        "flags": [],
+        "entropy": 6.759
+      },
+      "mime": "image/webp",
+      "selection_group": "routine_candidates",
+      "id": "01"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%B1%D8%A6%D9%8A%D8%B3-%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%8A%D9%82%D9%84%D8%AF-%D9%88%D8%B3%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%84%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%84%D8%B6%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-%D8%AA%D8%B1%D8%A7%D8%A8",
+      "image_url": "https://s.france24.com/media/display/3224595c-efcf-11f1-9c6b-3d6b480227b1/w:1024/p:16x9/AR-20261204-104115-104924-CS-01.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "رئيس وزراء فرنسا يقلد وسام الذهب للشباب والرياضة لضحية الهجوم العنصري في تراب",
+      "sha256": "00a3f389886c07785af68d91f44f030afe2c627558b58905d9d0974d2f9eda53",
+      "file": "images/candidate-15.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 51932,
+        "flags": [],
+        "entropy": 7.564
+      },
+      "mime": "image/jpeg",
+      "selection_group": "disaster_candidates",
+      "id": "02"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D9%82%D9%8A%D9%85-%D9%85%D8%B1%D8%A7%D8%B3%D9%85-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D8%B9%D9%88%D8%AF%D8%A9-%D8%B9%D9%84%D9%89-%D9%88%D9%82%D8%A7%D8%A6%D8%B9-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85",
+      "image_url": "https://s.france24.com/media/display/aafa2c68-efce-11f1-927b-bb901a9e300d/w:1024/p:16x9/AR-20261204-100156-100325-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "فرنسا تقيم مراسم تكريم وطني لضحايا هجوم تراب العنصري.. عودة على وقائع الهجوم",
+      "sha256": "470d0c8812214fac97adc5690080f3b2d92eda1a26bca38d1e168c812c21f134",
+      "file": "images/candidate-13.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 58660,
+        "flags": [],
+        "entropy": 7.492
+      },
+      "mime": "image/jpeg",
+      "selection_group": "disaster_candidates",
+      "id": "03"
+    },
+    {
+      "article_url": "https://www.tech-wd.com/wd/2026/12/02/%d8%a7%d8%ae%d8%aa%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%a8%d8%a7%d8%b1%d8%b2%d8%a9-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d9%86%d8%b3%d8%ae%d8%a9-%d8%a7%d9%84%d8%b5%d9%8a%d9%86%d9%8a%d8%a9-%d9%88%d8%a7%d9%84/",
+      "image_url": "https://www.tech-wd.com/wd/wp-content/uploads/2026/12/Oppo-Find-X10-Pro-Max.webp",
+      "publisher": "Tech-WD",
+      "provenance": "rss_media",
+      "headline_for_selection": "اختلافات بارزة بين النسخة الصينية والأوروبية من Oppo Find X10 Pro Max",
+      "sha256": "3b3498f6eef58f74034032179b0df41313b9e71b6fcd1179142588fb09a8c82c",
+      "file": "images/candidate-09.img",
+      "validation": {
+        "status": "valid",
+        "width": 1200,
+        "height": 675,
+        "format": "WEBP",
+        "bytes": 23002,
+        "flags": [],
+        "entropy": 7.586
+      },
+      "mime": "image/webp",
+      "selection_group": "routine_candidates",
+      "id": "04"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%A3%D9%87%D8%A7%D9%84%D9%8A-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%8A%D8%B1%D9%81%D8%B6%D9%88%D9%86-%D8%AD%D8%B6%D9%88%D8%B1-%D9%85%D9%85%D8%AB%D9%84%D9%8A%D9%86-%D8%B9%D9%86-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%B1%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D9%83%D8%B1%D9%8A%D9%85",
+      "image_url": "https://s.france24.com/media/display/102fdc18-efcf-11f1-93c4-3d6b480227b1/w:1024/p:16x9/AR-20261204-110201-110613-CS-01.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "أهالي ضحايا هجوم تراب العنصري يرفضون حضور ممثلين عن حزب التجمع الوطني مراسم التكريم",
+      "sha256": "2a198df275928aa86c5c8db1382dcc6f0c7f6e1b93191493ec8a99d0ebe6215f",
+      "file": "images/candidate-14.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 46144,
+        "flags": [],
+        "entropy": 7.579
+      },
+      "mime": "image/jpeg",
+      "selection_group": "disaster_candidates",
+      "id": "05"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%B5%D8%AF%D8%B1-%D8%AF%D8%B9%D9%85-%D9%84%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D9%88%D8%AA%D9%85%D9%87%D9%8A%D8%AF-%D9%84%D8%B9%D9%88%D8%AF%D8%A9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%B4%D9%87%D8%AF-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82",
+      "image_url": "https://s.france24.com/media/display/822f1742-efe4-11f1-87c0-6f4f4903fd92/w:1024/p:16x9/AR-20261204-130511-130910-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "رسائل الصدر: دعم للحكومة وتمهيد لعودة مرتقبة إلى المشهد السياسي في العراق",
+      "sha256": "587304083f9f42229748c9609b7211bdc05f75bf8e87b6e4bf6184525ec02892",
+      "file": "images/candidate-07.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 85121,
+        "flags": [],
+        "entropy": 7.561
+      },
+      "mime": "image/jpeg",
+      "selection_group": "routine_candidates",
+      "id": "06"
+    },
+    {
+      "article_url": "https://www.el-ahly.com/Media/MediaFileFSVeds?MFID=137751&MAID=9610&FID=137746",
+      "image_url": "https://www.bing.com//th?id=ONUT.ivbK9VEdIXGLCGo_mWjV5w&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.el-ahly.com",
+      "provenance": "search_thumbnail",
+      "sha256": "d4aa87f972b21864c2da5a5d5bbd9d8bbe63f289d48fbc67b8326f820a241546",
+      "file": "images/candidate-05.img",
+      "validation": {
+        "status": "valid",
+        "width": 234,
+        "height": 132,
+        "format": "JPEG",
+        "bytes": 15238,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.682
+      },
+      "mime": "image/jpeg",
+      "selection_group": "celebration_candidates",
+      "id": "07"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D9%83%D8%B1%D9%87%D9%88%D9%86-%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%D9%86%D8%A7-%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%87%D8%AC%D9%88%D9%85-%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1%D9%8A",
+      "image_url": "https://s.france24.com/media/display/992fdeee-efea-11f1-8add-bb901a9e300d/w:1024/p:16x9/miniature-Trappes.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "فرنسا: \"لماذا تكرهون اختلافنا؟\"... تكريم وطني لضحايا هجوم تراب العنصري",
+      "sha256": "95ce765fcfa59b1b6f25bcadc578ebf565d41521c4940e408cd65e32410ab86d",
+      "file": "images/candidate-11.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 63672,
+        "flags": [],
+        "entropy": 7.241
+      },
+      "mime": "image/jpeg",
+      "selection_group": "disaster_candidates",
+      "id": "08"
+    },
+    {
+      "article_url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA-%D9%85%D8%AB%D9%8A%D8%B1%D8%A9-%D8%B4%D8%A7%D9%83%D9%8A%D8%B1%D9%8A-%D9%88%D8%AA%D8%B4%D8%A7%D9%83%D8%A7-%D9%8A%D8%B4%D8%B9%D9%84%D8%A7%D9%86-%D8%A7%D8%AC%D9%88%D8%A7%D8%A1-%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84-2018/1160329",
+      "image_url": "https://www.bing.com//th?id=ONUT.1XK_LbkV-I7V7keY0Q9bWQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.kooora.com",
+      "provenance": "search_thumbnail",
+      "sha256": "1a085b99d829f9ffcbdff18880c783b2b73d51db124d3a0de47ead5ecba8895b",
+      "file": "images/candidate-03.img",
+      "validation": {
+        "status": "valid",
+        "width": 234,
+        "height": 132,
+        "format": "JPEG",
+        "bytes": 13689,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.803
+      },
+      "mime": "image/jpeg",
+      "selection_group": "celebration_candidates",
+      "id": "09"
+    },
+    {
+      "article_url": "https://www.masrawy.com/sports/sports-arab-international/details/2026/11/22/3082804/%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D9%85%D8%B5%D8%B1-%D9%8A%D9%87%D8%B2%D9%85-%D9%82%D8%B7%D8%B1-%D8%A8%D8%AB%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%81%D9%8A-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D9%86%D8%A7%D8%B4%D8%A6%D9%8A%D9%86",
+      "image_url": "https://www.bing.com//th?id=ONUT.bGol8Twg7q64LRqWDk5brA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.masrawy.com",
+      "provenance": "search_thumbnail",
+      "sha256": "1cb7246d8a42745cd7bb7115e6aff54a429af8d59f69fc7e786bb059312146bd",
+      "file": "images/candidate-04.img",
+      "validation": {
+        "status": "valid",
+        "width": 234,
+        "height": 132,
+        "format": "JPEG",
+        "bytes": 16540,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.387
+      },
+      "mime": "image/jpeg",
+      "selection_group": "celebration_candidates",
+      "id": "10"
+    },
+    {
+      "article_url": "https://www.almesasports.com/1280840/%d9%85%d8%b5%d8%b7%d9%81%d9%89-%d8%b4%d9%88%d8%a8%d9%8a%d8%b1-%d9%8a%d8%b3%d8%aa%d8%b9%d9%8a%d8%af-%d8%b0%d9%83%d8%b1%d9%8a%d8%a7%d8%aa%d9%87-%d8%a8%d8%b4%d8%a3%d9%86-%d8%a7%d9%84%d8%a7%d9%86%d8%aa/",
+      "image_url": "https://www.bing.com//th?id=ONUT.ZmKCbnbdWT4AqLUOX8qz-g&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.almesasports.com",
+      "provenance": "search_thumbnail",
+      "sha256": "ed609ec783834aa6e2027cfe476dcdf190118e67795b8e96a6099312a2a516ca",
+      "file": "images/candidate-02.img",
+      "validation": {
+        "status": "valid",
+        "width": 234,
+        "height": 132,
+        "format": "JPEG",
+        "bytes": 9212,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.04
+      },
+      "mime": "image/jpeg",
+      "selection_group": "celebration_candidates",
+      "id": "11"
+    },
+    {
+      "article_url": "https://www.bbc.com/arabic/articles/cjn50693z1ngo?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/04fd/live/9be48a20-efd3-11f1-9d75-35c170d1740c.jpg",
+      "publisher": "BBC Arabic",
+      "provenance": "rss_thumbnail",
+      "headline_for_selection": "\"على ماكرون الترحيب بتدخل ترامب ضده في الانتخابات الفرنسية\" - مقال في الإندبندنت",
+      "sha256": "a5696c604a5fcfe224c2fed35f652c3b73f189f94077330aa1201ecbed04b662",
+      "file": "images/candidate-06.img",
+      "validation": {
+        "status": "valid",
+        "width": 240,
+        "height": 135,
+        "format": "JPEG",
+        "bytes": 5776,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.048
+      },
+      "mime": "image/jpeg",
+      "selection_group": "routine_candidates",
+      "id": "12"
+    },
+    {
+      "article_url": "https://www.youlyou.com/102960",
+      "image_url": "https://www.bing.com//th?id=ONUT.8UERPaSALj5mllRoF8iQyA&pid=News&w=234&h=132&c=14&rs=2&qlt=90",
+      "publisher": "www.youlyou.com",
+      "provenance": "search_thumbnail",
+      "sha256": "c398f177a791082a9a8b6af5697450a583c1e0f3ee8545aec6e08c1778763562",
+      "file": "images/candidate-01.img",
+      "validation": {
+        "status": "valid",
+        "width": 234,
+        "height": 132,
+        "format": "JPEG",
+        "bytes": 14191,
+        "flags": [
+          "low_resolution"
+        ],
+        "entropy": 7.498
+      },
+      "mime": "image/jpeg",
+      "selection_group": "celebration_candidates",
+      "id": "13"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261204-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%87%D8%B1%D9%8A%D8%A8-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D8%AC%D8%B3%D8%B3-%D8%AC%D9%84%D8%B3%D8%A9-%D8%B3%D8%A7%D8%AE%D9%86%D8%A9-%D9%84%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A-%D9%84%D9%80-%D8%A5%D9%86%D9%81%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%AE",
+      "image_url": "https://s.france24.com/media/display/9d2c89c4-efd7-11f1-a639-bb901a9e300d/w:1024/p:16x9/AR-20261204-080818-081001-CS.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "من التهريب إلى التجسس.. جلسة ساخنة للرئيس التنفيذي لـ\"إنفيديا\" أمام مجلس الشيوخ",
+      "sha256": "426de80035de87ec08d15a32610bd553414ab3aa32987b0064a139fa0364a86e",
+      "file": "images/candidate-08.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 38098,
+        "flags": [],
+        "entropy": 6.897
+      },
+      "mime": "image/jpeg",
+      "selection_group": "routine_candidates",
+      "id": "14"
+    },
+    {
+      "article_url": "https://www.france24.com/ar/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/20261204-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%85%D8%B5%D8%B1%D8%B9-%D8%AE%D9%85%D8%B3%D8%A9-%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86-%D9%81%D9%8A-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A8%D9%85%D8%B1%D9%83%D8%B2-%D9%84%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9",
+      "image_url": "https://s.france24.com/media/display/fb0070c4-efeb-11f1-8aef-3d6b480227b1/w:1024/p:16x9/2026-12-04T115350Z-1334765774-RC2Z0PAZDX0C-RTRMADP-3-RUSSIA-NUCLEAR.jpg",
+      "publisher": "France 24 Arabic",
+      "provenance": "rss_enclosure",
+      "headline_for_selection": "روسيا: مصرع خمسة موظفين في حريق بمركز للأبحاث النووية",
+      "sha256": "a3d92dceb4e6f7e8f8b49600fa7aed5c14a6ba9cc3f0a364251732757ab2cff0",
+      "file": "images/candidate-12.img",
+      "validation": {
+        "status": "valid",
+        "width": 1024,
+        "height": 576,
+        "format": "JPEG",
+        "bytes": 126176,
+        "flags": [],
+        "entropy": 6.441
+      },
+      "mime": "image/jpeg",
+      "selection_group": "disaster_candidates",
+      "id": "15"
+    }
+  ]
+}

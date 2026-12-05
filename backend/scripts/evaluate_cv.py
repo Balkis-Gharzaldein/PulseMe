@@ -7,12 +7,12 @@ LABELS = ('positive', 'neutral', 'negative')
 THEMES = ('celebration', 'destruction', 'conflict', 'protest', 'calm')
 
 
-def evaluate(rows, predictions):
+def evaluate(rows, predictions, themes=THEMES):
     confusion = {label: {p: 0 for p in (*LABELS, 'uncertain')} for label in LABELS}
     covered = correct = 0
     errors = []
     theme_cases = 0
-    theme_counts = {theme: dict(tp=0, fp=0, fn=0) for theme in THEMES}
+    theme_counts = {theme: dict(tp=0, fp=0, fn=0) for theme in themes}
     for row in rows:
         predicted = predictions[row['id']]
         label = predicted.get('sentiment') or 'uncertain'
@@ -24,7 +24,7 @@ def evaluate(rows, predictions):
             theme_cases += 1
             gold_themes = set() if annotation == 'none' else {
                 value.strip() for value in annotation.split(';') if value.strip()}
-            if gold_themes-set(THEMES):
+            if gold_themes-set(themes):
                 raise ValueError('unknown_human_theme')
             detected = set(predicted.get('themes', []))
             for theme, counts in theme_counts.items():

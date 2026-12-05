@@ -251,8 +251,12 @@ class Settings(BaseSettings):
     vision_cache_hours: int = Field(default=72, ge=1, le=168)
     vision_url_check_hours: int = Field(default=24, ge=1, le=72)
     vision_sentiment_margin: float = Field(default=.015, ge=0, le=1)
-    vision_theme_threshold: float = Field(default=.25, ge=0, le=1)
-    vision_theme_margin: float = Field(default=.015, ge=0, le=1)
+    vision_theme_threshold: float = Field(default=.23, ge=0, le=1)
+    vision_theme_margin: float = Field(default=.01, ge=0, le=1)
+    vision_scene_threshold: float = Field(default=.23, ge=0, le=1)
+    vision_scene_margin: float = Field(default=.015, ge=0, le=1)
+    vision_preprocessing: Literal['center_crop', 'letterbox'] = 'center_crop'
+    vision_face_strategy: Literal['baseline', 'adaptive'] = 'adaptive'
     local_services_managed: bool = True
     local_service_startup_seconds: float = Field(default=20, ge=1, le=60)
     analysis_min_available_mb: int = Field(default=512, ge=128)
